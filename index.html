@@ -1,0 +1,6199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日小练习 · 四六年级英语与科学同步题库</title>
+  <style>
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --primary-soft: #eff6ff;
+  --accent: #10b981;
+  --accent-soft: #ecfdf5;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --danger-soft: #fef2f2;
+  --border: #e2e8f0;
+  --radius: 16px;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px 48px;
+}
+
+/* 顶部栏 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--card);
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.brand-icon {
+  font-size: 30px;
+}
+
+.brand h1 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.streak-badge {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* 按钮 */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 11px 20px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  background: #dbeafe;
+}
+
+.btn-ghost {
+  background: #f8fafc;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.btn-ghost:hover {
+  background: #f1f5f9;
+}
+
+.btn-back {
+  background: transparent;
+  color: var(--primary-dark);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.btn-back:hover {
+  background: var(--primary-soft);
+}
+
+.btn-small {
+  background: #f1f5f9;
+  color: var(--text);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* 视图切换 */
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+/* 年级选项卡 */
+.grade-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.grade-tab {
+  flex: 1;
+  background: var(--card);
+  color: var(--muted);
+  border: 2px solid var(--border);
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  font-size: 17px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.grade-tab.active {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  border-color: var(--primary);
+}
+
+/* 学科卡片 */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.subject-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border-top: 5px solid var(--primary);
+}
+
+.subject-card.science {
+  border-top-color: var(--accent);
+}
+
+.subject-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.subject-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.subject-meta {
+  font-size: 12px;
+  color: var(--muted);
+  background: #f1f5f9;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.unit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.unit-item:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.unit-item-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.unit-item-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.unit-item-status {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* 单元详情 */
+.view-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.unit-heading {
+  flex: 1;
+  min-width: 220px;
+}
+
+.unit-heading h2 {
+  font-size: 20px;
+  margin-top: 4px;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tag-soft {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+
+/* 重点速览 */
+.knowledge-panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
+}
+
+.knowledge-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.knowledge-header h3 {
+  font-size: 16px;
+}
+
+.knowledge-body.collapsed {
+  display: none;
+}
+
+.vocab-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.vocab-tab {
+  background: #f1f5f9;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vocab-tab.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.vocab-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.vocab-card {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vocab-en {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.vocab-phonetic {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.vocab-zh {
+  font-size: 13px;
+  color: #334155;
+}
+
+.science-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.science-point-card {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.science-point-card h4 {
+  font-size: 15px;
+  color: #166534;
+  margin-bottom: 4px;
+}
+
+.science-point-card p {
+  font-size: 13px;
+  color: #1e293b;
+}
+
+/* 练习模式 */
+.mode-section h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.mode-card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: left;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.mode-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.mode-icon {
+  font-size: 26px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.mode-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.mode-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* 刷题卡片 */
+.quiz-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.progress-wrap {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+.progress-text {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.audio-speed {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-speed {
+  background: #e2e8f0;
+  color: var(--text);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-speed.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.quiz-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.q-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.q-prompt-area {
+  margin-bottom: 20px;
+}
+
+.q-question-text {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.q-hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.btn-audio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.btn-audio:hover {
+  background: #dbeafe;
+}
+
+.btn-audio-mini {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* 选项 */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #fff;
+  text-align: left;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.option-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.option-btn.correct {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: #065f46;
+}
+
+.option-btn.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: #991b1b;
+}
+
+.option-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* 填空输入 */
+.fill-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 17px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  font-family: inherit;
+}
+
+.fill-input:focus {
+  border-color: var(--primary);
+}
+
+/* 连词成句 */
+.sentence-answer-box {
+  min-height: 58px;
+  padding: 12px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  align-items: center;
+}
+
+.sentence-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.word-tile {
+  background: #fff;
+  border: 2px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.word-tile:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.word-tile.used {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.word-tile.placed {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+/* 选字母填词 */
+.letter-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  align-items: center;
+}
+
+.letter-slot {
+  width: 42px;
+  height: 48px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  border: 2px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+}
+
+.letter-slot.fixed {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  cursor: default;
+}
+
+.letter-slot.blank {
+  border-style: dashed;
+  border-color: var(--primary);
+  background: #fff;
+  color: var(--primary-dark);
+  cursor: pointer;
+}
+
+.letter-slot.blank.filled {
+  border-style: solid;
+  background: var(--primary-soft);
+}
+
+.letter-slot.blank.correct {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: #065f46;
+}
+
+.letter-slot.blank.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: #991b1b;
+}
+
+.letter-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.letter-tile {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.letter-tile:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.letter-tile.used {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* 反馈区 */
+.q-feedback-area {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+
+.q-feedback-area.correct {
+  background: var(--accent-soft);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.q-feedback-area.wrong {
+  background: var(--danger-soft);
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.quiz-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* 结算页 */
+.result-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.result-emoji {
+  font-size: 56px;
+  margin-bottom: 10px;
+}
+
+.result-sub {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.result-stats {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 24px;
+  min-width: 120px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stat-box strong {
+  font-size: 22px;
+  color: var(--primary-dark);
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* 错题本 */
+.wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wrong-item {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border-left: 4px solid var(--danger);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.wrong-item-q {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.wrong-item-a {
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.wrong-item-exp {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .quiz-card {
+    padding: 18px 16px;
+  }
+  .q-question-text {
+    font-size: 18px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部导航栏 -->
+    <header class="topbar">
+      <div class="brand" id="btnHome" role="button" tabindex="0">
+        <span class="brand-icon">📚</span>
+        <div>
+          <h1>每日同步小练习</h1>
+          <p class="brand-sub">外研版新课标英语 · 青岛版科学</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="streak-badge" title="连续打卡天数">
+          🔥 已打卡 <strong id="streakCount">0</strong> 天
+        </div>
+        <button class="btn-ghost" id="btnWrongBook" type="button">
+          📕 错题本 (<span id="wrongCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- 主视图容器 -->
+    <main class="main-container">
+      <!-- 1. 首页：年级与学科选择 -->
+      <section id="viewHome" class="view active">
+        <!-- 年级切换 -->
+        <div class="grade-tabs" role="tablist" aria-label="选择年级">
+          <button class="grade-tab active" data-grade="grade4" type="button">
+            🌱 四年级上册
+          </button>
+          <button class="grade-tab" data-grade="grade6" type="button">
+            🚀 六年级上册
+          </button>
+        </div>
+
+        <!-- 学科卡片区 -->
+        <div id="subjectsContainer" class="subjects-grid"></div>
+      </section>
+
+      <!-- 2. 单元详情 / 知识卡片 + 练习模式选择 -->
+      <section id="viewUnit" class="view">
+        <div class="view-header">
+          <button class="btn-back" id="btnBackToHome" type="button">← 返回课程列表</button>
+          <div class="unit-heading">
+            <span id="unitBadge" class="tag"></span>
+            <h2 id="unitTitle"></h2>
+          </div>
+        </div>
+
+        <!-- 知识点/词表速览折叠区 -->
+        <div class="knowledge-panel" id="knowledgePanel">
+          <div class="knowledge-header">
+            <h3>📖 本单元重点速览（做题前先看一遍）</h3>
+            <button class="btn-small" id="btnToggleKnowledge" type="button">收起</button>
+          </div>
+          <div id="knowledgeContent" class="knowledge-body"></div>
+        </div>
+
+        <!-- 练习模式入口 -->
+        <div class="mode-section">
+          <h3>🎯 选择练习模式</h3>
+          <div id="modeGrid" class="mode-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. 刷题界面 -->
+      <section id="viewQuiz" class="view">
+        <div class="quiz-topbar">
+          <button class="btn-back" id="btnExitQuiz" type="button">✕ 退出练习</button>
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div id="quizProgressFill" class="progress-fill"></div>
+            </div>
+            <span id="quizProgressText" class="progress-text">1 / 10</span>
+          </div>
+          <div class="audio-speed" id="audioSpeedControl" style="display: none;">
+            <button class="btn-speed active" data-rate="1" type="button">1.0x 常速</button>
+            <button class="btn-speed" data-rate="0.72" type="button">0.7x 慢速</button>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="q-meta">
+            <span id="qTypeTag" class="tag"></span>
+            <span id="qCategoryTag" class="tag tag-soft"></span>
+          </div>
+
+          <div id="qPromptArea" class="q-prompt-area"></div>
+          <div id="qInteractionArea" class="q-interaction-area"></div>
+          <div id="qFeedbackArea" class="q-feedback-area" style="display: none;"></div>
+
+          <div class="quiz-footer">
+            <button id="btnSubmitAnswer" class="btn-primary" type="button">提交答案</button>
+            <button id="btnNextQuestion" class="btn-primary" type="button" style="display: none;">下一题 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 结算界面 -->
+      <section id="viewResult" class="view">
+        <div class="result-card">
+          <div id="resultEmoji" class="result-emoji">🎉</div>
+          <h2 id="resultTitle">练习完成！</h2>
+          <p id="resultSubtitle" class="result-sub"></p>
+
+          <div class="result-stats">
+            <div class="stat-box">
+              <span class="stat-label">正确率</span>
+              <strong id="statAccuracy">100%</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">答对题数</span>
+              <strong id="statCorrect">10 / 10</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">用时</span>
+              <strong id="statTime">01:20</strong>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="btnRetryWrong" class="btn-secondary" type="button" style="display: none;">🔁 只练错题</button>
+            <button id="btnRestartQuiz" class="btn-secondary" type="button">↻ 再练一次</button>
+            <button id="btnResultHome" class="btn-primary" type="button">🏠 返回首页</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 错题本界面 -->
+      <section id="viewWrongBook" class="view">
+        <div class="view-header">
+          <button class="btn-back" id="btnWrongBack" type="button">← 返回首页</button>
+          <div class="unit-heading">
+            <h2>📕 我的错题本</h2>
+            <p class="brand-sub">错题会自动记录在这里，随时可以重练消灭它们</p>
+          </div>
+          <button class="btn-primary" id="btnPracticeAllWrong" type="button">🚀 开始错题重练</button>
+        </div>
+
+        <div id="wrongListContainer" class="wrong-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+// 自动生成，请勿手动修改。更新题库后运行 node scripts/build-bundle.js
+window.STUDY_DATA = {
+  "catalog": {
+    "grades": [
+      {
+        "id": "grade4",
+        "name": "四年级上册",
+        "subjects": [
+          {
+            "id": "g4-english",
+            "name": "小学英语",
+            "edition": "外研版新课标（三年级起点）",
+            "type": "english",
+            "icon": "🔤",
+            "units": [
+              {
+                "id": "g4_en_u1",
+                "title": "Unit 1 I love sports",
+                "subtitle": "20个单词 · 12个词组 · 8个句子 · 情态动词 can",
+                "file": "data/grade4/english/unit1.json"
+              },
+              {
+                "id": "g4_en_u2",
+                "title": "Unit 2 Helping at home",
+                "subtitle": "14个单词 · 10个词组 · 6个句子 · 家务与助人",
+                "file": "data/grade4/english/unit2.json"
+              },
+              {
+                "id": "g4_en_u3",
+                "title": "Unit 3 What's the weather like?",
+                "subtitle": "14个单词 · 8个词组 · 5个句子 · 天气表达",
+                "file": "data/grade4/english/unit3.json"
+              },
+              {
+                "id": "g4_en_u4",
+                "title": "Unit 4 Wonderful seasons",
+                "subtitle": "12个单词 · 8个词组 · 5个句子 · 四季与活动",
+                "file": "data/grade4/english/unit4.json"
+              },
+              {
+                "id": "g4_en_u5",
+                "title": "Unit 5 Let's go!",
+                "subtitle": "12个单词 · 9个词组 · 5个句子 · 交通方式",
+                "file": "data/grade4/english/unit5.json"
+              },
+              {
+                "id": "g4_en_u6",
+                "title": "Unit 6 Find your way",
+                "subtitle": "12个单词 · 8个词组 · 6个句子 · 问路与指路",
+                "file": "data/grade4/english/unit6.json"
+              }
+            ]
+          },
+          {
+            "id": "g4-science",
+            "name": "小学科学",
+            "edition": "青岛版（新课标）",
+            "type": "science",
+            "icon": "🐾",
+            "units": [
+              {
+                "id": "g4_sci_u1",
+                "title": "第一单元 动物王国",
+                "subtitle": "蚂蚁 · 鱼 · 鸟 · 哺乳动物 · 我国的珍稀动物",
+                "file": "data/grade4/science/unit1.json"
+              },
+              {
+                "id": "g4_sci_u2",
+                "title": "第二单元 冷与热",
+                "subtitle": "温度计 · 热胀冷缩 · 热气球 · 风的形成",
+                "file": "data/grade4/science/unit2.json"
+              },
+              {
+                "id": "g4_sci_u3",
+                "title": "第三单元 天气与气候",
+                "subtitle": "一天的气温 · 风向风力 · 降水量 · 台风",
+                "file": "data/grade4/science/unit3.json"
+              },
+              {
+                "id": "g4_sci_u4",
+                "title": "第四单元 水的三态变化",
+                "subtitle": "蒸发 · 沸腾 · 凝结 · 水的三种状态",
+                "file": "data/grade4/science/unit4.json"
+              },
+              {
+                "id": "g4_sci_u5",
+                "title": "第五单元 位置与速度",
+                "subtitle": "测量距离和时间 · 物体位置 · 运动快慢",
+                "file": "data/grade4/science/unit5.json"
+              },
+              {
+                "id": "g4_sci_u6",
+                "title": "第六单元 技术与生活",
+                "subtitle": "刹车的学问 · 面团长大了 · 技术产品",
+                "file": "data/grade4/science/unit6.json"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "grade6",
+        "name": "六年级上册",
+        "subjects": [
+          {
+            "id": "g6-english",
+            "name": "小学英语",
+            "edition": "外研版新课标（三年级起点）",
+            "type": "english",
+            "icon": "💰",
+            "units": [
+              {
+                "id": "g6_en_u1",
+                "title": "Unit 1 What do you do with money?",
+                "subtitle": "核心单词 · 零花钱词组 · 消费与储蓄句型",
+                "file": "data/grade6/english/unit1.json"
+              },
+              {
+                "id": "g6_en_u2",
+                "title": "Unit 2 What's your opinion?",
+                "subtitle": "14个单词 · 8个词组 · 6个句子 · 观点表达 · 同意与不同意",
+                "file": "data/grade6/english/unit2.json"
+              },
+              {
+                "id": "g6_en_u3",
+                "title": "Unit 3 Wonderful nature",
+                "subtitle": "14个单词 · 8个词组 · 5个句子 · 自然景观 · 比较级",
+                "file": "data/grade6/english/unit3.json"
+              },
+              {
+                "id": "g6_en_u4",
+                "title": "Unit 4 We can do it!",
+                "subtitle": "12个单词 · 8个词组 · 6个句子 · 挑战与合作 · be able to",
+                "file": "data/grade6/english/unit4.json"
+              },
+              {
+                "id": "g6_en_u5",
+                "title": "Unit 5 Health matters",
+                "subtitle": "14个单词 · 10个词组 · 6个句子 · 疾病症状 · 健康建议 should",
+                "file": "data/grade6/english/unit5.json"
+              },
+              {
+                "id": "g6_en_u6",
+                "title": "Unit 6 See the world",
+                "subtitle": "12个单词 · 8个词组 · 5个句子 · 世界各地 · 文化与旅行",
+                "file": "data/grade6/english/unit6.json"
+              }
+            ]
+          },
+          {
+            "id": "g6-science",
+            "name": "小学科学",
+            "edition": "青岛版（新课标）",
+            "type": "science",
+            "icon": "🧬",
+            "units": [
+              {
+                "id": "g6_sci_u1",
+                "title": "第一单元 遗传和变异",
+                "subtitle": "细胞 · 我像谁 · 灭绝的生物与化石",
+                "file": "data/grade6/science/unit1.json"
+              },
+              {
+                "id": "g6_sci_u2",
+                "title": "第二单元 简单机械",
+                "subtitle": "杠杆 · 斜面 · 滑轮 · 轮轴 · 齿轮",
+                "file": "data/grade6/science/unit2.json"
+              },
+              {
+                "id": "g6_sci_u3",
+                "title": "第三单元 秋冬星空",
+                "subtitle": "星座 · 北斗七星 · 北极星 · 四季星空",
+                "file": "data/grade6/science/unit3.json"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "units": {
+    "data/grade4/english/unit1.json": {
+      "unitId": "g4_en_u1",
+      "title": "Unit 1 I love sports",
+      "words": [
+        {
+          "en": "sport",
+          "phonetic": "/spɔːt/",
+          "zh": "体育运动",
+          "example": "I love sports."
+        },
+        {
+          "en": "football",
+          "phonetic": "/ˈfʊtbɔːl/",
+          "zh": "足球",
+          "example": "Can you play football?"
+        },
+        {
+          "en": "basketball",
+          "phonetic": "/ˈbɑːskɪtbɔːl/",
+          "zh": "篮球",
+          "example": "I can play basketball."
+        },
+        {
+          "en": "ping-pong",
+          "phonetic": "/ˈpɪŋ pɒŋ/",
+          "zh": "乒乓球运动",
+          "example": "Let's play ping-pong."
+        },
+        {
+          "en": "volleyball",
+          "phonetic": "/ˈvɒlibɔːl/",
+          "zh": "排球（运动）",
+          "example": "She can play volleyball."
+        },
+        {
+          "en": "jump",
+          "phonetic": "/dʒʌmp/",
+          "zh": "跳",
+          "example": "Can you jump high?"
+        },
+        {
+          "en": "high",
+          "phonetic": "/haɪ/",
+          "zh": "高高地",
+          "example": "He can jump very high."
+        },
+        {
+          "en": "far",
+          "phonetic": "/fɑː(r)/",
+          "zh": "远",
+          "example": "Can you jump far?"
+        },
+        {
+          "en": "run",
+          "phonetic": "/rʌn/",
+          "zh": "跑",
+          "example": "He can run fast."
+        },
+        {
+          "en": "fast",
+          "phonetic": "/fɑːst/",
+          "zh": "快地",
+          "example": "I can't run very fast."
+        },
+        {
+          "en": "swim",
+          "phonetic": "/swɪm/",
+          "zh": "游泳",
+          "example": "At first, I can't swim."
+        },
+        {
+          "en": "kick",
+          "phonetic": "/kɪk/",
+          "zh": "踢",
+          "example": "Kick the football!"
+        },
+        {
+          "en": "across",
+          "phonetic": "/əˈkrɒs/",
+          "zh": "穿过，越过",
+          "example": "He runs across the field."
+        },
+        {
+          "en": "hope",
+          "phonetic": "/həʊp/",
+          "zh": "希望",
+          "example": "I hope you can win."
+        },
+        {
+          "en": "first",
+          "phonetic": "/fɜːst/",
+          "zh": "最初，第一",
+          "example": "At first, it is hard."
+        },
+        {
+          "en": "fail",
+          "phonetic": "/feɪl/",
+          "zh": "失败",
+          "example": "It's OK to fail."
+        },
+        {
+          "en": "give",
+          "phonetic": "/ɡɪv/",
+          "zh": "给",
+          "example": "Never give up!"
+        },
+        {
+          "en": "never",
+          "phonetic": "/ˈnevə(r)/",
+          "zh": "从不，决不",
+          "example": "Never stop trying."
+        },
+        {
+          "en": "player",
+          "phonetic": "/ˈpleɪə(r)/",
+          "zh": "运动员，选手",
+          "example": "He is a great player."
+        },
+        {
+          "en": "try",
+          "phonetic": "/traɪ/",
+          "zh": "尝试，努力",
+          "example": "Try your best!"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "at first",
+          "zh": "起初，开始时"
+        },
+        {
+          "en": "Sports Day",
+          "zh": "运动日，学校运动会"
+        },
+        {
+          "en": "play ping-pong",
+          "zh": "打乒乓球"
+        },
+        {
+          "en": "play volleyball",
+          "zh": "打排球"
+        },
+        {
+          "en": "play football",
+          "zh": "踢足球"
+        },
+        {
+          "en": "play basketball",
+          "zh": "打篮球"
+        },
+        {
+          "en": "jump high",
+          "zh": "跳得高"
+        },
+        {
+          "en": "jump far",
+          "zh": "跳得远"
+        },
+        {
+          "en": "run fast",
+          "zh": "跑得快"
+        },
+        {
+          "en": "give up",
+          "zh": "放弃"
+        },
+        {
+          "en": "try your best",
+          "zh": "尽你最大努力"
+        },
+        {
+          "en": "work hard",
+          "zh": "努力训练/学习"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "I love sports.",
+          "zh": "我热爱体育运动。",
+          "tokens": [
+            "I",
+            "love",
+            "sports",
+            "."
+          ],
+          "note": "love + 某事物，表示热爱/喜欢。"
+        },
+        {
+          "en": "Can you jump high?",
+          "zh": "你能跳得高吗？",
+          "tokens": [
+            "Can",
+            "you",
+            "jump",
+            "high",
+            "?"
+          ],
+          "note": "Can + 主语 + 动词原形？用于询问能力。"
+        },
+        {
+          "en": "Can she jump far?",
+          "zh": "她能跳得远吗？",
+          "tokens": [
+            "Can",
+            "she",
+            "jump",
+            "far",
+            "?"
+          ],
+          "note": "can 没有人称变化，she 后面也用 can。"
+        },
+        {
+          "en": "I can play ping-pong.",
+          "zh": "我会打乒乓球。",
+          "tokens": [
+            "I",
+            "can",
+            "play",
+            "ping-pong",
+            "."
+          ],
+          "note": "球类运动前不加定冠词 the。"
+        },
+        {
+          "en": "I can't run very fast.",
+          "zh": "我跑得不是很快。",
+          "tokens": [
+            "I",
+            "can't",
+            "run",
+            "very",
+            "fast",
+            "."
+          ],
+          "note": "can't = can not，表示“不能/不会”。"
+        },
+        {
+          "en": "It is OK to fail.",
+          "zh": "失败也没关系。",
+          "tokens": [
+            "It",
+            "is",
+            "OK",
+            "to",
+            "fail",
+            "."
+          ],
+          "note": "It's OK to do sth. 做某事没关系。"
+        },
+        {
+          "en": "Never give up!",
+          "zh": "永不放弃！",
+          "tokens": [
+            "Never",
+            "give",
+            "up",
+            "!"
+          ],
+          "note": "祈使句，用来鼓励别人不要放弃。"
+        },
+        {
+          "en": "Work hard and try your best!",
+          "zh": "努力训练，尽你最大努力！",
+          "tokens": [
+            "Work",
+            "hard",
+            "and",
+            "try",
+            "your",
+            "best",
+            "!"
+          ],
+          "note": "try one's best 尽某人最大努力。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "句型语法",
+          "type": "choice",
+          "question": "— Can you swim?\n— No, I ____.",
+          "options": [
+            "can",
+            "can't",
+            "do",
+            "am"
+          ],
+          "answer": "can't",
+          "explanation": "由 Can 提问的否定回答用 No, I can't."
+        },
+        {
+          "category": "句型语法",
+          "type": "choice",
+          "question": "Daming can ____ basketball very well.",
+          "options": [
+            "play",
+            "plays",
+            "playing",
+            "to play"
+          ],
+          "answer": "play",
+          "explanation": "情态动词 can 后面必须接动词原形 play。"
+        },
+        {
+          "category": "词组搭配",
+          "type": "choice",
+          "question": "Don't ____! You can do it next time.",
+          "options": [
+            "give up",
+            "jump high",
+            "at first",
+            "Sports Day"
+          ],
+          "answer": "give up",
+          "explanation": "give up 意为“放弃”，Don't give up! 表示“不要放弃！”。"
+        }
+      ]
+    },
+    "data/grade4/english/unit2.json": {
+      "unitId": "g4_en_u2",
+      "title": "Unit 2 Helping at home",
+      "words": [
+        {
+          "en": "help",
+          "phonetic": "/help/",
+          "zh": "帮助，帮忙",
+          "example": "I can help at home."
+        },
+        {
+          "en": "home",
+          "phonetic": "/həʊm/",
+          "zh": "家",
+          "example": "Welcome to my home."
+        },
+        {
+          "en": "sunshine",
+          "phonetic": "/ˈsʌnʃaɪn/",
+          "zh": "阳光",
+          "example": "She is the sunshine of our family."
+        },
+        {
+          "en": "sometimes",
+          "phonetic": "/ˈsʌmtaɪmz/",
+          "zh": "有时",
+          "example": "Sometimes Mum feels tired."
+        },
+        {
+          "en": "feel",
+          "phonetic": "/fiːl/",
+          "zh": "觉得，感到",
+          "example": "How do you feel today?"
+        },
+        {
+          "en": "tired",
+          "phonetic": "/ˈtaɪəd/",
+          "zh": "疲惫的，累的",
+          "example": "My dad is very tired."
+        },
+        {
+          "en": "helpful",
+          "phonetic": "/ˈhelpfl/",
+          "zh": "乐于助人的",
+          "example": "You are so helpful!"
+        },
+        {
+          "en": "warm",
+          "phonetic": "/wɔːm/",
+          "zh": "温暖的；使暖和",
+          "example": "The room is warm."
+        },
+        {
+          "en": "ill",
+          "phonetic": "/ɪl/",
+          "zh": "生病的",
+          "example": "My grandma is ill today."
+        },
+        {
+          "en": "busy",
+          "phonetic": "/ˈbɪzi/",
+          "zh": "忙碌的",
+          "example": "My mum is very busy."
+        },
+        {
+          "en": "sweep",
+          "phonetic": "/swiːp/",
+          "zh": "扫，打扫",
+          "example": "I can sweep the floor."
+        },
+        {
+          "en": "floor",
+          "phonetic": "/flɔː(r)/",
+          "zh": "地板，地面",
+          "example": "The floor is clean now."
+        },
+        {
+          "en": "wash",
+          "phonetic": "/wɒʃ/",
+          "zh": "洗",
+          "example": "Let's wash the dishes."
+        },
+        {
+          "en": "feed",
+          "phonetic": "/fiːd/",
+          "zh": "喂养",
+          "example": "I feed the dog every morning."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "at home",
+          "zh": "在家里"
+        },
+        {
+          "en": "help at home",
+          "zh": "在家帮忙"
+        },
+        {
+          "en": "sweep the floor",
+          "zh": "扫地"
+        },
+        {
+          "en": "make the bed",
+          "zh": "整理床铺"
+        },
+        {
+          "en": "feed the dog",
+          "zh": "喂狗"
+        },
+        {
+          "en": "take out the rubbish",
+          "zh": "倒垃圾"
+        },
+        {
+          "en": "wash the dishes",
+          "zh": "洗碗盘"
+        },
+        {
+          "en": "take care of",
+          "zh": "照顾，照料"
+        },
+        {
+          "en": "warm up",
+          "zh": "使暖和起来"
+        },
+        {
+          "en": "feel tired",
+          "zh": "感到疲惫"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "May I help you?",
+          "zh": "我可以帮你吗？",
+          "tokens": [
+            "May",
+            "I",
+            "help",
+            "you",
+            "?"
+          ],
+          "note": "May I ...? 用于礼貌地请求或主动提供帮助。"
+        },
+        {
+          "en": "I can sweep the floor.",
+          "zh": "我会扫地。",
+          "tokens": [
+            "I",
+            "can",
+            "sweep",
+            "the",
+            "floor",
+            "."
+          ],
+          "note": "can + 动词原形 sweep。"
+        },
+        {
+          "en": "Sometimes Mum feels tired.",
+          "zh": "妈妈有时觉得很累。",
+          "tokens": [
+            "Sometimes",
+            "Mum",
+            "feels",
+            "tired",
+            "."
+          ],
+          "note": "Mum 是第三人称单数，一般现在时动词 feel 加 s。"
+        },
+        {
+          "en": "My dad is ill and my mum is busy.",
+          "zh": "我爸爸生病了，我妈妈很忙。",
+          "tokens": [
+            "My",
+            "dad",
+            "is",
+            "ill",
+            "and",
+            "my",
+            "mum",
+            "is",
+            "busy",
+            "."
+          ],
+          "note": "用 and 连接两个并列句子。"
+        },
+        {
+          "en": "She is the sunshine of our family.",
+          "zh": "她是我们家的阳光。",
+          "tokens": [
+            "She",
+            "is",
+            "the",
+            "sunshine",
+            "of",
+            "our",
+            "family",
+            "."
+          ],
+          "note": "the sunshine of ... ……的阳光/开心果。"
+        },
+        {
+          "en": "Can you take out the rubbish?",
+          "zh": "你能去倒一下垃圾吗？",
+          "tokens": [
+            "Can",
+            "you",
+            "take",
+            "out",
+            "the",
+            "rubbish",
+            "?"
+          ],
+          "note": "take out the rubbish 倒垃圾。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "句型语法",
+          "type": "choice",
+          "question": "— May I help you wash the dishes?\n— ____!",
+          "options": [
+            "Thank you",
+            "I'm sorry",
+            "Goodbye",
+            "You're welcome"
+          ],
+          "answer": "Thank you",
+          "explanation": "别人主动提出帮忙时，礼貌地回答 Thank you! / Sure!。"
+        },
+        {
+          "category": "词组搭配",
+          "type": "choice",
+          "question": "After getting up, I always ____.",
+          "options": [
+            "make the bed",
+            "feed the dog",
+            "take care of",
+            "warm up"
+          ],
+          "answer": "make the bed",
+          "explanation": "起床后整理床铺是 make the bed。"
+        }
+      ]
+    },
+    "data/grade4/english/unit3.json": {
+      "unitId": "g4_en_u3",
+      "title": "Unit 3 What's the weather like?",
+      "words": [
+        {
+          "en": "weather",
+          "phonetic": "/ˈweðə(r)/",
+          "zh": "天气",
+          "example": "What's the weather like today?"
+        },
+        {
+          "en": "sunny",
+          "phonetic": "/ˈsʌni/",
+          "zh": "晴朗的",
+          "example": "It's sunny and warm."
+        },
+        {
+          "en": "cloud",
+          "phonetic": "/klaʊd/",
+          "zh": "云，云朵",
+          "example": "Look at the white clouds."
+        },
+        {
+          "en": "cloudy",
+          "phonetic": "/ˈklaʊdi/",
+          "zh": "多云的",
+          "example": "It is cloudy today."
+        },
+        {
+          "en": "wind",
+          "phonetic": "/wɪnd/",
+          "zh": "风",
+          "example": "The wind blows hard."
+        },
+        {
+          "en": "windy",
+          "phonetic": "/ˈwɪndi/",
+          "zh": "多风的，刮风的",
+          "example": "It's windy outside."
+        },
+        {
+          "en": "rain",
+          "phonetic": "/reɪn/",
+          "zh": "雨；下雨",
+          "example": "It is going to rain."
+        },
+        {
+          "en": "rainy",
+          "phonetic": "/ˈreɪni/",
+          "zh": "下雨的，多雨的",
+          "example": "Take an umbrella on rainy days."
+        },
+        {
+          "en": "snow",
+          "phonetic": "/snəʊ/",
+          "zh": "雪；下雪",
+          "example": "I love white snow."
+        },
+        {
+          "en": "snowy",
+          "phonetic": "/ˈsnəʊi/",
+          "zh": "下雪的",
+          "example": "It's cold and snowy."
+        },
+        {
+          "en": "blow",
+          "phonetic": "/bləʊ/",
+          "zh": "吹",
+          "example": "The wind blows."
+        },
+        {
+          "en": "umbrella",
+          "phonetic": "/ʌmˈbrelə/",
+          "zh": "雨伞",
+          "example": "Take your umbrella."
+        },
+        {
+          "en": "hot",
+          "phonetic": "/hɒt/",
+          "zh": "炎热的",
+          "example": "It's very hot today."
+        },
+        {
+          "en": "cold",
+          "phonetic": "/kəʊld/",
+          "zh": "寒冷的",
+          "example": "Put on your coat, it's cold."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "weather report",
+          "zh": "天气预报"
+        },
+        {
+          "en": "go out",
+          "zh": "外出，出去"
+        },
+        {
+          "en": "stay at home",
+          "zh": "待在家里"
+        },
+        {
+          "en": "sunny and hot",
+          "zh": "晴朗且炎热"
+        },
+        {
+          "en": "windy and cool",
+          "zh": "多风且凉爽"
+        },
+        {
+          "en": "cold and snowy",
+          "zh": "寒冷且下雪"
+        },
+        {
+          "en": "in Beijing",
+          "zh": "在北京"
+        },
+        {
+          "en": "take an umbrella",
+          "zh": "带一把雨伞"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "What's the weather like today?",
+          "zh": "今天天气怎么样？",
+          "tokens": [
+            "What's",
+            "the",
+            "weather",
+            "like",
+            "today",
+            "?"
+          ],
+          "note": "询问天气核心句型：What's the weather like ...?"
+        },
+        {
+          "en": "It is sunny and warm.",
+          "zh": "天气晴朗又温暖。",
+          "tokens": [
+            "It",
+            "is",
+            "sunny",
+            "and",
+            "warm",
+            "."
+          ],
+          "note": "用 It is + 天气形容词 来回答天气状况。"
+        },
+        {
+          "en": "Take your umbrella.",
+          "zh": "带上你的雨伞。",
+          "tokens": [
+            "Take",
+            "your",
+            "umbrella",
+            "."
+          ],
+          "note": "祈使句，动词原形 Take 开头。"
+        },
+        {
+          "en": "Let's go out and play!",
+          "zh": "咱们出去玩吧！",
+          "tokens": [
+            "Let's",
+            "go",
+            "out",
+            "and",
+            "play",
+            "!"
+          ],
+          "note": "Let's + 动词原形，表示提出建议。"
+        },
+        {
+          "en": "It is windy and cool in autumn.",
+          "zh": "秋天多风又凉爽。",
+          "tokens": [
+            "It",
+            "is",
+            "windy",
+            "and",
+            "cool",
+            "in",
+            "autumn",
+            "."
+          ],
+          "note": "在某个季节用介词 in。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "核心句型",
+          "type": "choice",
+          "question": "— ____ is the weather like in Qingdao?\n— It's windy.",
+          "options": [
+            "What",
+            "How",
+            "Where",
+            "Who"
+          ],
+          "answer": "What",
+          "explanation": "句中有 like 时，询问天气用 What's the weather like...?"
+        },
+        {
+          "category": "构词规律",
+          "type": "choice",
+          "question": "sun → sunny，那么 rain 对应的天气形容词是？",
+          "options": [
+            "rainy",
+            "rains",
+            "raining",
+            "rained"
+          ],
+          "answer": "rainy",
+          "explanation": "名词加后缀 -y 变天气形容词：rain → rainy，wind → windy，cloud → cloudy。"
+        }
+      ]
+    },
+    "data/grade4/english/unit4.json": {
+      "unitId": "g4_en_u4",
+      "title": "Unit 4 Wonderful seasons",
+      "words": [
+        {
+          "en": "season",
+          "phonetic": "/ˈsiːzn/",
+          "zh": "季节",
+          "example": "There are four seasons in a year."
+        },
+        {
+          "en": "spring",
+          "phonetic": "/sprɪŋ/",
+          "zh": "春天",
+          "example": "Spring is warm and green."
+        },
+        {
+          "en": "summer",
+          "phonetic": "/ˈsʌmə(r)/",
+          "zh": "夏天",
+          "example": "I can swim in summer."
+        },
+        {
+          "en": "autumn",
+          "phonetic": "/ˈɔːtəm/",
+          "zh": "秋天",
+          "example": "Autumn is cool."
+        },
+        {
+          "en": "winter",
+          "phonetic": "/ˈwɪntə(r)/",
+          "zh": "冬天",
+          "example": "Winter is cold and white."
+        },
+        {
+          "en": "warm",
+          "phonetic": "/wɔːm/",
+          "zh": "温暖的",
+          "example": "It is warm in spring."
+        },
+        {
+          "en": "cool",
+          "phonetic": "/kuːl/",
+          "zh": "凉爽的",
+          "example": "It is cool in autumn."
+        },
+        {
+          "en": "favourite",
+          "phonetic": "/ˈfeɪvərɪt/",
+          "zh": "最喜欢的",
+          "example": "What's your favourite season?"
+        },
+        {
+          "en": "kite",
+          "phonetic": "/kaɪt/",
+          "zh": "风筝",
+          "example": "We fly kites in spring."
+        },
+        {
+          "en": "snowman",
+          "phonetic": "/ˈsnəʊmæn/",
+          "zh": "雪人",
+          "example": "Let's make a snowman."
+        },
+        {
+          "en": "clothes",
+          "phonetic": "/kləʊðz/",
+          "zh": "衣服",
+          "example": "We wear warm clothes."
+        },
+        {
+          "en": "wonderful",
+          "phonetic": "/ˈwʌndəfl/",
+          "zh": "精彩的，美妙的",
+          "example": "Seasons are wonderful."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "four seasons",
+          "zh": "四个季节"
+        },
+        {
+          "en": "favourite season",
+          "zh": "最喜欢的季节"
+        },
+        {
+          "en": "fly kites",
+          "zh": "放风筝"
+        },
+        {
+          "en": "go swimming",
+          "zh": "去游泳"
+        },
+        {
+          "en": "make a snowman",
+          "zh": "堆雪人"
+        },
+        {
+          "en": "wear warm clothes",
+          "zh": "穿暖和的衣服"
+        },
+        {
+          "en": "in spring",
+          "zh": "在春天"
+        },
+        {
+          "en": "in winter",
+          "zh": "在冬天"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "What's your favourite season?",
+          "zh": "你最喜欢的季节是什么？",
+          "tokens": [
+            "What's",
+            "your",
+            "favourite",
+            "season",
+            "?"
+          ],
+          "note": "询问最喜欢的季节。"
+        },
+        {
+          "en": "My favourite season is spring.",
+          "zh": "我最喜欢的季节是春天。",
+          "tokens": [
+            "My",
+            "favourite",
+            "season",
+            "is",
+            "spring",
+            "."
+          ],
+          "note": "My favourite ... is ... 表示“我最喜欢的……是……”。"
+        },
+        {
+          "en": "We can fly kites in spring.",
+          "zh": "我们可以在春天放风筝。",
+          "tokens": [
+            "We",
+            "can",
+            "fly",
+            "kites",
+            "in",
+            "spring",
+            "."
+          ],
+          "note": "fly kites 放风筝。"
+        },
+        {
+          "en": "Summer is hot and I can go swimming.",
+          "zh": "夏天很热，我可以去游泳。",
+          "tokens": [
+            "Summer",
+            "is",
+            "hot",
+            "and",
+            "I",
+            "can",
+            "go",
+            "swimming",
+            "."
+          ],
+          "note": "go swimming 去游泳（go + 动词-ing 表示去做某项活动）。"
+        },
+        {
+          "en": "We wear warm clothes in winter.",
+          "zh": "我们在冬天穿暖和的衣服。",
+          "tokens": [
+            "We",
+            "wear",
+            "warm",
+            "clothes",
+            "in",
+            "winter",
+            "."
+          ],
+          "note": "wear 穿着；clothes 衣服（常用复数）。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "季节常识",
+          "type": "choice",
+          "question": "In ____, it's cold and we can make a snowman.",
+          "options": [
+            "spring",
+            "summer",
+            "autumn",
+            "winter"
+          ],
+          "answer": "winter",
+          "explanation": "堆雪人（make a snowman）是冬天（winter）的活动。"
+        },
+        {
+          "category": "词组搭配",
+          "type": "choice",
+          "question": "It's hot in summer. Let's ____.",
+          "options": [
+            "go swimming",
+            "make a snowman",
+            "wear warm clothes",
+            "fly kites"
+          ],
+          "answer": "go swimming",
+          "explanation": "夏天炎热适合去游泳（go swimming）。"
+        }
+      ]
+    },
+    "data/grade4/english/unit5.json": {
+      "unitId": "g4_en_u5",
+      "title": "Unit 5 Let's go!",
+      "words": [
+        {
+          "en": "travel",
+          "phonetic": "/ˈtrævl/",
+          "zh": "旅行",
+          "example": "We love to travel."
+        },
+        {
+          "en": "bus",
+          "phonetic": "/bʌs/",
+          "zh": "公共汽车",
+          "example": "I go to school by bus."
+        },
+        {
+          "en": "car",
+          "phonetic": "/kɑː(r)/",
+          "zh": "小汽车",
+          "example": "My dad drives a car."
+        },
+        {
+          "en": "train",
+          "phonetic": "/treɪn/",
+          "zh": "火车",
+          "example": "We go to Beijing by train."
+        },
+        {
+          "en": "plane",
+          "phonetic": "/pleɪn/",
+          "zh": "飞机",
+          "example": "The plane is very fast."
+        },
+        {
+          "en": "bike",
+          "phonetic": "/baɪk/",
+          "zh": "自行车",
+          "example": "She goes to the park by bike."
+        },
+        {
+          "en": "ship",
+          "phonetic": "/ʃɪp/",
+          "zh": "轮船",
+          "example": "Look at that big ship."
+        },
+        {
+          "en": "subway",
+          "phonetic": "/ˈsʌbweɪ/",
+          "zh": "地铁",
+          "example": "I take the subway to the zoo."
+        },
+        {
+          "en": "truck",
+          "phonetic": "/trʌk/",
+          "zh": "卡车",
+          "example": "A big truck is on the road."
+        },
+        {
+          "en": "foot",
+          "phonetic": "/fʊt/",
+          "zh": "脚，足",
+          "example": "I go to school on foot."
+        },
+        {
+          "en": "school",
+          "phonetic": "/skuːl/",
+          "zh": "学校",
+          "example": "Let's go to school."
+        },
+        {
+          "en": "park",
+          "phonetic": "/pɑːk/",
+          "zh": "公园",
+          "example": "Let's go to the park!"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "by bus",
+          "zh": "乘公交车"
+        },
+        {
+          "en": "by car",
+          "zh": "坐小汽车"
+        },
+        {
+          "en": "by train",
+          "zh": "乘火车"
+        },
+        {
+          "en": "by plane",
+          "zh": "乘飞机"
+        },
+        {
+          "en": "by bike",
+          "zh": "骑自行车"
+        },
+        {
+          "en": "by subway",
+          "zh": "乘地铁"
+        },
+        {
+          "en": "on foot",
+          "zh": "步行，走路"
+        },
+        {
+          "en": "go to school",
+          "zh": "去上学"
+        },
+        {
+          "en": "good idea",
+          "zh": "好主意"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "How do you go to school?",
+          "zh": "你怎样去上学？",
+          "tokens": [
+            "How",
+            "do",
+            "you",
+            "go",
+            "to",
+            "school",
+            "?"
+          ],
+          "note": "How do you go to ...? 用于询问出行交通方式。"
+        },
+        {
+          "en": "I go to school by bus.",
+          "zh": "我乘公交车去上学。",
+          "tokens": [
+            "I",
+            "go",
+            "to",
+            "school",
+            "by",
+            "bus",
+            "."
+          ],
+          "note": "by + 交通工具（中间不加 a/the）。"
+        },
+        {
+          "en": "She goes to the park by bike.",
+          "zh": "她骑自行车去公园。",
+          "tokens": [
+            "She",
+            "goes",
+            "to",
+            "the",
+            "park",
+            "by",
+            "bike",
+            "."
+          ],
+          "note": "主语是 She（第三人称单数），go 变成 goes。"
+        },
+        {
+          "en": "We go to Beijing by plane.",
+          "zh": "我们乘飞机去北京。",
+          "tokens": [
+            "We",
+            "go",
+            "to",
+            "Beijing",
+            "by",
+            "plane",
+            "."
+          ],
+          "note": "by plane 乘飞机。"
+        },
+        {
+          "en": "Let's go on foot!",
+          "zh": "我们步行去吧！",
+          "tokens": [
+            "Let's",
+            "go",
+            "on",
+            "foot",
+            "!"
+          ],
+          "note": "注意：步行用 on foot，不用 by foot。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "介词搭配",
+          "type": "choice",
+          "question": "My home is near the school. I go to school ____ foot.",
+          "options": [
+            "on",
+            "by",
+            "in",
+            "at"
+          ],
+          "answer": "on",
+          "explanation": "固定搭配 on foot（步行），其余交通工具用 by。"
+        },
+        {
+          "category": "核心句型",
+          "type": "choice",
+          "question": "— ____ do you go to the zoo?\n— By subway.",
+          "options": [
+            "How",
+            "What",
+            "Where",
+            "When"
+          ],
+          "answer": "How",
+          "explanation": "询问交通方式（怎样去）用疑问词 How。"
+        }
+      ]
+    },
+    "data/grade4/english/unit6.json": {
+      "unitId": "g4_en_u6",
+      "title": "Unit 6 Find your way",
+      "words": [
+        {
+          "en": "way",
+          "phonetic": "/weɪ/",
+          "zh": "道路，路线",
+          "example": "Can you find your way?"
+        },
+        {
+          "en": "street",
+          "phonetic": "/striːt/",
+          "zh": "街道",
+          "example": "Go down this street."
+        },
+        {
+          "en": "station",
+          "phonetic": "/ˈsteɪʃn/",
+          "zh": "车站",
+          "example": "Where is the bus station?"
+        },
+        {
+          "en": "near",
+          "phonetic": "/nɪə(r)/",
+          "zh": "在……附近",
+          "example": "The park is near my home."
+        },
+        {
+          "en": "behind",
+          "phonetic": "/bɪˈhaɪnd/",
+          "zh": "在……后面",
+          "example": "The zoo is behind the school."
+        },
+        {
+          "en": "left",
+          "phonetic": "/left/",
+          "zh": "左边；向左",
+          "example": "Turn left at the crossing."
+        },
+        {
+          "en": "right",
+          "phonetic": "/raɪt/",
+          "zh": "右边；向右",
+          "example": "Turn right here."
+        },
+        {
+          "en": "straight",
+          "phonetic": "/streɪt/",
+          "zh": "直地，笔直地",
+          "example": "Go straight on."
+        },
+        {
+          "en": "crossing",
+          "phonetic": "/ˈkrɒsɪŋ/",
+          "zh": "十字路口",
+          "example": "Turn left at the crossing."
+        },
+        {
+          "en": "supermarket",
+          "phonetic": "/ˈsuːpəmɑːkɪt/",
+          "zh": "超市",
+          "example": "The supermarket is over there."
+        },
+        {
+          "en": "cinema",
+          "phonetic": "/ˈsɪnəmə/",
+          "zh": "电影院",
+          "example": "Let's go to the cinema."
+        },
+        {
+          "en": "library",
+          "phonetic": "/ˈlaɪbrəri/",
+          "zh": "图书馆",
+          "example": "The library is near the park."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "excuse me",
+          "zh": "打扰一下，劳驾"
+        },
+        {
+          "en": "go straight on",
+          "zh": "直着走"
+        },
+        {
+          "en": "turn left",
+          "zh": "向左转"
+        },
+        {
+          "en": "turn right",
+          "zh": "向右转"
+        },
+        {
+          "en": "at the crossing",
+          "zh": "在十字路口"
+        },
+        {
+          "en": "bus station",
+          "zh": "公交车站"
+        },
+        {
+          "en": "next to",
+          "zh": "紧挨着，在……旁边"
+        },
+        {
+          "en": "over there",
+          "zh": "在那边"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "Excuse me, where is the station?",
+          "zh": "打扰一下，车站在哪里？",
+          "tokens": [
+            "Excuse",
+            "me,",
+            "where",
+            "is",
+            "the",
+            "station",
+            "?"
+          ],
+          "note": "问路前先礼貌地说 Excuse me。"
+        },
+        {
+          "en": "Go straight on.",
+          "zh": "一直往前走。",
+          "tokens": [
+            "Go",
+            "straight",
+            "on",
+            "."
+          ],
+          "note": "指路常用祈使句。"
+        },
+        {
+          "en": "Turn left at the crossing.",
+          "zh": "在十字路口向左转。",
+          "tokens": [
+            "Turn",
+            "left",
+            "at",
+            "the",
+            "crossing",
+            "."
+          ],
+          "note": "at the crossing 在十字路口。"
+        },
+        {
+          "en": "Turn right at the supermarket.",
+          "zh": "在超市处向右转。",
+          "tokens": [
+            "Turn",
+            "right",
+            "at",
+            "the",
+            "supermarket",
+            "."
+          ],
+          "note": "turn right 向右转。"
+        },
+        {
+          "en": "The library is behind the school.",
+          "zh": "图书馆在学校后面。",
+          "tokens": [
+            "The",
+            "library",
+            "is",
+            "behind",
+            "the",
+            "school",
+            "."
+          ],
+          "note": "behind 表示“在……后面”。"
+        },
+        {
+          "en": "It is near the park.",
+          "zh": "它在公园附近。",
+          "tokens": [
+            "It",
+            "is",
+            "near",
+            "the",
+            "park",
+            "."
+          ],
+          "note": "near 表示“在……附近”。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "礼貌用语",
+          "type": "choice",
+          "question": "向陌生人问路时，开头应该礼貌地说：",
+          "options": [
+            "Excuse me",
+            "Thank you",
+            "I'm sorry",
+            "Goodbye"
+          ],
+          "answer": "Excuse me",
+          "explanation": "打扰别人或问路时用 Excuse me。"
+        },
+        {
+          "category": "方位介词",
+          "type": "choice",
+          "question": "Go straight on, and turn ____ at the crossing.",
+          "options": [
+            "left",
+            "near",
+            "way",
+            "street"
+          ],
+          "answer": "left",
+          "explanation": "turn left 向左转 / turn right 向右转。"
+        }
+      ]
+    },
+    "data/grade4/science/unit1.json": {
+      "unitId": "g4_sci_u1",
+      "title": "第一单元 动物王国",
+      "knowledgePoints": [
+        {
+          "title": "1. 蚂蚁与昆虫的共同特征",
+          "content": "蚂蚁的身体分为头、胸、腹三部分，头部有一对触角，胸部长有三对足（6条腿）。像蚂蚁、蝴蝶、蜜蜂、蝗虫这样身体分头、胸、腹三部分、有三对足的动物属于昆虫。"
+        },
+        {
+          "title": "2. 鱼类的共同特征",
+          "content": "鱼类终生生活在水中，身体表面大多覆盖着鳞片，用鳃呼吸，靠鳍游动（尾鳍主要控制前进方向）。"
+        },
+        {
+          "title": "3. 鸟类的共同特征",
+          "content": "鸟类的身体表面覆盖羽毛，具有翼（翅膀）和喙，无齿。注：企鹅、鸵鸟虽然不会飞，但有羽毛、翼和喙，也属于鸟类。"
+        },
+        {
+          "title": "4. 哺乳动物的共同特征",
+          "content": "哺乳动物身体表面大多长有毛，绝大多数是胎生的，用乳汁哺育后代。注意：鲸鱼、蝙蝠都是哺乳动物！"
+        },
+        {
+          "title": "5. 我国的珍稀动物",
+          "content": "大熊猫、藏羚羊、金丝猴、白鳍豚、朱鹮等是我国的珍稀动物。保护珍稀动物最有效的措施是建立自然保护区，保护它们的栖息环境。"
+        }
+      ],
+      "questions": [
+        {
+          "category": "昆虫特征",
+          "type": "choice",
+          "question": "下列动物中，属于昆虫的是？",
+          "options": [
+            "蜘蛛",
+            "蜈蚣",
+            "蝗虫",
+            "蚯蚓"
+          ],
+          "answer": "蝗虫",
+          "explanation": "蝗虫身体分头、胸、腹三部分，有三对足，属于昆虫；蜘蛛有4对足，蜈蚣足更多，均不是昆虫。"
+        },
+        {
+          "category": "哺乳动物",
+          "type": "choice",
+          "question": "下列动物中，属于哺乳动物的是？",
+          "options": [
+            "燕子",
+            "鲨鱼",
+            "大熊猫",
+            "鲫鱼"
+          ],
+          "answer": "大熊猫",
+          "explanation": "大熊猫体表有毛，胎生并用乳汁哺育后代，属于哺乳动物。"
+        },
+        {
+          "category": "鱼类特征",
+          "type": "choice",
+          "question": "鱼在水中游泳时，主要靠什么部位来控制前进的方向？",
+          "options": [
+            "胸鳍",
+            "背鳍",
+            "尾鳍",
+            "腹鳍"
+          ],
+          "answer": "尾鳍",
+          "explanation": "鱼的尾鳍能产生前进动力并决定运动方向。"
+        },
+        {
+          "category": "鸟类特征",
+          "type": "choice",
+          "question": "企鹅不会飞，但它仍然属于鸟类，最主要的依据是？",
+          "options": [
+            "生活在南极",
+            "身体表面覆盖羽毛，有翼和喙",
+            "能下蛋",
+            "喜欢游泳"
+          ],
+          "answer": "身体表面覆盖羽毛，有翼和喙",
+          "explanation": "判断是否为鸟类主要看是否具备体表覆羽、有翼、有喙等共同特征，而非会不会飞。"
+        },
+        {
+          "category": "珍稀动物",
+          "type": "choice",
+          "question": "下列动物中，属于我国特有的珍稀鸟类的是？",
+          "options": [
+            "大熊猫",
+            "朱鹮",
+            "藏羚羊",
+            "金丝猴"
+          ],
+          "answer": "朱鹮",
+          "explanation": "朱鹮被称为“东方宝石”，是我国特有的珍稀鸟类；其余三项属于哺乳动物。"
+        },
+        {
+          "category": "保护措施",
+          "type": "choice",
+          "question": "保护珍稀野生动物最有效的措施是？",
+          "options": [
+            "把它们抓进动物园",
+            "建立自然保护区，保护栖息环境",
+            "全部人工饲养",
+            "禁止任何人研究"
+          ],
+          "answer": "建立自然保护区，保护栖息环境",
+          "explanation": "建立自然保护区能保护动物赖以生存的自然环境，是最有效的就地保护措施。"
+        },
+        {
+          "category": "易错辨析",
+          "type": "judge",
+          "question": "蝙蝠会飞，所以它和鸟类属于同一类动物。",
+          "answer": "错误",
+          "explanation": "蝙蝠体表有毛，胎生哺乳，属于哺乳动物，不是鸟类。"
+        },
+        {
+          "category": "易错辨析",
+          "type": "judge",
+          "question": "鲸鱼生活在海洋里，体形像鱼，所以它也属于鱼类。",
+          "answer": "错误",
+          "explanation": "鲸鱼用肺呼吸，胎生哺乳，属于哺乳动物。"
+        },
+        {
+          "category": "昆虫结构",
+          "type": "fill",
+          "question": "蚂蚁的身体分为头、胸、腹三部分，胸部长有______对足。",
+          "answer": "三",
+          "accept": [
+            "3"
+          ],
+          "explanation": "所有昆虫的共同特征之一都是胸部长有三对足（6条腿）。"
+        },
+        {
+          "category": "鱼类呼吸",
+          "type": "fill",
+          "question": "鱼类终生生活在水中，用______呼吸，靠鳍游动。",
+          "answer": "鳃",
+          "explanation": "鱼通过鳃吸收溶解在水中的氧气来呼吸。"
+        }
+      ]
+    },
+    "data/grade4/science/unit2.json": {
+      "unitId": "g4_sci_u2",
+      "title": "第二单元 冷与热",
+      "knowledgePoints": [
+        {
+          "title": "温度",
+          "content": "物体的冷热程度叫温度，常用单位是摄氏度（℃）。只凭手的感觉判断冷热不准确，要用温度计测量。"
+        },
+        {
+          "title": "温度计的正确使用",
+          "content": "手拿温度计上端；玻璃泡完全浸入水中，不碰容器底和壁；等液柱稳定后读数；视线与液柱顶端相平。"
+        },
+        {
+          "title": "热胀冷缩",
+          "content": "许多物体受热时体积变大，受冷时体积缩小，叫热胀冷缩。固体、液体、气体都有这种性质。夏天车胎打气太足会因气体受热膨胀而爆裂。"
+        },
+        {
+          "title": "热气球上升的秘密",
+          "content": "热气球内的空气受热后体积膨胀、变轻上升，带动热气球升空。"
+        },
+        {
+          "title": "风的形成",
+          "content": "风是空气流动形成的。受热的空气上升，周围较冷的空气流过来补充，就形成了风。"
+        }
+      ],
+      "questions": [
+        {
+          "category": "温度计使用",
+          "type": "choice",
+          "question": "用温度计测水温时，下列做法正确的是？",
+          "options": [
+            "玻璃泡碰到杯底",
+            "把温度计拿出水面读数",
+            "视线与液柱顶端相平",
+            "刚放入水中马上读数"
+          ],
+          "answer": "视线与液柱顶端相平",
+          "explanation": "读数时视线要与液柱顶端相平，并在液柱稳定后读数，不能拿出水面。"
+        },
+        {
+          "category": "热胀冷缩",
+          "type": "choice",
+          "question": "夏天给自行车胎打气不能太足，主要原因是？",
+          "options": [
+            "气体受热膨胀，车胎容易爆裂",
+            "车胎会变软",
+            "气体会漏光",
+            "车子会变重"
+          ],
+          "answer": "气体受热膨胀，车胎容易爆裂",
+          "explanation": "气体热胀冷缩，夏天气温高，胎内气体膨胀，打太足易爆胎。"
+        },
+        {
+          "category": "热气球",
+          "type": "choice",
+          "question": "热气球能够上升，是因为？",
+          "options": [
+            "球内空气受热变轻上升",
+            "球内装满了水",
+            "有绳子拉着",
+            "风把它吹上去"
+          ],
+          "answer": "球内空气受热变轻上升",
+          "explanation": "热空气体积膨胀变轻，会上升。"
+        },
+        {
+          "category": "风的形成",
+          "type": "choice",
+          "question": "自然界中的风是怎样形成的？",
+          "options": [
+            "空气流动形成的",
+            "树叶摇动产生的",
+            "云朵飘动产生的",
+            "海浪推动产生的"
+          ],
+          "answer": "空气流动形成的",
+          "explanation": "冷热不均引起空气流动，形成风。"
+        },
+        {
+          "category": "热胀冷缩",
+          "type": "judge",
+          "question": "固体、液体和气体都有热胀冷缩的性质。",
+          "answer": "正确",
+          "explanation": "多数物质都具有热胀冷缩的性质。"
+        },
+        {
+          "category": "温度感知",
+          "type": "judge",
+          "question": "用手摸一摸就能准确知道水的温度。",
+          "answer": "错误",
+          "explanation": "手的感觉不准确，需要用温度计测量。"
+        },
+        {
+          "category": "生活应用",
+          "type": "judge",
+          "question": "铺设铁轨时，两段铁轨之间要留一定的缝隙，是为了防止铁轨热胀变形。",
+          "answer": "正确",
+          "explanation": "夏天铁轨受热膨胀，留缝隙可防止变形。"
+        },
+        {
+          "category": "温度单位",
+          "type": "fill",
+          "question": "温度的常用单位是摄氏度，用符号______表示。",
+          "answer": "℃",
+          "explanation": "摄氏度符号为 ℃。",
+          "accept": [
+            "°C",
+            "摄氏度"
+          ]
+        }
+      ]
+    },
+    "data/grade4/science/unit3.json": {
+      "unitId": "g4_sci_u3",
+      "title": "第三单元 天气与气候",
+      "knowledgePoints": [
+        {
+          "title": "一天的气温",
+          "content": "一天中，气温最高一般出现在午后2时左右，最低出现在日出前后。测气温要把温度计放在阳光照射不到、空气流通的地方（百叶箱）。"
+        },
+        {
+          "title": "风向和风力",
+          "content": "风向是风吹来的方向，如北风是从北方吹来的风，用风向标测量。风力用风级表示，常见分为0～12级。"
+        },
+        {
+          "title": "降水量",
+          "content": "降水量是一定时间内降落到地面的雨、雪等积聚的深度，单位是毫米，用雨量器测量。"
+        },
+        {
+          "title": "台风",
+          "content": "台风是形成于热带海洋上的强烈风暴，常带来狂风暴雨。台风来临前要关好门窗，不要外出。"
+        },
+        {
+          "title": "天气和气候",
+          "content": "天气是一个地方短时间内的大气状况，变化快；气候是一个地方多年的天气平均状况，比较稳定。“昆明四季如春”描述的是气候。"
+        }
+      ],
+      "questions": [
+        {
+          "category": "一天的气温",
+          "type": "choice",
+          "question": "一般情况下，一天中气温最高的时候大约是？",
+          "options": [
+            "早上6时",
+            "中午12时",
+            "午后2时左右",
+            "晚上8时"
+          ],
+          "answer": "午后2时左右",
+          "explanation": "地面吸热后再加热空气，所以气温最高出现在午后2时左右。"
+        },
+        {
+          "category": "风向",
+          "type": "choice",
+          "question": "“北风”是指？",
+          "options": [
+            "从北方吹来的风",
+            "吹向北方的风",
+            "北方很冷的风",
+            "北极的风"
+          ],
+          "answer": "从北方吹来的风",
+          "explanation": "风向是指风吹来的方向。"
+        },
+        {
+          "category": "测量工具",
+          "type": "choice",
+          "question": "测量降水量使用的工具是？",
+          "options": [
+            "温度计",
+            "风向标",
+            "雨量器",
+            "指南针"
+          ],
+          "answer": "雨量器",
+          "explanation": "雨量器用来测量降水量。"
+        },
+        {
+          "category": "天气与气候",
+          "type": "choice",
+          "question": "下列描述中，属于“气候”的是？",
+          "options": [
+            "今天下午有雷阵雨",
+            "明天晴转多云",
+            "昆明四季如春",
+            "现在风很大"
+          ],
+          "answer": "昆明四季如春",
+          "explanation": "气候是多年天气的平均状况，比较稳定。"
+        },
+        {
+          "category": "防灾",
+          "type": "choice",
+          "question": "台风来临时，下列做法正确的是？",
+          "options": [
+            "到海边看海浪",
+            "关好门窗，待在室内",
+            "到大树下避雨",
+            "去户外放风筝"
+          ],
+          "answer": "关好门窗，待在室内",
+          "explanation": "台风时要待在安全的室内，远离海边和大树。"
+        },
+        {
+          "category": "测气温",
+          "type": "judge",
+          "question": "测量气温时，应该把温度计放在阳光直射的地方。",
+          "answer": "错误",
+          "explanation": "应放在阳光照射不到、空气流通的地方。"
+        },
+        {
+          "category": "降水量单位",
+          "type": "fill",
+          "question": "降水量的单位通常是______。",
+          "answer": "毫米",
+          "explanation": "降水量用毫米（mm）表示。",
+          "accept": [
+            "mm"
+          ]
+        },
+        {
+          "category": "风向工具",
+          "type": "fill",
+          "question": "测量风向的仪器是______。",
+          "answer": "风向标",
+          "explanation": "风向标的箭头指向风吹来的方向。"
+        }
+      ]
+    },
+    "data/grade4/science/unit4.json": {
+      "unitId": "g4_sci_u4",
+      "title": "第四单元 水的三态变化",
+      "knowledgePoints": [
+        {
+          "title": "水蒸发",
+          "content": "水在任何温度下都能从液态变成气态（水蒸气），这种现象叫蒸发。温度越高、空气流动越快、表面积越大，蒸发越快。"
+        },
+        {
+          "title": "水沸腾",
+          "content": "水加热到100℃左右（标准大气压下）会沸腾，内部和表面同时产生大量气泡。沸腾时继续吸热，但温度保持不变。"
+        },
+        {
+          "title": "水蒸气凝结",
+          "content": "水蒸气遇冷变成小水滴的现象叫凝结。冰饮料瓶外壁“出汗”、清晨草叶上的露珠都是凝结现象。"
+        },
+        {
+          "title": "水的三种状态",
+          "content": "水有固态（冰、雪）、液态（水）、气态（水蒸气）三种状态。在温度变化时，三态可以相互转化。"
+        }
+      ],
+      "questions": [
+        {
+          "category": "蒸发",
+          "type": "choice",
+          "question": "湿衣服在哪种条件下干得最快？",
+          "options": [
+            "阴凉无风处",
+            "阳光充足、有风处",
+            "叠起来放在屋里",
+            "放在密封袋里"
+          ],
+          "answer": "阳光充足、有风处",
+          "explanation": "温度高、空气流动快、表面积大，蒸发就快。"
+        },
+        {
+          "category": "沸腾",
+          "type": "choice",
+          "question": "水在沸腾过程中，温度会怎样变化？",
+          "options": [
+            "一直升高",
+            "保持不变",
+            "不断降低",
+            "忽高忽低"
+          ],
+          "answer": "保持不变",
+          "explanation": "沸腾时继续吸热，但温度保持不变。"
+        },
+        {
+          "category": "凝结",
+          "type": "choice",
+          "question": "从冰箱拿出的饮料瓶外壁会出现小水珠，这是？",
+          "options": [
+            "瓶子漏水",
+            "空气中的水蒸气遇冷凝结",
+            "饮料蒸发",
+            "冰在融化"
+          ],
+          "answer": "空气中的水蒸气遇冷凝结",
+          "explanation": "空气中的水蒸气遇到冷的瓶壁凝结成小水珠。"
+        },
+        {
+          "category": "三态",
+          "type": "choice",
+          "question": "下列属于水的固态的是？",
+          "options": [
+            "水蒸气",
+            "雾",
+            "冰",
+            "雨"
+          ],
+          "answer": "冰",
+          "explanation": "冰、雪、霜是固态的水。"
+        },
+        {
+          "category": "蒸发",
+          "type": "judge",
+          "question": "水只有在加热到100℃时才会变成水蒸气。",
+          "answer": "错误",
+          "explanation": "水在任何温度下都能蒸发。"
+        },
+        {
+          "category": "露珠",
+          "type": "judge",
+          "question": "清晨草叶上的露珠是水蒸气凝结形成的。",
+          "answer": "正确",
+          "explanation": "夜间气温降低，空气中的水蒸气遇冷凝结成露珠。"
+        },
+        {
+          "category": "沸点",
+          "type": "fill",
+          "question": "在标准大气压下，水沸腾的温度约为______℃。",
+          "answer": "100",
+          "explanation": "水的沸点约为100℃。"
+        },
+        {
+          "category": "三态",
+          "type": "fill",
+          "question": "水的三种状态是固态、液态和______。",
+          "answer": "气态",
+          "explanation": "水蒸气是气态的水。"
+        }
+      ]
+    },
+    "data/grade4/science/unit5.json": {
+      "unitId": "g4_sci_u5",
+      "title": "第五单元 位置与速度",
+      "knowledgePoints": [
+        {
+          "title": "测量距离和时间",
+          "content": "测量距离用尺子、卷尺等，常用单位有米、厘米；测量时间用钟表、秒表等。用统一标准测量结果才准确。"
+        },
+        {
+          "title": "描述物体位置",
+          "content": "描述物体位置需要说清参照物、方向和距离，例如“书店在学校东面200米处”。"
+        },
+        {
+          "title": "运动与静止",
+          "content": "物体相对于参照物的位置发生变化就是运动的，没有变化就是静止的。"
+        },
+        {
+          "title": "比较运动快慢",
+          "content": "距离相同比时间，用时越短越快；时间相同比距离，距离越长越快。速度 = 距离 ÷ 时间。"
+        }
+      ],
+      "questions": [
+        {
+          "category": "位置描述",
+          "type": "choice",
+          "question": "要准确描述一个物体的位置，需要说清楚？",
+          "options": [
+            "颜色和大小",
+            "参照物、方向和距离",
+            "形状和重量",
+            "名字和用途"
+          ],
+          "answer": "参照物、方向和距离",
+          "explanation": "描述位置的三要素：参照物、方向、距离。"
+        },
+        {
+          "category": "运动快慢",
+          "type": "choice",
+          "question": "小明和小红都跑了50米，小明用了8秒，小红用了10秒，谁跑得快？",
+          "options": [
+            "小明",
+            "小红",
+            "一样快",
+            "无法比较"
+          ],
+          "answer": "小明",
+          "explanation": "距离相同，用时越短越快。"
+        },
+        {
+          "category": "运动快慢",
+          "type": "choice",
+          "question": "两辆车都行驶了1小时，甲车行驶60千米，乙车行驶80千米，谁更快？",
+          "options": [
+            "甲车",
+            "乙车",
+            "一样快",
+            "无法比较"
+          ],
+          "answer": "乙车",
+          "explanation": "时间相同，距离越长越快。"
+        },
+        {
+          "category": "测量工具",
+          "type": "choice",
+          "question": "测量100米跑步用了多长时间，最适合的工具是？",
+          "options": [
+            "挂钟",
+            "秒表",
+            "日历",
+            "沙漏"
+          ],
+          "answer": "秒表",
+          "explanation": "秒表可以精确测量较短的时间。"
+        },
+        {
+          "category": "参照物",
+          "type": "judge",
+          "question": "坐在行驶汽车里的乘客，相对于汽车是静止的。",
+          "answer": "正确",
+          "explanation": "乘客相对于汽车位置没有变化，所以是静止的。"
+        },
+        {
+          "category": "测量",
+          "type": "judge",
+          "question": "用脚步测量距离和用卷尺测量距离一样精确。",
+          "answer": "错误",
+          "explanation": "步测只是估测，用标准工具测量才精确。"
+        },
+        {
+          "category": "速度",
+          "type": "fill",
+          "question": "速度可以用 距离 ÷ ______ 来计算。",
+          "answer": "时间",
+          "explanation": "速度 = 距离 ÷ 时间。"
+        }
+      ]
+    },
+    "data/grade4/science/unit6.json": {
+      "unitId": "g4_sci_u6",
+      "title": "第六单元 技术与生活",
+      "knowledgePoints": [
+        {
+          "title": "刹车的学问",
+          "content": "刹车利用了摩擦力：捏闸时刹车皮紧压车圈，增大摩擦力让车停下。鞋底花纹、防滑垫是增大摩擦；加润滑油、滚珠轴承是减小摩擦。"
+        },
+        {
+          "title": "面团长大了",
+          "content": "发面时加入酵母菌，酵母菌在温暖湿润的环境中产生二氧化碳气体，使面团膨胀变松软。"
+        },
+        {
+          "title": "发酵技术",
+          "content": "发酵技术还用于制作酸奶、醋、酱油、面包等。"
+        },
+        {
+          "title": "科学与技术",
+          "content": "科学是认识世界（回答“为什么”），技术是改造世界（解决“怎么做”）。为满足人们需求而设计制造的物品叫技术产品。"
+        }
+      ],
+      "questions": [
+        {
+          "category": "摩擦力",
+          "type": "choice",
+          "question": "自行车刹车时能停下来，主要利用了？",
+          "options": [
+            "重力",
+            "摩擦力",
+            "弹力",
+            "浮力"
+          ],
+          "answer": "摩擦力",
+          "explanation": "刹车皮与车圈之间的摩擦力使车停下。"
+        },
+        {
+          "category": "摩擦力",
+          "type": "choice",
+          "question": "下列做法中，属于减小摩擦的是？",
+          "options": [
+            "鞋底做出花纹",
+            "雪天路面撒沙子",
+            "给车轴加润滑油",
+            "浴室铺防滑垫"
+          ],
+          "answer": "给车轴加润滑油",
+          "explanation": "加润滑油可以减小摩擦，其余都是增大摩擦。"
+        },
+        {
+          "category": "发酵",
+          "type": "choice",
+          "question": "面团发酵后变得松软多孔，是因为酵母菌产生了？",
+          "options": [
+            "氧气",
+            "二氧化碳",
+            "水",
+            "氮气"
+          ],
+          "answer": "二氧化碳",
+          "explanation": "酵母菌发酵产生二氧化碳气体，使面团膨胀。"
+        },
+        {
+          "category": "发酵应用",
+          "type": "choice",
+          "question": "下列食品中，制作时利用了发酵技术的是？",
+          "options": [
+            "酸奶",
+            "白糖",
+            "食盐",
+            "矿泉水"
+          ],
+          "answer": "酸奶",
+          "explanation": "酸奶是利用乳酸菌发酵制成的。"
+        },
+        {
+          "category": "酵母菌",
+          "type": "judge",
+          "question": "酵母菌在寒冷干燥的环境中发酵最快。",
+          "answer": "错误",
+          "explanation": "酵母菌适合在温暖湿润的环境中发酵。"
+        },
+        {
+          "category": "技术产品",
+          "type": "judge",
+          "question": "手机、电灯、桥梁都属于技术产品。",
+          "answer": "正确",
+          "explanation": "为满足人类需求设计制造的物品都是技术产品。"
+        },
+        {
+          "category": "科学与技术",
+          "type": "fill",
+          "question": "______侧重于认识世界，技术侧重于改造世界。",
+          "answer": "科学",
+          "explanation": "科学回答“为什么”，技术解决“怎么做”。"
+        }
+      ]
+    },
+    "data/grade6/english/unit1.json": {
+      "unitId": "g6_en_u1",
+      "title": "Unit 1 What do you do with money?",
+      "words": [
+        {
+          "en": "money",
+          "phonetic": "/ˈmʌni/",
+          "zh": "钱，金钱",
+          "example": "What do you do with money?"
+        },
+        {
+          "en": "save",
+          "phonetic": "/seɪv/",
+          "zh": "储蓄，存（钱）",
+          "example": "I save some money in my money box."
+        },
+        {
+          "en": "spend",
+          "phonetic": "/spend/",
+          "zh": "用（钱），花费",
+          "example": "I spend some money on books."
+        },
+        {
+          "en": "pocket",
+          "phonetic": "/ˈpɒkɪt/",
+          "zh": "口袋",
+          "example": "I get some pocket money every week."
+        },
+        {
+          "en": "shopkeeper",
+          "phonetic": "/ˈʃɒpkiːpə(r)/",
+          "zh": "店主",
+          "example": "The shopkeeper is very kind."
+        },
+        {
+          "en": "gold",
+          "phonetic": "/ɡəʊld/",
+          "zh": "金，黄金",
+          "example": "Gold isn't everything."
+        },
+        {
+          "en": "golden",
+          "phonetic": "/ˈɡəʊldən/",
+          "zh": "金色的，金黄色的",
+          "example": "It is a golden key."
+        },
+        {
+          "en": "even",
+          "phonetic": "/ˈiːv(ə)n/",
+          "zh": "甚至",
+          "example": "He even saves his birthday money."
+        },
+        {
+          "en": "smile",
+          "phonetic": "/smaɪl/",
+          "zh": "微笑",
+          "example": "She gives me a big smile."
+        },
+        {
+          "en": "choice",
+          "phonetic": "/tʃɔɪs/",
+          "zh": "选择",
+          "example": "Saving money is a good choice."
+        },
+        {
+          "en": "crayon",
+          "phonetic": "/ˈkreɪən/",
+          "zh": "彩色蜡笔",
+          "example": "I want to buy some crayons."
+        },
+        {
+          "en": "everything",
+          "phonetic": "/ˈevriθɪŋ/",
+          "zh": "每件事物，一切",
+          "example": "Gold isn't everything."
+        },
+        {
+          "en": "present",
+          "phonetic": "/ˈpreznt/",
+          "zh": "礼物",
+          "example": "I bought a present for my mum."
+        },
+        {
+          "en": "snack",
+          "phonetic": "/snæk/",
+          "zh": "零食",
+          "example": "Sometimes I spend a little on snacks."
+        },
+        {
+          "en": "clang",
+          "phonetic": "/klæŋ/",
+          "zh": "发出叮当声",
+          "example": "The coins go clang in the box."
+        },
+        {
+          "en": "bought",
+          "phonetic": "/bɔːt/",
+          "zh": "买（buy的过去式）",
+          "example": "Last week I bought a present."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "pocket money",
+          "zh": "零花钱"
+        },
+        {
+          "en": "money box",
+          "zh": "存钱罐"
+        },
+        {
+          "en": "save money",
+          "zh": "存钱，储蓄"
+        },
+        {
+          "en": "spend money on",
+          "zh": "把钱花在……上"
+        },
+        {
+          "en": "a good choice",
+          "zh": "一个好选择"
+        },
+        {
+          "en": "buy a present",
+          "zh": "买一份礼物"
+        },
+        {
+          "en": "every week",
+          "zh": "每周"
+        },
+        {
+          "en": "last week",
+          "zh": "上周"
+        },
+        {
+          "en": "how much",
+          "zh": "多少钱"
+        },
+        {
+          "en": "a little",
+          "zh": "一点儿"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "What do you do with your pocket money?",
+          "zh": "你怎样使用你的零花钱？",
+          "tokens": [
+            "What",
+            "do",
+            "you",
+            "do",
+            "with",
+            "your",
+            "pocket",
+            "money",
+            "?"
+          ],
+          "note": "do with ... 表示“处理、使用……”。"
+        },
+        {
+          "en": "I get some pocket money every week.",
+          "zh": "我每周都会得到一些零花钱。",
+          "tokens": [
+            "I",
+            "get",
+            "some",
+            "pocket",
+            "money",
+            "every",
+            "week",
+            "."
+          ],
+          "note": "every week 表示“每周”，常用于一般现在时。"
+        },
+        {
+          "en": "I spend some money on books.",
+          "zh": "我花一些钱买书。",
+          "tokens": [
+            "I",
+            "spend",
+            "some",
+            "money",
+            "on",
+            "books",
+            "."
+          ],
+          "note": "固定搭配：spend money on sth. 把钱花在某物上。"
+        },
+        {
+          "en": "I save some money in my money box.",
+          "zh": "我把一些钱存进我的存钱罐里。",
+          "tokens": [
+            "I",
+            "save",
+            "some",
+            "money",
+            "in",
+            "my",
+            "money",
+            "box",
+            "."
+          ],
+          "note": "save money in ... 把钱存在……里。"
+        },
+        {
+          "en": "Last week I bought a present for my mum.",
+          "zh": "上周我给妈妈买了一份礼物。",
+          "tokens": [
+            "Last",
+            "week",
+            "I",
+            "bought",
+            "a",
+            "present",
+            "for",
+            "my",
+            "mum",
+            "."
+          ],
+          "note": "last week 表示过去时间，动词 buy 用过去式 bought；buy sth. for sb. 给某人买某物。"
+        },
+        {
+          "en": "Saving money is a good choice.",
+          "zh": "存钱是一个好选择。",
+          "tokens": [
+            "Saving",
+            "money",
+            "is",
+            "a",
+            "good",
+            "choice",
+            "."
+          ],
+          "note": "动名词短语 Saving money 作主语时，谓语动词用单数 is。"
+        },
+        {
+          "en": "Gold isn't everything, but a good choice is.",
+          "zh": "金钱不是一切，但一个好的选择才是。",
+          "tokens": [
+            "Gold",
+            "isn't",
+            "everything,",
+            "but",
+            "a",
+            "good",
+            "choice",
+            "is",
+            "."
+          ],
+          "note": "单元主题金句，强调学会合理选择比金钱更重要。"
+        },
+        {
+          "en": "How much is it?",
+          "zh": "它多少钱？",
+          "tokens": [
+            "How",
+            "much",
+            "is",
+            "it",
+            "?"
+          ],
+          "note": "How much ...? 用于询问物品价格。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "介词搭配",
+          "type": "choice",
+          "question": "I often spend some money ____ storybooks.",
+          "options": [
+            "on",
+            "in",
+            "at",
+            "for"
+          ],
+          "answer": "on",
+          "explanation": "固定搭配 spend money on sth.，表示“把钱花在某物上”。"
+        },
+        {
+          "category": "动词时态",
+          "type": "choice",
+          "question": "Last week I ____ a nice present for my dad.",
+          "options": [
+            "buy",
+            "buys",
+            "bought",
+            "buying"
+          ],
+          "answer": "bought",
+          "explanation": "由 Last week（上周）可知句子用一般过去时，buy 的过去式是 bought。"
+        },
+        {
+          "category": "词组辨析",
+          "type": "choice",
+          "question": "What do you do ____ your pocket money?",
+          "options": [
+            "with",
+            "on",
+            "to",
+            "from"
+          ],
+          "answer": "with",
+          "explanation": "do with ... 为固定搭配，意为“怎样处理/使用……”。"
+        }
+      ]
+    },
+    "data/grade6/english/unit2.json": {
+      "unitId": "g6_en_u2",
+      "title": "Unit 2 What's your opinion?",
+      "words": [
+        {
+          "en": "opinion",
+          "phonetic": "/əˈpɪnjən/",
+          "zh": "意见，看法",
+          "example": "What's your opinion?"
+        },
+        {
+          "en": "fact",
+          "phonetic": "/fækt/",
+          "zh": "事实",
+          "example": "This is a fact."
+        },
+        {
+          "en": "agree",
+          "phonetic": "/əˈɡriː/",
+          "zh": "同意",
+          "example": "I agree with you."
+        },
+        {
+          "en": "disagree",
+          "phonetic": "/ˌdɪsəˈɡriː/",
+          "zh": "不同意",
+          "example": "I disagree with him."
+        },
+        {
+          "en": "different",
+          "phonetic": "/ˈdɪfrənt/",
+          "zh": "不同的",
+          "example": "We have different opinions."
+        },
+        {
+          "en": "debate",
+          "phonetic": "/dɪˈbeɪt/",
+          "zh": "辩论",
+          "example": "We have a debate in class."
+        },
+        {
+          "en": "reason",
+          "phonetic": "/ˈriːzn/",
+          "zh": "理由，原因",
+          "example": "What is your reason?"
+        },
+        {
+          "en": "think",
+          "phonetic": "/θɪŋk/",
+          "zh": "认为，想",
+          "example": "I think it is a good idea."
+        },
+        {
+          "en": "because",
+          "phonetic": "/bɪˈkɒz/",
+          "zh": "因为",
+          "example": "I like it because it is fun."
+        },
+        {
+          "en": "healthy",
+          "phonetic": "/ˈhelθi/",
+          "zh": "健康的",
+          "example": "Fruit is healthy food."
+        },
+        {
+          "en": "peel",
+          "phonetic": "/piːl/",
+          "zh": "果皮",
+          "example": "Apple peel is good for you."
+        },
+        {
+          "en": "important",
+          "phonetic": "/ɪmˈpɔːtnt/",
+          "zh": "重要的",
+          "example": "Sleep is very important."
+        },
+        {
+          "en": "idea",
+          "phonetic": "/aɪˈdɪə/",
+          "zh": "主意，想法",
+          "example": "That is a good idea."
+        },
+        {
+          "en": "true",
+          "phonetic": "/truː/",
+          "zh": "真实的，正确的",
+          "example": "Is it true?"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "in my opinion",
+          "zh": "依我看"
+        },
+        {
+          "en": "agree with",
+          "zh": "同意（某人）"
+        },
+        {
+          "en": "a different opinion",
+          "zh": "不同的看法"
+        },
+        {
+          "en": "fact and opinion",
+          "zh": "事实与观点"
+        },
+        {
+          "en": "good for",
+          "zh": "对……有好处"
+        },
+        {
+          "en": "bad for",
+          "zh": "对……有害"
+        },
+        {
+          "en": "have a debate",
+          "zh": "进行辩论"
+        },
+        {
+          "en": "a good idea",
+          "zh": "一个好主意"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "What's your opinion?",
+          "zh": "你的看法是什么？",
+          "tokens": [
+            "What's",
+            "your",
+            "opinion",
+            "?"
+          ],
+          "note": "询问别人观点的常用句。"
+        },
+        {
+          "en": "In my opinion, apple peel is good for health.",
+          "zh": "依我看，苹果皮对健康有益。",
+          "tokens": [
+            "In",
+            "my",
+            "opinion,",
+            "apple",
+            "peel",
+            "is",
+            "good",
+            "for",
+            "health",
+            "."
+          ],
+          "note": "in my opinion 用于表达个人看法。"
+        },
+        {
+          "en": "I agree with you.",
+          "zh": "我同意你的看法。",
+          "tokens": [
+            "I",
+            "agree",
+            "with",
+            "you",
+            "."
+          ],
+          "note": "agree with sb. 同意某人。"
+        },
+        {
+          "en": "I have a different opinion.",
+          "zh": "我有不同的看法。",
+          "tokens": [
+            "I",
+            "have",
+            "a",
+            "different",
+            "opinion",
+            "."
+          ],
+          "note": "礼貌地表达不同意见。"
+        },
+        {
+          "en": "I think it is important because it helps us.",
+          "zh": "我认为它很重要，因为它帮助我们。",
+          "tokens": [
+            "I",
+            "think",
+            "it",
+            "is",
+            "important",
+            "because",
+            "it",
+            "helps",
+            "us",
+            "."
+          ],
+          "note": "because 引出理由。"
+        },
+        {
+          "en": "Is it a fact or an opinion?",
+          "zh": "这是事实还是观点？",
+          "tokens": [
+            "Is",
+            "it",
+            "a",
+            "fact",
+            "or",
+            "an",
+            "opinion",
+            "?"
+          ],
+          "note": "fact 事实；opinion 观点。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "句型语法",
+          "type": "choice",
+          "question": "— ____ your opinion?\n— I think it's great.",
+          "options": [
+            "What's",
+            "How",
+            "Where",
+            "Who"
+          ],
+          "answer": "What's",
+          "explanation": "询问看法用 What's your opinion?"
+        },
+        {
+          "category": "词组搭配",
+          "type": "choice",
+          "question": "I agree ____ you.",
+          "options": [
+            "with",
+            "to",
+            "on",
+            "for"
+          ],
+          "answer": "with",
+          "explanation": "agree with sb. 同意某人。"
+        },
+        {
+          "category": "事实与观点",
+          "type": "choice",
+          "question": "下面哪一句是“事实（fact）”？",
+          "options": [
+            "Beijing is the capital of China.",
+            "Pandas are the cutest animals.",
+            "Maths is the best subject.",
+            "Summer is the best season."
+          ],
+          "answer": "Beijing is the capital of China.",
+          "explanation": "可以被证明真假的是事实，带个人感受的是观点。"
+        }
+      ]
+    },
+    "data/grade6/english/unit3.json": {
+      "unitId": "g6_en_u3",
+      "title": "Unit 3 Wonderful nature",
+      "words": [
+        {
+          "en": "nature",
+          "phonetic": "/ˈneɪtʃə(r)/",
+          "zh": "自然，大自然",
+          "example": "I love nature."
+        },
+        {
+          "en": "wonderful",
+          "phonetic": "/ˈwʌndəfl/",
+          "zh": "奇妙的，精彩的",
+          "example": "What a wonderful place!"
+        },
+        {
+          "en": "mountain",
+          "phonetic": "/ˈmaʊntən/",
+          "zh": "山，山脉",
+          "example": "The mountain is very high."
+        },
+        {
+          "en": "river",
+          "phonetic": "/ˈrɪvə(r)/",
+          "zh": "河，江",
+          "example": "The river is long."
+        },
+        {
+          "en": "lake",
+          "phonetic": "/leɪk/",
+          "zh": "湖",
+          "example": "The lake is beautiful."
+        },
+        {
+          "en": "desert",
+          "phonetic": "/ˈdezət/",
+          "zh": "沙漠",
+          "example": "The desert is dry and hot."
+        },
+        {
+          "en": "forest",
+          "phonetic": "/ˈfɒrɪst/",
+          "zh": "森林",
+          "example": "Many animals live in the forest."
+        },
+        {
+          "en": "waterfall",
+          "phonetic": "/ˈwɔːtəfɔːl/",
+          "zh": "瀑布",
+          "example": "Look at the big waterfall."
+        },
+        {
+          "en": "grassland",
+          "phonetic": "/ˈɡrɑːslænd/",
+          "zh": "草原",
+          "example": "Horses run on the grassland."
+        },
+        {
+          "en": "wide",
+          "phonetic": "/waɪd/",
+          "zh": "宽的",
+          "example": "The river is wider than the lake."
+        },
+        {
+          "en": "higher",
+          "phonetic": "/ˈhaɪə(r)/",
+          "zh": "更高的",
+          "example": "This mountain is higher."
+        },
+        {
+          "en": "longer",
+          "phonetic": "/ˈlɒŋɡə(r)/",
+          "zh": "更长的",
+          "example": "The Yangtze River is longer."
+        },
+        {
+          "en": "than",
+          "phonetic": "/ðæn/",
+          "zh": "比",
+          "example": "He is taller than me."
+        },
+        {
+          "en": "beautiful",
+          "phonetic": "/ˈbjuːtɪfl/",
+          "zh": "美丽的",
+          "example": "Nature is beautiful."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "natural wonder",
+          "zh": "自然奇观"
+        },
+        {
+          "en": "high mountain",
+          "zh": "高山"
+        },
+        {
+          "en": "long river",
+          "zh": "长河"
+        },
+        {
+          "en": "more beautiful",
+          "zh": "更美丽"
+        },
+        {
+          "en": "in the forest",
+          "zh": "在森林里"
+        },
+        {
+          "en": "protect nature",
+          "zh": "保护大自然"
+        },
+        {
+          "en": "wider than",
+          "zh": "比……更宽"
+        },
+        {
+          "en": "what a wonderful place",
+          "zh": "多么美妙的地方"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "What a wonderful place!",
+          "zh": "多么美妙的地方啊！",
+          "tokens": [
+            "What",
+            "a",
+            "wonderful",
+            "place",
+            "!"
+          ],
+          "note": "What a + 形容词 + 名词！感叹句。"
+        },
+        {
+          "en": "The river is wider than the lake.",
+          "zh": "这条河比那个湖更宽。",
+          "tokens": [
+            "The",
+            "river",
+            "is",
+            "wider",
+            "than",
+            "the",
+            "lake",
+            "."
+          ],
+          "note": "比较级 + than，表示“比……更……”。"
+        },
+        {
+          "en": "This mountain is higher than that one.",
+          "zh": "这座山比那座山更高。",
+          "tokens": [
+            "This",
+            "mountain",
+            "is",
+            "higher",
+            "than",
+            "that",
+            "one",
+            "."
+          ],
+          "note": "that one 代替 that mountain。"
+        },
+        {
+          "en": "The grassland looks greener than the desert.",
+          "zh": "草原看起来比沙漠更绿。",
+          "tokens": [
+            "The",
+            "grassland",
+            "looks",
+            "greener",
+            "than",
+            "the",
+            "desert",
+            "."
+          ],
+          "note": "green 的比较级是 greener。"
+        },
+        {
+          "en": "We should protect nature.",
+          "zh": "我们应该保护大自然。",
+          "tokens": [
+            "We",
+            "should",
+            "protect",
+            "nature",
+            "."
+          ],
+          "note": "should + 动词原形，表示“应该”。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "比较级",
+          "type": "choice",
+          "question": "The Yangtze River is ____ than the Yellow River.",
+          "options": [
+            "longer",
+            "long",
+            "longest",
+            "more long"
+          ],
+          "answer": "longer",
+          "explanation": "有 than 时用比较级 longer。"
+        },
+        {
+          "category": "比较级",
+          "type": "choice",
+          "question": "This waterfall is ____ than that one.",
+          "options": [
+            "more beautiful",
+            "beautifuler",
+            "beautiful",
+            "most beautiful"
+          ],
+          "answer": "more beautiful",
+          "explanation": "多音节形容词比较级用 more + 原级。"
+        },
+        {
+          "category": "感叹句",
+          "type": "choice",
+          "question": "____ wonderful place!",
+          "options": [
+            "What a",
+            "How a",
+            "What",
+            "How"
+          ],
+          "answer": "What a",
+          "explanation": "What a + 形容词 + 单数名词！"
+        }
+      ]
+    },
+    "data/grade6/english/unit4.json": {
+      "unitId": "g6_en_u4",
+      "title": "Unit 4 We can do it!",
+      "words": [
+        {
+          "en": "able",
+          "phonetic": "/ˈeɪbl/",
+          "zh": "能够……的",
+          "example": "I am able to swim."
+        },
+        {
+          "en": "challenge",
+          "phonetic": "/ˈtʃælɪndʒ/",
+          "zh": "挑战",
+          "example": "It is a big challenge."
+        },
+        {
+          "en": "success",
+          "phonetic": "/səkˈses/",
+          "zh": "成功",
+          "example": "Hard work brings success."
+        },
+        {
+          "en": "problem",
+          "phonetic": "/ˈprɒbləm/",
+          "zh": "问题，难题",
+          "example": "We can solve the problem."
+        },
+        {
+          "en": "solve",
+          "phonetic": "/sɒlv/",
+          "zh": "解决",
+          "example": "Let us solve it together."
+        },
+        {
+          "en": "team",
+          "phonetic": "/tiːm/",
+          "zh": "队，团队",
+          "example": "We are a team."
+        },
+        {
+          "en": "together",
+          "phonetic": "/təˈɡeðə(r)/",
+          "zh": "一起",
+          "example": "Let us work together."
+        },
+        {
+          "en": "difficult",
+          "phonetic": "/ˈdɪfɪkəlt/",
+          "zh": "困难的",
+          "example": "It is difficult but we can do it."
+        },
+        {
+          "en": "dream",
+          "phonetic": "/driːm/",
+          "zh": "梦想",
+          "example": "My dream can come true."
+        },
+        {
+          "en": "sure",
+          "phonetic": "/ʃʊə(r)/",
+          "zh": "确信的",
+          "example": "I am sure we can win."
+        },
+        {
+          "en": "brave",
+          "phonetic": "/breɪv/",
+          "zh": "勇敢的",
+          "example": "Be brave!"
+        },
+        {
+          "en": "practise",
+          "phonetic": "/ˈpræktɪs/",
+          "zh": "练习",
+          "example": "I practise every day."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "be able to",
+          "zh": "能够……"
+        },
+        {
+          "en": "try our best",
+          "zh": "尽我们最大努力"
+        },
+        {
+          "en": "solve a problem",
+          "zh": "解决问题"
+        },
+        {
+          "en": "come true",
+          "zh": "实现"
+        },
+        {
+          "en": "work together",
+          "zh": "一起努力"
+        },
+        {
+          "en": "give up",
+          "zh": "放弃"
+        },
+        {
+          "en": "every day",
+          "zh": "每天"
+        },
+        {
+          "en": "be sure",
+          "zh": "确信"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "We can do it!",
+          "zh": "我们能做到！",
+          "tokens": [
+            "We",
+            "can",
+            "do",
+            "it",
+            "!"
+          ],
+          "note": "表达信心的口号。"
+        },
+        {
+          "en": "We are able to solve the problem.",
+          "zh": "我们能够解决这个问题。",
+          "tokens": [
+            "We",
+            "are",
+            "able",
+            "to",
+            "solve",
+            "the",
+            "problem",
+            "."
+          ],
+          "note": "be able to + 动词原形 = can。"
+        },
+        {
+          "en": "Let us work together.",
+          "zh": "让我们一起努力吧。",
+          "tokens": [
+            "Let",
+            "us",
+            "work",
+            "together",
+            "."
+          ],
+          "note": "Let us = Let's。"
+        },
+        {
+          "en": "I am sure we can win.",
+          "zh": "我确信我们能赢。",
+          "tokens": [
+            "I",
+            "am",
+            "sure",
+            "we",
+            "can",
+            "win",
+            "."
+          ],
+          "note": "I am sure + 句子。"
+        },
+        {
+          "en": "My dream will come true.",
+          "zh": "我的梦想会实现的。",
+          "tokens": [
+            "My",
+            "dream",
+            "will",
+            "come",
+            "true",
+            "."
+          ],
+          "note": "come true 实现。"
+        },
+        {
+          "en": "It is difficult, but we will never give up.",
+          "zh": "虽然很难，但我们永不放弃。",
+          "tokens": [
+            "It",
+            "is",
+            "difficult,",
+            "but",
+            "we",
+            "will",
+            "never",
+            "give",
+            "up",
+            "."
+          ],
+          "note": "but 表示转折。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "句型语法",
+          "type": "choice",
+          "question": "She is able ____ the piano.",
+          "options": [
+            "to play",
+            "play",
+            "playing",
+            "plays"
+          ],
+          "answer": "to play",
+          "explanation": "be able to + 动词原形。"
+        },
+        {
+          "category": "词组搭配",
+          "type": "choice",
+          "question": "Don't ____. Try again!",
+          "options": [
+            "give up",
+            "come true",
+            "work together",
+            "be able"
+          ],
+          "answer": "give up",
+          "explanation": "give up 放弃。"
+        }
+      ]
+    },
+    "data/grade6/english/unit5.json": {
+      "unitId": "g6_en_u5",
+      "title": "Unit 5 Health matters",
+      "words": [
+        {
+          "en": "health",
+          "phonetic": "/helθ/",
+          "zh": "健康",
+          "example": "Health is important."
+        },
+        {
+          "en": "matter",
+          "phonetic": "/ˈmætə(r)/",
+          "zh": "重要；问题",
+          "example": "What's the matter?"
+        },
+        {
+          "en": "fever",
+          "phonetic": "/ˈfiːvə(r)/",
+          "zh": "发烧",
+          "example": "I have a fever."
+        },
+        {
+          "en": "runny",
+          "phonetic": "/ˈrʌni/",
+          "zh": "流鼻涕的",
+          "example": "I have a runny nose."
+        },
+        {
+          "en": "sore",
+          "phonetic": "/sɔː(r)/",
+          "zh": "疼痛的",
+          "example": "I have a sore throat."
+        },
+        {
+          "en": "throat",
+          "phonetic": "/θrəʊt/",
+          "zh": "喉咙",
+          "example": "My throat hurts."
+        },
+        {
+          "en": "headache",
+          "phonetic": "/ˈhedeɪk/",
+          "zh": "头痛",
+          "example": "I have a bad headache."
+        },
+        {
+          "en": "toothache",
+          "phonetic": "/ˈtuːθeɪk/",
+          "zh": "牙痛",
+          "example": "He has a toothache."
+        },
+        {
+          "en": "flu",
+          "phonetic": "/fluː/",
+          "zh": "流感",
+          "example": "She has the flu."
+        },
+        {
+          "en": "virus",
+          "phonetic": "/ˈvaɪrəs/",
+          "zh": "病毒",
+          "example": "Flu is caused by a virus."
+        },
+        {
+          "en": "should",
+          "phonetic": "/ʃʊd/",
+          "zh": "应该",
+          "example": "You should drink more water."
+        },
+        {
+          "en": "medicine",
+          "phonetic": "/ˈmedsn/",
+          "zh": "药",
+          "example": "Take some medicine."
+        },
+        {
+          "en": "rest",
+          "phonetic": "/rest/",
+          "zh": "休息",
+          "example": "You need a good rest."
+        },
+        {
+          "en": "exercise",
+          "phonetic": "/ˈeksəsaɪz/",
+          "zh": "锻炼",
+          "example": "Exercise every day."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "have a fever",
+          "zh": "发烧"
+        },
+        {
+          "en": "have a headache",
+          "zh": "头痛"
+        },
+        {
+          "en": "have a sore throat",
+          "zh": "喉咙痛"
+        },
+        {
+          "en": "have a runny nose",
+          "zh": "流鼻涕"
+        },
+        {
+          "en": "have the flu",
+          "zh": "得了流感"
+        },
+        {
+          "en": "stay in bed",
+          "zh": "卧床休息"
+        },
+        {
+          "en": "drink more water",
+          "zh": "多喝水"
+        },
+        {
+          "en": "see a doctor",
+          "zh": "看医生"
+        },
+        {
+          "en": "take some medicine",
+          "zh": "吃药"
+        },
+        {
+          "en": "look after",
+          "zh": "照顾"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "What's the matter?",
+          "zh": "你怎么了？",
+          "tokens": [
+            "What's",
+            "the",
+            "matter",
+            "?"
+          ],
+          "note": "询问身体状况的常用句。"
+        },
+        {
+          "en": "I have a fever and a bad headache.",
+          "zh": "我发烧了，而且头很痛。",
+          "tokens": [
+            "I",
+            "have",
+            "a",
+            "fever",
+            "and",
+            "a",
+            "bad",
+            "headache",
+            "."
+          ],
+          "note": "have + 病症，表示患某种病。"
+        },
+        {
+          "en": "I have a sore throat.",
+          "zh": "我喉咙痛。",
+          "tokens": [
+            "I",
+            "have",
+            "a",
+            "sore",
+            "throat",
+            "."
+          ],
+          "note": "sore 疼痛的。"
+        },
+        {
+          "en": "You should stay in bed and drink more water.",
+          "zh": "你应该卧床休息并多喝水。",
+          "tokens": [
+            "You",
+            "should",
+            "stay",
+            "in",
+            "bed",
+            "and",
+            "drink",
+            "more",
+            "water",
+            "."
+          ],
+          "note": "should + 动词原形，给出建议。"
+        },
+        {
+          "en": "You should see a doctor.",
+          "zh": "你应该去看医生。",
+          "tokens": [
+            "You",
+            "should",
+            "see",
+            "a",
+            "doctor",
+            "."
+          ],
+          "note": "see a doctor 看医生。"
+        },
+        {
+          "en": "Health matters a lot.",
+          "zh": "健康非常重要。",
+          "tokens": [
+            "Health",
+            "matters",
+            "a",
+            "lot",
+            "."
+          ],
+          "note": "matter 作动词，意为“重要”。"
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "句型语法",
+          "type": "choice",
+          "question": "— What's the ____?\n— I have a toothache.",
+          "options": [
+            "matter",
+            "fever",
+            "health",
+            "virus"
+          ],
+          "answer": "matter",
+          "explanation": "What's the matter? 你怎么了？"
+        },
+        {
+          "category": "情态动词",
+          "type": "choice",
+          "question": "You have a cold. You ____ drink more water.",
+          "options": [
+            "should",
+            "shouldn't",
+            "are",
+            "do"
+          ],
+          "answer": "should",
+          "explanation": "给建议用 should。"
+        },
+        {
+          "category": "病症表达",
+          "type": "choice",
+          "question": "我牙痛，应该说：",
+          "options": [
+            "I have a toothache.",
+            "I have a headache.",
+            "I have a fever.",
+            "I have a sore throat."
+          ],
+          "answer": "I have a toothache.",
+          "explanation": "toothache 牙痛。"
+        }
+      ]
+    },
+    "data/grade6/english/unit6.json": {
+      "unitId": "g6_en_u6",
+      "title": "Unit 6 See the world",
+      "words": [
+        {
+          "en": "world",
+          "phonetic": "/wɜːld/",
+          "zh": "世界",
+          "example": "I want to see the world."
+        },
+        {
+          "en": "travel",
+          "phonetic": "/ˈtrævl/",
+          "zh": "旅行",
+          "example": "I like to travel."
+        },
+        {
+          "en": "visit",
+          "phonetic": "/ˈvɪzɪt/",
+          "zh": "参观，拜访",
+          "example": "I want to visit London."
+        },
+        {
+          "en": "country",
+          "phonetic": "/ˈkʌntri/",
+          "zh": "国家",
+          "example": "China is a great country."
+        },
+        {
+          "en": "culture",
+          "phonetic": "/ˈkʌltʃə(r)/",
+          "zh": "文化",
+          "example": "I love Chinese culture."
+        },
+        {
+          "en": "famous",
+          "phonetic": "/ˈfeɪməs/",
+          "zh": "著名的",
+          "example": "It is a famous place."
+        },
+        {
+          "en": "different",
+          "phonetic": "/ˈdɪfrənt/",
+          "zh": "不同的",
+          "example": "Different countries have different food."
+        },
+        {
+          "en": "chopsticks",
+          "phonetic": "/ˈtʃɒpstɪks/",
+          "zh": "筷子",
+          "example": "We eat with chopsticks."
+        },
+        {
+          "en": "knife",
+          "phonetic": "/naɪf/",
+          "zh": "餐刀，刀子",
+          "example": "Use a knife and fork."
+        },
+        {
+          "en": "fork",
+          "phonetic": "/fɔːk/",
+          "zh": "叉子",
+          "example": "He eats with a fork."
+        },
+        {
+          "en": "interesting",
+          "phonetic": "/ˈɪntrəstɪŋ/",
+          "zh": "有趣的",
+          "example": "It is interesting."
+        },
+        {
+          "en": "often",
+          "phonetic": "/ˈɒfn/",
+          "zh": "经常",
+          "example": "I often travel with my family."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "see the world",
+          "zh": "看世界"
+        },
+        {
+          "en": "all over the world",
+          "zh": "全世界"
+        },
+        {
+          "en": "famous place",
+          "zh": "著名的地方"
+        },
+        {
+          "en": "knives and forks",
+          "zh": "刀叉"
+        },
+        {
+          "en": "learn about",
+          "zh": "了解"
+        },
+        {
+          "en": "different countries",
+          "zh": "不同的国家"
+        },
+        {
+          "en": "want to visit",
+          "zh": "想去参观"
+        },
+        {
+          "en": "go abroad",
+          "zh": "出国"
+        }
+      ],
+      "sentences": [
+        {
+          "en": "Where do you want to go?",
+          "zh": "你想去哪里？",
+          "tokens": [
+            "Where",
+            "do",
+            "you",
+            "want",
+            "to",
+            "go",
+            "?"
+          ],
+          "note": "want to + 动词原形。"
+        },
+        {
+          "en": "I want to see the world.",
+          "zh": "我想去看看世界。",
+          "tokens": [
+            "I",
+            "want",
+            "to",
+            "see",
+            "the",
+            "world",
+            "."
+          ],
+          "note": "see the world 看世界。"
+        },
+        {
+          "en": "People in China use chopsticks.",
+          "zh": "中国人使用筷子。",
+          "tokens": [
+            "People",
+            "in",
+            "China",
+            "use",
+            "chopsticks",
+            "."
+          ],
+          "note": "People in + 地点，表示某地的人们。"
+        },
+        {
+          "en": "Many people in the UK use knives and forks.",
+          "zh": "许多英国人使用刀叉。",
+          "tokens": [
+            "Many",
+            "people",
+            "in",
+            "the",
+            "UK",
+            "use",
+            "knives",
+            "and",
+            "forks",
+            "."
+          ],
+          "note": "knife 的复数是 knives。"
+        },
+        {
+          "en": "It is interesting to learn about different countries.",
+          "zh": "了解不同的国家很有趣。",
+          "tokens": [
+            "It",
+            "is",
+            "interesting",
+            "to",
+            "learn",
+            "about",
+            "different",
+            "countries",
+            "."
+          ],
+          "note": "It is + 形容词 + to do sth."
+        }
+      ],
+      "extraQuestions": [
+        {
+          "category": "名词复数",
+          "type": "choice",
+          "question": "Many people use ____ and forks.",
+          "options": [
+            "knives",
+            "knifes",
+            "knife",
+            "knive"
+          ],
+          "answer": "knives",
+          "explanation": "knife 变复数：f 变 v 加 es → knives。"
+        },
+        {
+          "category": "句型语法",
+          "type": "choice",
+          "question": "I want ____ Paris.",
+          "options": [
+            "to visit",
+            "visit",
+            "visiting",
+            "visits"
+          ],
+          "answer": "to visit",
+          "explanation": "want to + 动词原形。"
+        }
+      ]
+    },
+    "data/grade6/science/unit1.json": {
+      "unitId": "g6_sci_u1",
+      "title": "第一单元 遗传和变异",
+      "knowledgePoints": [
+        {
+          "title": "1. 细胞与显微镜",
+          "content": "英国科学家罗伯特·胡克最早用显微镜观察软木片并发现了细胞。除病毒外，绝大多数生物都是由细胞构成的。细胞是生物体结构和功能的基本单位。"
+        },
+        {
+          "title": "2. 生物的遗传现象",
+          "content": "子代与亲代之间、子代个体之间在形态结构、生理特征等方面保持相似的现象叫遗传。如“种瓜得瓜，种豆得豆”。"
+        },
+        {
+          "title": "3. 生物的变异现象",
+          "content": "子代与亲代之间、子代个体之间存在差异的现象叫变异。如“一母生九子，连母十个样”。"
+        },
+        {
+          "title": "4. 灭绝的生物与化石",
+          "content": "古代生物的遗体、遗迹或遗物埋藏在地下变成的石头叫化石。化石是研究生物进化和灭绝的重要证据。"
+        }
+      ],
+      "questions": [
+        {
+          "category": "遗传现象",
+          "type": "choice",
+          "question": "下列现象中，属于生物遗传现象的是？",
+          "options": [
+            "父母都是双眼皮，孩子也是双眼皮",
+            "小明的身高比父母都要高",
+            "同一窝小狗的毛色有黑有白",
+            "世界上没有两片完全相同的树叶"
+          ],
+          "answer": "父母都是双眼皮，孩子也是双眼皮",
+          "explanation": "亲代与子代保持相似的特征属于遗传；其余三项体现差异，属于变异。"
+        },
+        {
+          "category": "变异现象",
+          "type": "choice",
+          "question": "“一母生九子，连母十个样”这句谚语主要描述的是生物的？",
+          "options": [
+            "遗传现象",
+            "变异现象",
+            "进化现象",
+            "生长现象"
+          ],
+          "answer": "变异现象",
+          "explanation": "子代与亲代及子代个体之间存在差异，属于变异现象。"
+        },
+        {
+          "category": "细胞认知",
+          "type": "choice",
+          "question": "下列关于细胞的说法，错误的是？",
+          "options": [
+            "细胞是英国科学家罗伯特·胡克最早命名的",
+            "所有细胞的形状和大小都是完全一样的",
+            "细胞是构成绝大多数生物体的基本单位",
+            "病毒没有细胞结构"
+          ],
+          "answer": "所有细胞的形状和大小都是完全一样的",
+          "explanation": "不同生物、甚至同一生物不同部位的细胞（如肌肉细胞、神经细胞）形态和大小各不相同。"
+        },
+        {
+          "category": "化石研究",
+          "type": "choice",
+          "question": "恐龙早已在地球上灭绝，科学家主要是通过研究什么来了解恐龙的样貌和生活环境的？",
+          "options": [
+            "神话传说",
+            "恐龙的骨骼和脚印化石",
+            "现代动物的猜想",
+            "海底岩石颜色"
+          ],
+          "answer": "恐龙的骨骼和脚印化石",
+          "explanation": "化石保存了古代生物的遗体、遗迹或遗物，是研究生物进化和灭绝的重要证据。"
+        },
+        {
+          "category": "科学家",
+          "type": "fill",
+          "question": "英国科学家罗伯特·胡克用显微镜观察软木片时，发现了______并给它命名。",
+          "answer": "细胞",
+          "explanation": "罗伯特·胡克通过自制显微镜观察软木薄片，首次发现并命名了细胞。"
+        },
+        {
+          "category": "细胞基础",
+          "type": "fill",
+          "question": "除______外，绝大多数生物都是由细胞构成的。",
+          "answer": "病毒",
+          "explanation": "病毒结构非常简单，没有细胞结构。"
+        },
+        {
+          "category": "易错判断",
+          "type": "judge",
+          "question": "变异现象只发生在人类身上，动物和植物没有变异现象。",
+          "answer": "错误",
+          "explanation": "遗传和变异是自然界所有生物（人类、动物、植物等）普遍存在的现象。"
+        },
+        {
+          "category": "生活应用",
+          "type": "judge",
+          "question": "农业上的杂交水稻育种技术，利用了生物的遗传和变异原理。",
+          "answer": "正确",
+          "explanation": "杂交育种正是通过组合亲代优良性状并筛选有利变异实现的。"
+        },
+        {
+          "category": "化石意义",
+          "type": "judge",
+          "question": "通过对不同地层中化石的研究，科学家可以推测古代生物的形态和生活环境。",
+          "answer": "正确",
+          "explanation": "化石记录了古代生物及其生存环境的宝贵信息。"
+        }
+      ]
+    },
+    "data/grade6/science/unit2.json": {
+      "unitId": "g6_sci_u2",
+      "title": "第二单元 简单机械",
+      "knowledgePoints": [
+        {
+          "title": "杠杆",
+          "content": "在力的作用下能绕固定点转动的硬棒叫杠杆，有支点、用力点、阻力点。用力点到支点距离大于阻力点到支点距离时省力（如撬棍、开瓶器）；小于时费力（如镊子、筷子、钓鱼竿）。"
+        },
+        {
+          "title": "斜面",
+          "content": "斜面是一种省力机械，坡度越小（越平缓）越省力。盘山公路、螺丝钉的螺纹都利用了斜面。"
+        },
+        {
+          "title": "滑轮",
+          "content": "定滑轮不能省力，但能改变用力方向（如旗杆顶部）；动滑轮能省力，但不能改变用力方向；滑轮组既能省力又能改变用力方向。"
+        },
+        {
+          "title": "轮轴",
+          "content": "由轮和轴组成、能绕共同轴线转动的机械叫轮轴。在轮上用力能省力，轮越大越省力，如方向盘、水龙头、门把手。"
+        },
+        {
+          "title": "齿轮",
+          "content": "齿轮可以传递动力，改变运动的速度和方向，自行车、钟表里都有齿轮。"
+        }
+      ],
+      "questions": [
+        {
+          "category": "杠杆",
+          "type": "choice",
+          "question": "下列工具中，属于费力杠杆的是？",
+          "options": [
+            "撬棍",
+            "开瓶器",
+            "镊子",
+            "羊角锤"
+          ],
+          "answer": "镊子",
+          "explanation": "镊子用力点到支点距离小于阻力点到支点距离，费力但省距离。"
+        },
+        {
+          "category": "滑轮",
+          "type": "choice",
+          "question": "升旗时旗杆顶部使用的是什么滑轮？",
+          "options": [
+            "定滑轮",
+            "动滑轮",
+            "滑轮组",
+            "齿轮"
+          ],
+          "answer": "定滑轮",
+          "explanation": "定滑轮能改变用力方向，人向下拉，旗子向上升。"
+        },
+        {
+          "category": "斜面",
+          "type": "choice",
+          "question": "盘山公路修成弯弯曲曲的样子，利用的是？",
+          "options": [
+            "杠杆",
+            "斜面",
+            "滑轮",
+            "齿轮"
+          ],
+          "answer": "斜面",
+          "explanation": "盘山公路相当于坡度很小的斜面，可以省力。"
+        },
+        {
+          "category": "轮轴",
+          "type": "choice",
+          "question": "下列物体中，利用了轮轴原理的是？",
+          "options": [
+            "水龙头开关",
+            "跷跷板",
+            "旗杆",
+            "滑梯"
+          ],
+          "answer": "水龙头开关",
+          "explanation": "水龙头开关是轮轴，在轮上用力省力。"
+        },
+        {
+          "category": "滑轮组",
+          "type": "choice",
+          "question": "既能省力又能改变用力方向的是？",
+          "options": [
+            "定滑轮",
+            "动滑轮",
+            "滑轮组",
+            "斜面"
+          ],
+          "answer": "滑轮组",
+          "explanation": "滑轮组由定滑轮和动滑轮组成，兼具两者优点。"
+        },
+        {
+          "category": "斜面",
+          "type": "judge",
+          "question": "斜面坡度越大越省力。",
+          "answer": "错误",
+          "explanation": "斜面坡度越小越省力。"
+        },
+        {
+          "category": "动滑轮",
+          "type": "judge",
+          "question": "使用动滑轮可以省力，但不能改变用力方向。",
+          "answer": "正确",
+          "explanation": "动滑轮与重物一起移动，能省力。"
+        },
+        {
+          "category": "杠杆",
+          "type": "fill",
+          "question": "杠杆上起支撑作用、绕着转动的点叫______。",
+          "answer": "支点",
+          "explanation": "杠杆三个重要的点：支点、用力点、阻力点。"
+        }
+      ]
+    },
+    "data/grade6/science/unit3.json": {
+      "unitId": "g6_sci_u3",
+      "title": "第三单元 秋冬星空",
+      "knowledgePoints": [
+        {
+          "title": "星座",
+          "content": "为了便于认星，人们把星空划分成许多区域，叫星座，全天共有88个星座。"
+        },
+        {
+          "title": "北斗七星与北极星",
+          "content": "北斗七星属于大熊座，形状像勺子。把勺口两颗星连线并向勺口方向延长约5倍距离，就能找到北极星。北极星位于正北方天空，可用来辨别方向。"
+        },
+        {
+          "title": "四季星空变化",
+          "content": "由于地球公转，不同季节同一时间看到的星空不同。冬季星空中最容易辨认的是猎户座，腰带上有三颗排成一线的亮星；天狼星是夜空中最亮的恒星。"
+        },
+        {
+          "title": "观星方法",
+          "content": "可借助活动星图、指南针观星，选择视野开阔、灯光少的地方，注意安全和保暖。"
+        }
+      ],
+      "questions": [
+        {
+          "category": "星座",
+          "type": "choice",
+          "question": "全天一共被划分为多少个星座？",
+          "options": [
+            "12个",
+            "28个",
+            "88个",
+            "100个"
+          ],
+          "answer": "88个",
+          "explanation": "国际上把全天划分为88个星座。"
+        },
+        {
+          "category": "北极星",
+          "type": "choice",
+          "question": "利用北斗七星寻找北极星时，要把勺口两颗星的连线延长约？",
+          "options": [
+            "2倍",
+            "5倍",
+            "10倍",
+            "20倍"
+          ],
+          "answer": "5倍",
+          "explanation": "延长约5倍距离可找到北极星。"
+        },
+        {
+          "category": "辨别方向",
+          "type": "choice",
+          "question": "夜晚在野外迷路时，可以借助哪颗星辨别北方？",
+          "options": [
+            "北极星",
+            "天狼星",
+            "太阳",
+            "月亮"
+          ],
+          "answer": "北极星",
+          "explanation": "北极星几乎位于正北方天空。"
+        },
+        {
+          "category": "冬季星空",
+          "type": "choice",
+          "question": "腰带上有三颗排成一条直线的亮星，这是哪个星座？",
+          "options": [
+            "猎户座",
+            "大熊座",
+            "天鹅座",
+            "仙女座"
+          ],
+          "answer": "猎户座",
+          "explanation": "猎户座是冬季星空的标志性星座。"
+        },
+        {
+          "category": "四季星空",
+          "type": "judge",
+          "question": "一年四季中，同一时间看到的星空都是一样的。",
+          "answer": "错误",
+          "explanation": "由于地球公转，不同季节看到的星空不同。"
+        },
+        {
+          "category": "北斗七星",
+          "type": "judge",
+          "question": "北斗七星属于大熊座。",
+          "answer": "正确",
+          "explanation": "北斗七星是大熊座的一部分。"
+        },
+        {
+          "category": "最亮恒星",
+          "type": "fill",
+          "question": "夜空中最亮的恒星是______。",
+          "answer": "天狼星",
+          "explanation": "天狼星属于大犬座，是全天最亮的恒星。"
+        }
+      ]
+    }
+  }
+};
+
+</script>
+  <script>
+/**
+ * 每日同步小练习 - 纯前端题库引擎
+ * 支持：外研版新课标英语（单词/词组/句子 + 语音朗读）与青岛版小学科学
+ */
+
+const STORAGE_KEYS = {
+  WRONG_BOOK: 'study_wrong_book_v1',
+  PROGRESS: 'study_unit_progress_v1',
+  STREAK: 'study_daily_streak_v1'
+};
+
+const state = {
+  catalog: null,
+  currentGrade: 'grade4',
+  currentSubject: null,
+  currentUnitMeta: null,
+  currentUnitData: null,
+  speechRate: 1.0,
+  quiz: {
+    questions: [],
+    index: 0,
+    correctCount: 0,
+    wrongInSession: [],
+    selectedOption: null,
+    tileOrder: [],
+    submitted: false,
+    startTime: 0
+  }
+};
+
+// DOM 引用
+const els = {
+  views: {
+    home: document.getElementById('viewHome'),
+    unit: document.getElementById('viewUnit'),
+    quiz: document.getElementById('viewQuiz'),
+    result: document.getElementById('viewResult'),
+    wrongBook: document.getElementById('viewWrongBook')
+  },
+  subjectsContainer: document.getElementById('subjectsContainer'),
+  streakCount: document.getElementById('streakCount'),
+  wrongCount: document.getElementById('wrongCount'),
+  unitBadge: document.getElementById('unitBadge'),
+  unitTitle: document.getElementById('unitTitle'),
+  knowledgeContent: document.getElementById('knowledgeContent'),
+  btnToggleKnowledge: document.getElementById('btnToggleKnowledge'),
+  modeGrid: document.getElementById('modeGrid'),
+  quizProgressFill: document.getElementById('quizProgressFill'),
+  quizProgressText: document.getElementById('quizProgressText'),
+  audioSpeedControl: document.getElementById('audioSpeedControl'),
+  qTypeTag: document.getElementById('qTypeTag'),
+  qCategoryTag: document.getElementById('qCategoryTag'),
+  qPromptArea: document.getElementById('qPromptArea'),
+  qInteractionArea: document.getElementById('qInteractionArea'),
+  qFeedbackArea: document.getElementById('qFeedbackArea'),
+  btnSubmitAnswer: document.getElementById('btnSubmitAnswer'),
+  btnNextQuestion: document.getElementById('btnNextQuestion'),
+  resultEmoji: document.getElementById('resultEmoji'),
+  resultTitle: document.getElementById('resultTitle'),
+  resultSubtitle: document.getElementById('resultSubtitle'),
+  statAccuracy: document.getElementById('statAccuracy'),
+  statCorrect: document.getElementById('statCorrect'),
+  statTime: document.getElementById('statTime'),
+  btnRetryWrong: document.getElementById('btnRetryWrong'),
+  wrongListContainer: document.getElementById('wrongListContainer')
+};
+
+// 统一读取 JSON（优先 fetch，file:// 离线双击打开时自动回退到 window.STUDY_DATA）
+async function loadJsonData(relativePath) {
+  if (window.location.protocol !== 'file:') {
+    try {
+      const res = await fetch(relativePath);
+      if (res.ok) return await res.json();
+    } catch {
+      // 回退到本地 bundle
+    }
+  }
+
+  if (window.STUDY_DATA) {
+    if (relativePath === 'data/catalog.json' && window.STUDY_DATA.catalog) {
+      return window.STUDY_DATA.catalog;
+    }
+    if (window.STUDY_DATA.units && window.STUDY_DATA.units[relativePath]) {
+      return window.STUDY_DATA.units[relativePath];
+    }
+  }
+
+  throw new Error('无法读取题库数据：' + relativePath);
+}
+
+// 初始化
+async function init() {
+  bindGlobalEvents();
+  updateHeaderStats();
+  try {
+    state.catalog = await loadJsonData('data/catalog.json');
+    renderHome();
+  } catch (err) {
+    els.subjectsContainer.innerHTML = `<div class="subject-card">加载题库目录失败：${err.message}</div>`;
+  }
+}
+
+function bindGlobalEvents() {
+  document.getElementById('btnHome').addEventListener('click', () => switchView('home'));
+  document.getElementById('btnBackToHome').addEventListener('click', () => switchView('home'));
+  document.getElementById('btnResultHome').addEventListener('click', () => {
+    renderHome();
+    switchView('home');
+  });
+  document.getElementById('btnExitQuiz').addEventListener('click', () => {
+    if (state.currentUnitData) switchView('unit');
+    else switchView('home');
+  });
+
+  // 年级切换
+  document.querySelectorAll('.grade-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.grade-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.currentGrade = btn.dataset.grade;
+      renderHome();
+    });
+  });
+
+  // 重点速览折叠
+  els.btnToggleKnowledge.addEventListener('click', () => {
+    const collapsed = els.knowledgeContent.classList.toggle('collapsed');
+    els.btnToggleKnowledge.textContent = collapsed ? '展开' : '收起';
+  });
+
+  // 语速控制
+  document.querySelectorAll('.btn-speed').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.btn-speed').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.speechRate = parseFloat(btn.dataset.rate);
+    });
+  });
+
+  // 答题提交与下一题
+  els.btnSubmitAnswer.addEventListener('click', submitCurrentAnswer);
+  els.btnNextQuestion.addEventListener('click', nextQuestion);
+  document.getElementById('btnRestartQuiz').addEventListener('click', () => {
+    startQuiz(state.quiz.questions);
+  });
+  els.btnRetryWrong.addEventListener('click', () => {
+    startQuiz([...state.quiz.wrongInSession]);
+  });
+
+  // 错题本
+  document.getElementById('btnWrongBook').addEventListener('click', openWrongBook);
+  document.getElementById('btnWrongBack').addEventListener('click', () => switchView('home'));
+  document.getElementById('btnPracticeAllWrong').addEventListener('click', () => {
+    const list = getWrongBook();
+    if (list.length === 0) return;
+    startQuiz(list);
+  });
+}
+
+function switchView(name) {
+  Object.values(els.views).forEach(v => v.classList.remove('active'));
+  els.views[name].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// 渲染首页
+function renderHome() {
+  if (!state.catalog) return;
+  const gradeData = state.catalog.grades.find(g => g.id === state.currentGrade);
+  if (!gradeData) return;
+
+  const progressMap = getProgressMap();
+  els.subjectsContainer.innerHTML = '';
+
+  gradeData.subjects.forEach(subject => {
+    const card = document.createElement('div');
+    card.className = `subject-card ${subject.type}`;
+
+    const unitsHtml = subject.units.map(u => {
+      const doneInfo = progressMap[u.id];
+      const statusText = doneInfo ? `✅ 最高 ${doneInfo.bestAccuracy}%` : '去练习 →';
+      return `
+        <button class="unit-item" data-subject="${subject.id}" data-unit="${u.id}" type="button">
+          <div>
+            <div class="unit-item-title">${u.title}</div>
+            <div class="unit-item-sub">${u.subtitle || ''}</div>
+          </div>
+          <span class="unit-item-status">${statusText}</span>
+        </button>
+      `;
+    }).join('');
+
+    card.innerHTML = `
+      <div class="subject-head">
+        <div class="subject-title">
+          <span>${subject.icon}</span>
+          <span>${subject.name}</span>
+        </div>
+        <span class="subject-meta">${subject.edition}</span>
+      </div>
+      <div class="unit-list">${unitsHtml}</div>
+    `;
+
+    card.querySelectorAll('.unit-item').forEach(btn => {
+      btn.addEventListener('click', () => openUnit(subject, btn.dataset.unit));
+    });
+
+    els.subjectsContainer.appendChild(card);
+  });
+}
+
+// 打开单元详情页
+async function openUnit(subject, unitId) {
+  const unitMeta = subject.units.find(u => u.id === unitId);
+  if (!unitMeta) return;
+
+  state.currentSubject = subject;
+  state.currentUnitMeta = unitMeta;
+
+  try {
+    const data = await loadJsonData(unitMeta.file);
+    state.currentUnitData = data;
+
+    const gradeLabel = state.currentGrade === 'grade4' ? '四年级上册' : '六年级上册';
+    els.unitBadge.textContent = `${gradeLabel} · ${subject.name}`;
+    els.unitTitle.textContent = unitMeta.title;
+
+    els.knowledgeContent.classList.remove('collapsed');
+    els.btnToggleKnowledge.textContent = '收起';
+
+    if (subject.type === 'english') {
+      renderEnglishKnowledge(data);
+      renderEnglishModes(data);
+    } else {
+      renderScienceKnowledge(data);
+      renderScienceModes(data);
+    }
+
+    switchView('unit');
+  } catch (err) {
+    alert('读取单元题库失败：' + err.message);
+  }
+}
+
+// 渲染英语重点速览（单词/词组/句子）
+function renderEnglishKnowledge(data) {
+  const groups = [
+    { key: 'words', label: `单词 (${data.words?.length || 0})` },
+    { key: 'phrases', label: `词组 (${data.phrases?.length || 0})` },
+    { key: 'sentences', label: `句子 (${data.sentences?.length || 0})` }
+  ];
+
+  els.knowledgeContent.innerHTML = `
+    <div class="vocab-tabs">
+      ${groups.map((g, i) => `<button class="vocab-tab ${i === 0 ? 'active' : ''}" data-group="${g.key}" type="button">${g.label}</button>`).join('')}
+    </div>
+    <div id="vocabListInner" class="vocab-list"></div>
+  `;
+
+  const renderGroup = key => {
+    const items = data[key] || [];
+    const inner = document.getElementById('vocabListInner');
+    inner.innerHTML = items.map(item => `
+      <div class="vocab-card">
+        <div>
+          <div class="vocab-en">${escapeHtml(item.en)}</div>
+          ${item.phonetic ? `<div class="vocab-phonetic">${escapeHtml(item.phonetic)}</div>` : ''}
+          <div class="vocab-zh">${escapeHtml(item.zh)}</div>
+        </div>
+        <button class="btn-audio-mini" data-speak="${escapeHtml(item.en)}" data-audio="${item.audio || ''}" title="点击发音" type="button">🔊</button>
+      </div>
+    `).join('');
+
+    inner.querySelectorAll('.btn-audio-mini').forEach(btn => {
+      btn.addEventListener('click', () => speakEnglish(btn.dataset.speak, btn.dataset.audio));
+    });
+  };
+
+  els.knowledgeContent.querySelectorAll('.vocab-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      els.knowledgeContent.querySelectorAll('.vocab-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderGroup(tab.dataset.group);
+    });
+  });
+
+  renderGroup('words');
+}
+
+function renderEnglishModes(data) {
+  const allQuestions = buildEnglishQuestions(data);
+  const wordQs = allQuestions.filter(q => q.category === '单词');
+  const phraseQs = allQuestions.filter(q => q.category === '词组');
+  const sentenceQs = allQuestions.filter(q => q.category === '句子' || q.category === '句型语法');
+  const dictationQs = buildEnglishDictationQuestions(data);
+
+  const modes = [
+    { icon: '🌟', title: '今日综合闯关', desc: `选择题为主 + 选字母/连句（${allQuestions.length} 题）`, qs: allQuestions },
+    { icon: '🔤', title: '单词趣味闯关', desc: `听音选义 + 选字母填词（${wordQs.length} 题）`, qs: wordQs },
+    { icon: '🔗', title: '词组搭配选择', desc: `英汉互译选择题（${phraseQs.length} 题）`, qs: phraseQs },
+    { icon: '💬', title: '句子与连词成句', desc: `句意选择 + 点词成句（${sentenceQs.length} 题）`, qs: sentenceQs },
+    { icon: '✍️', title: '单词默写（独立专项）', desc: `听发音键盘拼写，按需选练（${dictationQs.length} 题）`, qs: dictationQs }
+  ];
+
+  renderModeCards(modes);
+}
+
+// 渲染科学重点速览
+function renderScienceKnowledge(data) {
+  const points = data.knowledgePoints || [];
+  els.knowledgeContent.innerHTML = `
+    <div class="science-cards">
+      ${points.map(p => `
+        <div class="science-point-card">
+          <h4>💡 ${escapeHtml(p.title)}</h4>
+          <p>${escapeHtml(p.content)}</p>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderScienceModes(data) {
+  const qs = (data.questions || []).map((q, idx) => ({
+    ...q,
+    id: q.id || `${state.currentUnitMeta.id}_s_${idx}`,
+    subjectType: 'science',
+    unitTitle: state.currentUnitMeta.title
+  }));
+
+  const choiceQs = qs.filter(q => q.type === 'choice' || q.type === 'judge');
+  const fillQs = qs.filter(q => q.type === 'fill');
+
+  const modes = [
+    { icon: '🔬', title: '全单元综合练习', desc: `选择、判断、填空全覆盖（${qs.length} 题）`, qs },
+    { icon: '✅', title: '选择与判断题', desc: `快速检测概念理解（${choiceQs.length} 题）`, qs: choiceQs },
+    { icon: '✏️', title: '重点填空巩固', desc: `强化核心科学术语（${fillQs.length} 题）`, qs: fillQs }
+  ].filter(m => m.qs.length > 0);
+
+  renderModeCards(modes);
+}
+
+function renderModeCards(modes) {
+  els.modeGrid.innerHTML = '';
+  modes.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'mode-card';
+    btn.type = 'button';
+    btn.innerHTML = `
+      <span class="mode-icon">${m.icon}</span>
+      <div class="mode-title">${m.title}</div>
+      <div class="mode-desc">${m.desc}</div>
+    `;
+    btn.addEventListener('click', () => startQuiz(shuffleArray([...m.qs])));
+    els.modeGrid.appendChild(btn);
+  });
+}
+
+// 生成“选字母填词”题目：保留部分字母，挖空 2~4 个字母让孩子点选填入
+function createLetterFillQuestion(w, unitId, idx, unitTitle) {
+  const lettersOnly = [];
+  for (let i = 0; i < w.en.length; i++) {
+    if (/[a-zA-Z]/.test(w.en[i])) lettersOnly.push(i);
+  }
+  // 尽量保留首字母，从后续字母中选 2~3 个挖空（短词挖 1~2 个）
+  const candidateIndices = lettersOnly.length > 2 ? lettersOnly.slice(1) : lettersOnly;
+  const blankCount = Math.min(candidateIndices.length, w.en.length >= 7 ? 3 : 2);
+  const blankSet = new Set(shuffleArray(candidateIndices).slice(0, blankCount));
+
+  const slots = [];
+  const missingChars = [];
+  for (let i = 0; i < w.en.length; i++) {
+    if (blankSet.has(i)) {
+      slots.push({ pos: i, char: '', fixed: false, expected: w.en[i] });
+      missingChars.push(w.en[i].toLowerCase());
+    } else {
+      slots.push({ pos: i, char: w.en[i], fixed: true, expected: w.en[i] });
+    }
+  }
+
+  // 增加 2 个干扰字母
+  const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+  const distractors = [];
+  while (distractors.length < 2) {
+    const ch = alphabet[Math.floor(Math.random() * alphabet.length)];
+    if (!missingChars.includes(ch) && !distractors.includes(ch)) {
+      distractors.push(ch);
+    }
+  }
+
+  const bank = shuffleArray([...missingChars, ...distractors]).map((ch, bIdx) => ({
+    id: bIdx,
+    char: ch
+  }));
+
+  return {
+    id: `${unitId}_w_lf_${idx}`,
+    subjectType: 'english',
+    category: '单词',
+    type: 'letter-fill',
+    unitTitle,
+    speakText: w.en,
+    audio: w.audio || '',
+    question: `选字母补全单词：“${w.zh}”`,
+    hint: `${w.phonetic ? '音标：' + w.phonetic + ' · ' : ''}点击下方字母填入空缺方框`,
+    slots,
+    bank,
+    answer: w.en,
+    explanation: `完整单词为 ${w.en}（${w.zh}）。${w.example ? '例句：' + w.example : ''}`
+  };
+}
+
+// 由英语单元数据自动生成多维度题目（以选择题为主 + 选字母填词 + 连词成句，不含枯燥打字默写）
+function buildEnglishQuestions(data) {
+  const qs = [];
+  const words = data.words || [];
+  const phrases = data.phrases || [];
+  const sentences = data.sentences || [];
+  const unitTitle = state.currentUnitMeta?.title || '';
+
+  // 1. 单词：听音/看词选中文 + 看中文选英文 + 选字母填词
+  words.forEach((w, i) => {
+    const zhDistractors = shuffleArray(words.filter(x => x.en !== w.en)).slice(0, 3).map(x => x.zh);
+    qs.push({
+      id: `${state.currentUnitMeta.id}_w_mc_zh_${i}`,
+      subjectType: 'english',
+      category: '单词',
+      type: 'choice',
+      unitTitle,
+      speakText: w.en,
+      audio: w.audio || '',
+      question: `听发音并选择 "${w.en}" 的中文意思：`,
+      hint: w.phonetic ? `音标：${w.phonetic}` : '',
+      options: shuffleArray([w.zh, ...zhDistractors]),
+      answer: w.zh,
+      explanation: `${w.en} 的意思是“${w.zh}”。${w.example ? '例句：' + w.example : ''}`
+    });
+
+    const enDistractors = shuffleArray(words.filter(x => x.en !== w.en)).slice(0, 3).map(x => x.en);
+    qs.push({
+      id: `${state.currentUnitMeta.id}_w_mc_en_${i}`,
+      subjectType: 'english',
+      category: '单词',
+      type: 'choice',
+      unitTitle,
+      speakText: w.en,
+      audio: w.audio || '',
+      question: `“${w.zh}”对应的英文单词是？`,
+      options: shuffleArray([w.en, ...enDistractors]),
+      answer: w.en,
+      explanation: `“${w.zh}”的英文是 ${w.en}。`
+    });
+
+    qs.push(createLetterFillQuestion(w, state.currentUnitMeta.id, i, unitTitle));
+  });
+
+  // 2. 词组：英译汉选择 + 汉译英选择
+  phrases.forEach((p, i) => {
+    const zhDistractors = shuffleArray(phrases.filter(x => x.en !== p.en)).slice(0, 3).map(x => x.zh);
+    if (zhDistractors.length >= 2) {
+      qs.push({
+        id: `${state.currentUnitMeta.id}_p_mc_zh_${i}`,
+        subjectType: 'english',
+        category: '词组',
+        type: 'choice',
+        unitTitle,
+        speakText: p.en,
+        audio: p.audio || '',
+        question: `词组 "${p.en}" 的意思是？`,
+        options: shuffleArray([p.zh, ...zhDistractors]),
+        answer: p.zh,
+        explanation: `${p.en} 表示“${p.zh}”。`
+      });
+    }
+
+    const enDistractors = shuffleArray(phrases.filter(x => x.en !== p.en)).slice(0, 3).map(x => x.en);
+    if (enDistractors.length >= 2) {
+      qs.push({
+        id: `${state.currentUnitMeta.id}_p_mc_en_${i}`,
+        subjectType: 'english',
+        category: '词组',
+        type: 'choice',
+        unitTitle,
+        speakText: p.en,
+        audio: p.audio || '',
+        question: `“${p.zh}”用英语怎么说？`,
+        options: shuffleArray([p.en, ...enDistractors]),
+        answer: p.en,
+        explanation: `“${p.zh}”的英文词组是 ${p.en}。`
+      });
+    }
+  });
+
+  // 3. 句子：句意选择 + 连词成句
+  sentences.forEach((s, i) => {
+    const distractors = shuffleArray(sentences.filter(x => x.en !== s.en)).slice(0, 3).map(x => x.zh);
+    if (distractors.length >= 2) {
+      qs.push({
+        id: `${state.currentUnitMeta.id}_s_mc_${i}`,
+        subjectType: 'english',
+        category: '句子',
+        type: 'choice',
+        unitTitle,
+        speakText: s.en,
+        audio: s.audio || '',
+        question: `听发音，这句话是什么意思？\n“${s.en}”`,
+        options: shuffleArray([s.zh, ...distractors]),
+        answer: s.zh,
+        explanation: `“${s.en}” 翻译为“${s.zh}”。${s.note || ''}`
+      });
+    }
+
+    if (s.tokens && s.tokens.length >= 3) {
+      qs.push({
+        id: `${state.currentUnitMeta.id}_s_order_${i}`,
+        subjectType: 'english',
+        category: '句子',
+        type: 'sentence-order',
+        unitTitle,
+        speakText: s.en,
+        audio: s.audio || '',
+        question: `连词成句：“${s.zh}”`,
+        hint: '请按正确顺序点击下方单词卡片（点击上方可听整句发音）',
+        tokens: s.tokens,
+        answer: s.en,
+        explanation: `正确句子：${s.en}（${s.zh}）。${s.note || ''}`
+      });
+    }
+  });
+
+  // 如果单元内有额外自定义题目，也合并进来
+  if (Array.isArray(data.extraQuestions)) {
+    data.extraQuestions.forEach((q, idx) => {
+      qs.push({
+        ...q,
+        id: q.id || `${state.currentUnitMeta.id}_ex_${idx}`,
+        subjectType: 'english',
+        unitTitle
+      });
+    });
+  }
+
+  return qs;
+}
+
+// 独立的“单词默写”专项题库
+function buildEnglishDictationQuestions(data) {
+  const words = data.words || [];
+  const unitTitle = state.currentUnitMeta?.title || '';
+  return words.map((w, i) => ({
+    id: `${state.currentUnitMeta.id}_w_dict_${i}`,
+    subjectType: 'english',
+    category: '单词默写',
+    type: 'fill',
+    unitTitle,
+    speakText: w.en,
+    audio: w.audio || '',
+    question: `听发音并默写单词：“${w.zh}”`,
+    hint: `提示：首字母 ${w.en[0]}，共 ${w.en.length} 个字母`,
+    answer: w.en,
+    explanation: `正确拼写为 ${w.en}（${w.zh}）。`
+  }));
+}
+
+// 开始刷题
+function startQuiz(questions) {
+  if (!questions || questions.length === 0) {
+    alert('当前模式暂无题目');
+    return;
+  }
+
+  state.quiz = {
+    questions,
+    index: 0,
+    correctCount: 0,
+    wrongInSession: [],
+    selectedOption: null,
+    tileOrder: [],
+    submitted: false,
+    startTime: Date.now()
+  };
+
+  switchView('quiz');
+  renderCurrentQuestion();
+}
+
+function renderCurrentQuestion() {
+  const { questions, index } = state.quiz;
+  const q = questions[index];
+
+  state.quiz.selectedOption = null;
+  state.quiz.tileOrder = [];
+  state.quiz.submitted = false;
+
+  const pct = Math.round(((index) / questions.length) * 100);
+  els.quizProgressFill.style.width = `${pct}%`;
+  els.quizProgressText.textContent = `${index + 1} / ${questions.length}`;
+
+  const isEnglish = q.subjectType === 'english' || !!q.speakText;
+  els.audioSpeedControl.style.display = isEnglish ? 'flex' : 'none';
+
+  const typeLabels = {
+    choice: '选择题',
+    judge: '判断题',
+    fill: '默写填空',
+    'letter-fill': '选字母填词',
+    'sentence-order': '连词成句'
+  };
+  els.qTypeTag.textContent = typeLabels[q.type] || '练习题';
+  els.qCategoryTag.textContent = q.category || q.unitTitle || '同步练习';
+
+  els.qFeedbackArea.style.display = 'none';
+  els.btnSubmitAnswer.style.display = 'inline-block';
+  els.btnNextQuestion.style.display = 'none';
+
+  // 题干与发音按钮
+  els.qPromptArea.innerHTML = `
+    <div class="q-question-text">${escapeHtml(q.question).replace(/\n/g, '<br>')}</div>
+    ${q.hint ? `<div class="q-hint">${escapeHtml(q.hint)}</div>` : ''}
+    ${q.speakText ? `<button class="btn-audio" id="btnSpeakPrompt" type="button">🔊 点击听英语发音</button>` : ''}
+  `;
+
+  if (q.speakText) {
+    const speakBtn = document.getElementById('btnSpeakPrompt');
+    speakBtn.addEventListener('click', () => speakEnglish(q.speakText, q.audio));
+    // 进入新题时自动轻读一次（如不需要可注释）
+    speakEnglish(q.speakText, q.audio);
+  }
+
+  // 交互区
+  if (q.type === 'choice' || q.type === 'judge') {
+    const opts = q.type === 'judge' ? ['正确', '错误'] : q.options;
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    els.qInteractionArea.innerHTML = `
+      <div class="options-list">
+        ${opts.map((opt, idx) => `
+          <button class="option-btn" data-value="${escapeHtml(opt)}" type="button">
+            <span class="option-letter">${letters[idx] || idx + 1}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+    els.qInteractionArea.querySelectorAll('.option-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (state.quiz.submitted) return;
+        els.qInteractionArea.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.quiz.selectedOption = btn.dataset.value;
+      });
+    });
+  } else if (q.type === 'fill') {
+    els.qInteractionArea.innerHTML = `
+      <input id="fillInput" class="fill-input" type="text" placeholder="请输入你的答案（不区分大小写）" autocomplete="off" />
+    `;
+    const input = document.getElementById('fillInput');
+    input.focus();
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !state.quiz.submitted) submitCurrentAnswer();
+    });
+  } else if (q.type === 'sentence-order') {
+    const shuffledTokens = shuffleArray(q.tokens.map((text, idx) => ({ text, idx })));
+    state.quiz.shuffledTokens = shuffledTokens;
+    renderSentenceOrderArea();
+  } else if (q.type === 'letter-fill') {
+    state.quiz.letterSlots = q.slots.map(s => ({ ...s, bankId: null }));
+    state.quiz.letterBank = q.bank.map(b => ({ ...b }));
+    renderLetterFillArea();
+  }
+}
+
+function renderLetterFillArea() {
+  const slots = state.quiz.letterSlots;
+  const usedBankIds = new Set(slots.filter(s => s.bankId !== null).map(s => s.bankId));
+
+  els.qInteractionArea.innerHTML = `
+    <div class="letter-slots" id="letterSlots">
+      ${slots.map((s, idx) => {
+        if (s.fixed) {
+          return `<span class="letter-slot fixed">${escapeHtml(s.char)}</span>`;
+        }
+        const statusCls = state.quiz.submitted
+          ? (s.char.toLowerCase() === s.expected.toLowerCase() ? 'correct' : 'wrong')
+          : (s.char ? 'filled' : '');
+        return `<button class="letter-slot blank ${statusCls}" data-slot="${idx}" type="button">${escapeHtml(s.char || '')}</button>`;
+      }).join('')}
+    </div>
+    <div class="letter-bank">
+      ${state.quiz.letterBank.map(b => `
+        <button class="letter-tile ${usedBankIds.has(b.id) ? 'used' : ''}" data-bank-id="${b.id}" ${usedBankIds.has(b.id) ? 'disabled' : ''} type="button">${escapeHtml(b.char)}</button>
+      `).join('')}
+    </div>
+  `;
+
+  if (state.quiz.submitted) return;
+
+  els.qInteractionArea.querySelectorAll('.letter-bank .letter-tile').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const bankId = parseInt(btn.dataset.bankId, 10);
+      const bankItem = state.quiz.letterBank.find(b => b.id === bankId);
+      const targetSlot = state.quiz.letterSlots.find(s => !s.fixed && !s.char);
+      if (bankItem && targetSlot) {
+        targetSlot.char = bankItem.char;
+        targetSlot.bankId = bankId;
+        renderLetterFillArea();
+      }
+    });
+  });
+
+  els.qInteractionArea.querySelectorAll('#letterSlots .letter-slot.blank').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const slotIdx = parseInt(btn.dataset.slot, 10);
+      const slot = state.quiz.letterSlots[slotIdx];
+      if (slot && slot.char) {
+        slot.char = '';
+        slot.bankId = null;
+        renderLetterFillArea();
+      }
+    });
+  });
+}
+
+function renderSentenceOrderArea() {
+  const placedIndices = new Set(state.quiz.tileOrder.map(t => t.idx));
+  els.qInteractionArea.innerHTML = `
+    <div class="sentence-answer-box" id="sentenceAnswerBox">
+      ${state.quiz.tileOrder.length === 0
+        ? '<span class="q-hint">点击下方单词按顺序拼出句子...</span>'
+        : state.quiz.tileOrder.map((t, pos) => `<button class="word-tile placed" data-pos="${pos}" type="button">${escapeHtml(t.text)}</button>`).join('')}
+    </div>
+    <div class="sentence-bank">
+      ${state.quiz.shuffledTokens.map(t => `
+        <button class="word-tile ${placedIndices.has(t.idx) ? 'used' : ''}" data-idx="${t.idx}" ${placedIndices.has(t.idx) ? 'disabled' : ''} type="button">${escapeHtml(t.text)}</button>
+      `).join('')}
+    </div>
+  `;
+
+  if (state.quiz.submitted) return;
+
+  els.qInteractionArea.querySelectorAll('.sentence-bank .word-tile').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.idx, 10);
+      const tokenObj = state.quiz.shuffledTokens.find(t => t.idx === idx);
+      if (tokenObj) {
+        state.quiz.tileOrder.push(tokenObj);
+        renderSentenceOrderArea();
+      }
+    });
+  });
+
+  els.qInteractionArea.querySelectorAll('#sentenceAnswerBox .word-tile').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pos = parseInt(btn.dataset.pos, 10);
+      state.quiz.tileOrder.splice(pos, 1);
+      renderSentenceOrderArea();
+    });
+  });
+}
+
+// 判题
+function submitCurrentAnswer() {
+  if (state.quiz.submitted) return;
+  const q = state.quiz.questions[state.quiz.index];
+
+  let userAnswer = '';
+  if (q.type === 'choice' || q.type === 'judge') {
+    if (!state.quiz.selectedOption) {
+      alert('请先选择一个选项哦！');
+      return;
+    }
+    userAnswer = state.quiz.selectedOption;
+  } else if (q.type === 'fill') {
+    userAnswer = document.getElementById('fillInput').value.trim();
+    if (!userAnswer) {
+      alert('请先输入答案哦！');
+      return;
+    }
+  } else if (q.type === 'sentence-order') {
+    if (state.quiz.tileOrder.length === 0) {
+      alert('请先点击下方单词组合成句子哦！');
+      return;
+    }
+    userAnswer = joinSentenceTokens(state.quiz.tileOrder.map(t => t.text));
+  } else if (q.type === 'letter-fill') {
+    const hasEmpty = state.quiz.letterSlots.some(s => !s.fixed && !s.char);
+    if (hasEmpty) {
+      alert('请先把所有空缺字母填满哦！');
+      return;
+    }
+    userAnswer = state.quiz.letterSlots.map(s => s.char).join('');
+  }
+
+  state.quiz.submitted = true;
+  const isCorrect = checkAnswerMatch(userAnswer, q.answer, q.accept || []);
+
+  if (isCorrect) {
+    state.quiz.correctCount++;
+    removeFromWrongBook(q.id);
+  } else {
+    state.quiz.wrongInSession.push(q);
+    addToWrongBook(q);
+  }
+
+  // 高亮选项
+  if (q.type === 'choice' || q.type === 'judge') {
+    els.qInteractionArea.querySelectorAll('.option-btn').forEach(btn => {
+      btn.disabled = true;
+      if (normalizeText(btn.dataset.value) === normalizeText(q.answer)) {
+        btn.classList.add('correct');
+      } else if (btn.dataset.value === userAnswer && !isCorrect) {
+        btn.classList.add('wrong');
+      }
+    });
+  } else if (q.type === 'fill') {
+    document.getElementById('fillInput').disabled = true;
+  } else if (q.type === 'letter-fill') {
+    renderLetterFillArea();
+  }
+
+  els.qFeedbackArea.className = `q-feedback-area ${isCorrect ? 'correct' : 'wrong'}`;
+  els.qFeedbackArea.innerHTML = `
+    <strong>${isCorrect ? '✅ 太棒了，答对了！' : '❌ 差一点点，再看看解析：'}</strong>
+    ${!isCorrect ? `<div style="margin-top:4px;">正确答案：<strong>${escapeHtml(q.answer)}</strong></div>` : ''}
+    ${q.explanation ? `<div style="margin-top:4px;">💡 ${escapeHtml(q.explanation)}</div>` : ''}
+  `;
+  els.qFeedbackArea.style.display = 'block';
+
+  els.btnSubmitAnswer.style.display = 'none';
+  els.btnNextQuestion.style.display = 'inline-block';
+  els.btnNextQuestion.textContent = state.quiz.index === state.quiz.questions.length - 1 ? '查看成绩 🎉' : '下一题 →';
+
+  updateHeaderStats();
+}
+
+function nextQuestion() {
+  state.quiz.index++;
+  if (state.quiz.index >= state.quiz.questions.length) {
+    finishQuiz();
+  } else {
+    renderCurrentQuestion();
+  }
+}
+
+function finishQuiz() {
+  const total = state.quiz.questions.length;
+  const correct = state.quiz.correctCount;
+  const accuracy = Math.round((correct / total) * 100);
+  const seconds = Math.max(1, Math.round((Date.now() - state.quiz.startTime) / 1000));
+  const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const secs = String(seconds % 60).padStart(2, '0');
+
+  els.quizProgressFill.style.width = '100%';
+  els.statAccuracy.textContent = `${accuracy}%`;
+  els.statCorrect.textContent = `${correct} / ${total}`;
+  els.statTime.textContent = `${mins}:${secs}`;
+
+  if (accuracy >= 90) {
+    els.resultEmoji.textContent = '🏆';
+    els.resultTitle.textContent = '太厉害了！全胜过关！';
+  } else if (accuracy >= 60) {
+    els.resultEmoji.textContent = '👏';
+    els.resultTitle.textContent = '完成练习！继续加油！';
+  } else {
+    els.resultEmoji.textContent = '💪';
+    els.resultTitle.textContent = '错题已收进错题本，再练一次吧！';
+  }
+
+  els.resultSubtitle.textContent = state.currentUnitMeta ? state.currentUnitMeta.title : '错题巩固练习';
+  els.btnRetryWrong.style.display = state.quiz.wrongInSession.length > 0 ? 'inline-block' : 'none';
+
+  // 记录进度与每日打卡
+  if (state.currentUnitMeta) {
+    saveUnitProgress(state.currentUnitMeta.id, accuracy);
+  }
+  recordDailyStreak();
+  updateHeaderStats();
+
+  switchView('result');
+}
+
+// 英语语音朗读（优先本地音频，其次浏览器 Web Speech API）
+function speakEnglish(text, audioUrl) {
+  if (!text) return;
+
+  if (audioUrl) {
+    const audio = new Audio(audioUrl);
+    audio.playbackRate = state.speechRate;
+    audio.play().catch(() => speakWithWebSpeech(text));
+    return;
+  }
+  speakWithWebSpeech(text);
+}
+
+function speakWithWebSpeech(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = state.speechRate;
+
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => v.lang.startsWith('en') && v.name.includes('Natural'))
+    || voices.find(v => v.lang === 'en-US')
+    || voices.find(v => v.lang.startsWith('en'));
+  if (preferred) utter.voice = preferred;
+
+  window.speechSynthesis.speak(utter);
+}
+
+// 错题本逻辑
+function getWrongBook() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.WRONG_BOOK) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function addToWrongBook(question) {
+  const list = getWrongBook();
+  if (!list.some(item => item.id === question.id)) {
+    list.unshift(question);
+    localStorage.setItem(STORAGE_KEYS.WRONG_BOOK, JSON.stringify(list));
+  }
+}
+
+function removeFromWrongBook(id) {
+  const list = getWrongBook().filter(item => item.id !== id);
+  localStorage.setItem(STORAGE_KEYS.WRONG_BOOK, JSON.stringify(list));
+}
+
+function openWrongBook() {
+  const list = getWrongBook();
+  document.getElementById('btnPracticeAllWrong').style.display = list.length > 0 ? 'inline-block' : 'none';
+
+  if (list.length === 0) {
+    els.wrongListContainer.innerHTML = `
+      <div class="result-card">
+        <div class="result-emoji">✨</div>
+        <h3>太棒了，目前没有错题！</h3>
+        <p class="result-sub">做题时答错的题目会自动收集到这里。</p>
+      </div>
+    `;
+  } else {
+    els.wrongListContainer.innerHTML = list.map(q => `
+      <div class="wrong-item">
+        <div>
+          <div class="tag tag-soft" style="margin-bottom:6px;">${escapeHtml(q.unitTitle || '练习')} · ${escapeHtml(q.category || '')}</div>
+          <div class="wrong-item-q">${escapeHtml(q.question)}</div>
+          <div class="wrong-item-a">正确答案：${escapeHtml(q.answer)}</div>
+          ${q.explanation ? `<div class="wrong-item-exp">${escapeHtml(q.explanation)}</div>` : ''}
+        </div>
+        <button class="btn-small" data-remove="${escapeHtml(q.id)}" type="button">已掌握，移除</button>
+      </div>
+    `).join('');
+
+    els.wrongListContainer.querySelectorAll('[data-remove]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        removeFromWrongBook(btn.dataset.remove);
+        updateHeaderStats();
+        openWrongBook();
+      });
+    });
+  }
+
+  switchView('wrongBook');
+}
+
+// 进度与打卡存储
+function getProgressMap() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || '{}');
+  } catch {
+    return {};
+  }
+}
+
+function saveUnitProgress(unitId, accuracy) {
+  const map = getProgressMap();
+  const prev = map[unitId]?.bestAccuracy || 0;
+  map[unitId] = {
+    bestAccuracy: Math.max(prev, accuracy),
+    lastPracticed: new Date().toISOString().slice(0, 10)
+  };
+  localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(map));
+}
+
+function recordDailyStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  let info = { count: 0, lastDate: '' };
+  try {
+    info = JSON.parse(localStorage.getItem(STORAGE_KEYS.STREAK) || '{"count":0,"lastDate":""}');
+  } catch { /* ignore */ }
+
+  if (info.lastDate === today) return;
+  if (info.lastDate === yesterday) info.count += 1;
+  else info.count = 1;
+  info.lastDate = today;
+  localStorage.setItem(STORAGE_KEYS.STREAK, JSON.stringify(info));
+}
+
+function updateHeaderStats() {
+  els.wrongCount.textContent = getWrongBook().length;
+  try {
+    const info = JSON.parse(localStorage.getItem(STORAGE_KEYS.STREAK) || '{"count":0}');
+    els.streakCount.textContent = info.count || 0;
+  } catch {
+    els.streakCount.textContent = '0';
+  }
+}
+
+// 工具函数
+function normalizeText(str) {
+  return String(str || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[’']/g, "'")
+    .replace(/\s+/g, ' ')
+    .replace(/[.!?。！？,，]+$/g, '');
+}
+
+function checkAnswerMatch(userAns, expected, acceptList) {
+  const normUser = normalizeText(userAns);
+  if (normUser === normalizeText(expected)) return true;
+  return acceptList.some(item => normalizeText(item) === normUser);
+}
+
+function joinSentenceTokens(tokens) {
+  return tokens
+    .join(' ')
+    .replace(/\s+([.,!?])/g, '$1');
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+init();
+
+</script>
+</body>
+</html>
