@@ -82,6 +82,130 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 用户切换器（哥哥 / 弟弟） */
+.user-switcher {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  gap: 3px;
+}
+
+.user-pill {
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-pill:hover {
+  color: var(--text);
+}
+
+.user-pill.active[data-user="gege"] {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.user-pill.active[data-user="didi"] {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+}
+
+.knowledge-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.accent-switch {
+  display: inline-flex;
+  gap: 4px;
+  background: #f1f5f9;
+  padding: 2px;
+  border-radius: 8px;
+}
+
+.btn-accent {
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btn-accent.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 错题本筛选条与卡片操作 */
+.wrong-filter-bar {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wrong-filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wrong-unit-select {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  max-width: 260px;
+}
+
+.wrong-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-practice-one {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-practice-one:hover {
+  background: #dbeafe;
 }
 
 .streak-badge {
@@ -1010,7 +1134,11 @@ button {
       </div>
 
       <div class="topbar-actions">
-        <div class="streak-badge" title="连续打卡天数">
+        <div class="user-switcher" role="group" aria-label="切换用户">
+          <button class="user-pill active" data-user="gege" type="button">👦 哥哥</button>
+          <button class="user-pill" data-user="didi" type="button">🧒 弟弟</button>
+        </div>
+        <div class="streak-badge" title="当前用户连续打卡天数">
           🔥 已打卡 <strong id="streakCount">0</strong> 天
         </div>
         <button class="btn-ghost" id="btnWrongBook" type="button">
@@ -1054,7 +1182,13 @@ button {
         <div class="knowledge-panel" id="knowledgePanel">
           <div class="knowledge-header">
             <h3>📖 本单元重点速览（做题前先看一遍）</h3>
-            <button class="btn-small" id="btnToggleKnowledge" type="button">收起</button>
+            <div class="knowledge-header-actions">
+              <div class="accent-switch" id="unitAccentControl" style="display: none;" role="group" aria-label="英语口音切换">
+                <button class="btn-accent active" data-accent="en-GB" type="button">🇬🇧 英式</button>
+                <button class="btn-accent" data-accent="en-US" type="button">🇺🇸 美式</button>
+              </div>
+              <button class="btn-small" id="btnToggleKnowledge" type="button">收起</button>
+            </div>
           </div>
           <div id="knowledgeContent" class="knowledge-body"></div>
         </div>
@@ -1079,9 +1213,15 @@ button {
             </div>
             <span id="quizProgressText" class="progress-text">1 / 10</span>
           </div>
-          <div class="audio-speed" id="audioSpeedControl" style="display: none;">
-            <button class="btn-speed active" data-rate="1" type="button">1.0x 常速</button>
-            <button class="btn-speed" data-rate="0.72" type="button">0.7x 慢速</button>
+          <div class="audio-controls" id="audioSpeedControl" style="display: none;">
+            <div class="accent-switch" role="group" aria-label="英语口音切换">
+              <button class="btn-accent active" data-accent="en-GB" type="button">🇬🇧 英式</button>
+              <button class="btn-accent" data-accent="en-US" type="button">🇺🇸 美式</button>
+            </div>
+            <div class="audio-speed">
+              <button class="btn-speed active" data-rate="1" type="button">1.0x 常速</button>
+              <button class="btn-speed" data-rate="0.72" type="button">0.7x 慢速</button>
+            </div>
           </div>
         </div>
 
@@ -1141,12 +1281,13 @@ button {
         <div class="view-header">
           <button class="btn-back" id="btnWrongBack" type="button">← 返回首页</button>
           <div class="unit-heading">
-            <h2>📕 我的错题本</h2>
-            <p class="brand-sub">错题会自动记录在这里，随时可以重练消灭它们</p>
+            <h2 id="wrongBookTitle">📕 错题本</h2>
+            <p class="brand-sub">错题按当前用户独立保存，可按学科/单元筛选或单题重练</p>
           </div>
           <button class="btn-primary" id="btnPracticeAllWrong" type="button">🚀 开始错题重练</button>
         </div>
 
+        <div id="wrongFilterBar" class="wrong-filter-bar" style="display: none;"></div>
         <div id="wrongListContainer" class="wrong-list"></div>
       </section>
     </main>
@@ -7522,22 +7663,37 @@ window.STUDY_DATA = {
  * 支持：外研版新课标英语（单词/词组/句子 + 语音朗读）与青岛版小学科学
  */
 
+const USERS = {
+  gege: { id: 'gege', name: '哥哥', icon: '👦', defaultGrade: 'grade6' },
+  didi: { id: 'didi', name: '弟弟', icon: '🧒', defaultGrade: 'grade4' }
+};
+
 const STORAGE_KEYS = {
-  WRONG_BOOK: 'study_wrong_book_v1',
-  PROGRESS: 'study_unit_progress_v1',
-  STREAK: 'study_daily_streak_v1',
-  QUIZ_SESSIONS: 'study_quiz_sessions_v1',
-  LAST_SESSION_KEY: 'study_last_session_key_v1',
-  LAST_GRADE: 'study_last_grade_v1'
+  CURRENT_USER: 'study_current_user_v1',
+  SPEECH_ACCENT: 'study_speech_accent_v1',
+  MIGRATED_V2: 'study_migrated_to_users_v2',
+  // 以下为按用户隔离的基础键名（通过 userKey() 追加 _gege / _didi）
+  WRONG_BOOK: 'study_wrong_book_v2',
+  PROGRESS: 'study_unit_progress_v2',
+  STREAK: 'study_daily_streak_v2',
+  QUIZ_SESSIONS: 'study_quiz_sessions_v2',
+  LAST_SESSION_KEY: 'study_last_session_key_v2',
+  LAST_GRADE: 'study_last_grade_v2'
 };
 
 const state = {
   catalog: null,
-  currentGrade: 'grade4',
+  currentUser: 'gege',
+  currentGrade: 'grade6',
   currentSubject: null,
   currentUnitMeta: null,
   currentUnitData: null,
   speechRate: 1.0,
+  speechAccent: 'en-GB',
+  wrongFilter: {
+    subject: 'all',
+    unit: 'all'
+  },
   quiz: {
     sessionKey: null,
     modeKey: null,
@@ -7562,6 +7718,14 @@ const state = {
   }
 };
 
+function getCurrentUserInfo() {
+  return USERS[state.currentUser] || USERS.gege;
+}
+
+function userKey(base, userId = state.currentUser) {
+  return `${base}_${userId || 'gege'}`;
+}
+
 // DOM 引用
 const els = {
   views: {
@@ -7577,6 +7741,7 @@ const els = {
   wrongCount: document.getElementById('wrongCount'),
   unitBadge: document.getElementById('unitBadge'),
   unitTitle: document.getElementById('unitTitle'),
+  unitAccentControl: document.getElementById('unitAccentControl'),
   knowledgeContent: document.getElementById('knowledgeContent'),
   btnToggleKnowledge: document.getElementById('btnToggleKnowledge'),
   modeGrid: document.getElementById('modeGrid'),
@@ -7600,6 +7765,8 @@ const els = {
   statCorrect: document.getElementById('statCorrect'),
   statTime: document.getElementById('statTime'),
   btnRetryWrong: document.getElementById('btnRetryWrong'),
+  wrongBookTitle: document.getElementById('wrongBookTitle'),
+  wrongFilterBar: document.getElementById('wrongFilterBar'),
   wrongListContainer: document.getElementById('wrongListContainer')
 };
 
@@ -7626,23 +7793,160 @@ async function loadJsonData(relativePath) {
   throw new Error('无法读取题库数据：' + relativePath);
 }
 
+// 一次性迁移旧版未分用户数据到“哥哥 / 弟弟”独立存储
+function migrateLegacyDataToUsers() {
+  try {
+    if (localStorage.getItem(STORAGE_KEYS.MIGRATED_V2) === '1') return;
+
+    const legacyWrong = JSON.parse(localStorage.getItem('study_wrong_book_v1') || '[]');
+    if (Array.isArray(legacyWrong) && legacyWrong.length > 0) {
+      const gegeWrong = [];
+      const didiWrong = [];
+      legacyWrong.forEach(item => {
+        if (String(item?.id || '').startsWith('g4_')) didiWrong.push(item);
+        else gegeWrong.push(item);
+      });
+      if (gegeWrong.length > 0 && !localStorage.getItem(userKey(STORAGE_KEYS.WRONG_BOOK, 'gege'))) {
+        localStorage.setItem(userKey(STORAGE_KEYS.WRONG_BOOK, 'gege'), JSON.stringify(gegeWrong));
+      }
+      if (didiWrong.length > 0 && !localStorage.getItem(userKey(STORAGE_KEYS.WRONG_BOOK, 'didi'))) {
+        localStorage.setItem(userKey(STORAGE_KEYS.WRONG_BOOK, 'didi'), JSON.stringify(didiWrong));
+      }
+    }
+
+    const legacyProg = JSON.parse(localStorage.getItem('study_unit_progress_v1') || '{}');
+    if (legacyProg && typeof legacyProg === 'object' && Object.keys(legacyProg).length > 0) {
+      const gegeProg = {};
+      const didiProg = {};
+      Object.entries(legacyProg).forEach(([k, v]) => {
+        if (k.startsWith('g4_')) didiProg[k] = v;
+        else gegeProg[k] = v;
+      });
+      if (Object.keys(gegeProg).length > 0 && !localStorage.getItem(userKey(STORAGE_KEYS.PROGRESS, 'gege'))) {
+        localStorage.setItem(userKey(STORAGE_KEYS.PROGRESS, 'gege'), JSON.stringify(gegeProg));
+      }
+      if (Object.keys(didiProg).length > 0 && !localStorage.getItem(userKey(STORAGE_KEYS.PROGRESS, 'didi'))) {
+        localStorage.setItem(userKey(STORAGE_KEYS.PROGRESS, 'didi'), JSON.stringify(didiProg));
+      }
+    }
+
+    const legacySessions = JSON.parse(localStorage.getItem('study_quiz_sessions_v1') || '{}');
+    if (legacySessions && typeof legacySessions === 'object' && Object.keys(legacySessions).length > 0) {
+      const gegeSess = {};
+      const didiSess = {};
+      Object.entries(legacySessions).forEach(([k, v]) => {
+        if (v?.gradeId === 'grade4' || String(v?.unitId || '').startsWith('g4_')) didiSess[k] = v;
+        else gegeSess[k] = v;
+      });
+      if (Object.keys(gegeSess).length > 0 && !localStorage.getItem(userKey(STORAGE_KEYS.QUIZ_SESSIONS, 'gege'))) {
+        localStorage.setItem(userKey(STORAGE_KEYS.QUIZ_SESSIONS, 'gege'), JSON.stringify(gegeSess));
+      }
+      if (Object.keys(didiSess).length > 0 && !localStorage.getItem(userKey(STORAGE_KEYS.QUIZ_SESSIONS, 'didi'))) {
+        localStorage.setItem(userKey(STORAGE_KEYS.QUIZ_SESSIONS, 'didi'), JSON.stringify(didiSess));
+      }
+    }
+
+    const legacyStreak = localStorage.getItem('study_daily_streak_v1');
+    if (legacyStreak && !localStorage.getItem(userKey(STORAGE_KEYS.STREAK, 'gege'))) {
+      localStorage.setItem(userKey(STORAGE_KEYS.STREAK, 'gege'), legacyStreak);
+    }
+
+    localStorage.setItem(STORAGE_KEYS.MIGRATED_V2, '1');
+  } catch { /* ignore */ }
+}
+
 // 初始化
 async function init() {
-  bindGlobalEvents();
-  updateHeaderStats();
+  migrateLegacyDataToUsers();
+
+  // 预热语音列表（部分浏览器需等待 voiceschanged 才能拿到英式语音包）
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => {
+      window.speechSynthesis.getVoices();
+    };
+  }
+
   try {
-    const savedGrade = localStorage.getItem(STORAGE_KEYS.LAST_GRADE);
+    const savedUser = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+    if (savedUser && USERS[savedUser]) {
+      state.currentUser = savedUser;
+    }
+    const savedAccent = localStorage.getItem(STORAGE_KEYS.SPEECH_ACCENT);
+    if (savedAccent === 'en-GB' || savedAccent === 'en-US') {
+      state.speechAccent = savedAccent;
+    }
+    const savedGrade = localStorage.getItem(userKey(STORAGE_KEYS.LAST_GRADE));
     if (savedGrade === 'grade4' || savedGrade === 'grade6') {
       state.currentGrade = savedGrade;
-      syncGradeTabsUI();
+    } else {
+      state.currentGrade = getCurrentUserInfo().defaultGrade;
     }
   } catch { /* ignore */ }
+
+  syncUserSwitcherUI();
+  syncGradeTabsUI();
+  syncAccentButtonsUI();
+  bindGlobalEvents();
+  updateHeaderStats();
 
   try {
     state.catalog = await loadJsonData('data/catalog.json');
     renderHome();
   } catch (err) {
     els.subjectsContainer.innerHTML = `<div class="subject-card">加载题库目录失败：${err.message}</div>`;
+  }
+}
+
+function syncUserSwitcherUI() {
+  document.querySelectorAll('.user-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.user === state.currentUser);
+  });
+}
+
+function syncAccentButtonsUI() {
+  document.querySelectorAll('.btn-accent').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.accent === state.speechAccent);
+  });
+}
+
+function switchUser(userId) {
+  if (!USERS[userId] || userId === state.currentUser) return;
+
+  // 先把当前用户的答题断点保存好，再切换
+  if (isQuizViewActive()) {
+    persistCurrentQuizSession(true);
+  }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  const wasOnWrongBook = els.views.wrongBook.classList.contains('active');
+  state.currentUser = userId;
+  state.wrongFilter = { subject: 'all', unit: 'all' };
+  state.currentSubject = null;
+  state.currentUnitMeta = null;
+  state.currentUnitData = null;
+
+  try {
+    localStorage.setItem(STORAGE_KEYS.CURRENT_USER, userId);
+    const savedGrade = localStorage.getItem(userKey(STORAGE_KEYS.LAST_GRADE));
+    state.currentGrade = (savedGrade === 'grade4' || savedGrade === 'grade6')
+      ? savedGrade
+      : USERS[userId].defaultGrade;
+  } catch {
+    state.currentGrade = USERS[userId].defaultGrade;
+  }
+
+  syncUserSwitcherUI();
+  syncGradeTabsUI();
+  updateHeaderStats();
+
+  if (wasOnWrongBook) {
+    openWrongBook();
+  } else {
+    renderHome();
+    switchView('home');
   }
 }
 
@@ -7653,6 +7957,26 @@ function syncGradeTabsUI() {
 }
 
 function bindGlobalEvents() {
+  // 用户切换（哥哥 / 弟弟）
+  document.querySelectorAll('.user-pill').forEach(btn => {
+    btn.addEventListener('click', () => switchUser(btn.dataset.user));
+  });
+
+  // 英语口音切换（英式 / 美式）
+  document.querySelectorAll('.btn-accent').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const accent = btn.dataset.accent;
+      if (accent !== 'en-GB' && accent !== 'en-US') return;
+      state.speechAccent = accent;
+      try { localStorage.setItem(STORAGE_KEYS.SPEECH_ACCENT, accent); } catch { /* ignore */ }
+      syncAccentButtonsUI();
+      if (isQuizViewActive()) {
+        const curQ = state.quiz.questions[state.quiz.index];
+        if (curQ?.speakText) speakEnglish(curQ.speakText, curQ.audio);
+      }
+    });
+  });
+
   document.getElementById('btnHome').addEventListener('click', () => {
     if (isQuizViewActive()) persistCurrentQuizSession(true);
     renderHome();
@@ -7671,6 +7995,8 @@ function bindGlobalEvents() {
     if (state.currentUnitData && state.currentSubject) {
       refreshCurrentUnitModes();
       switchView('unit');
+    } else if (state.quiz.modeKey === 'wrong_book' || state.quiz.modeKey === 'wrong_book_single') {
+      openWrongBook();
     } else {
       renderHome();
       switchView('home');
@@ -7683,7 +8009,7 @@ function bindGlobalEvents() {
     btn.addEventListener('click', () => {
       state.currentGrade = btn.dataset.grade;
       syncGradeTabsUI();
-      try { localStorage.setItem(STORAGE_KEYS.LAST_GRADE, state.currentGrade); } catch { /* ignore */ }
+      try { localStorage.setItem(userKey(STORAGE_KEYS.LAST_GRADE), state.currentGrade); } catch { /* ignore */ }
       renderHome();
     });
   });
@@ -7735,21 +8061,29 @@ function bindGlobalEvents() {
     switchView('home');
   });
   document.getElementById('btnPracticeAllWrong').addEventListener('click', () => {
-    const list = getWrongBook();
-    if (list.length === 0) return;
-    const saved = getQuizSession('wrong_book_practice');
-    if (saved && saved.questions?.length > 0) {
-      resumeQuizSession(saved);
-      return;
+    const filtered = getFilteredWrongBook();
+    if (filtered.length === 0) return;
+    const isUnfiltered = state.wrongFilter.subject === 'all' && state.wrongFilter.unit === 'all';
+    const sessionKey = isUnfiltered ? 'wrong_book_practice' : 'wrong_book_filtered';
+    if (isUnfiltered) {
+      const saved = getQuizSession(sessionKey);
+      if (saved && saved.questions?.length > 0) {
+        resumeQuizSession(saved);
+        return;
+      }
+    } else {
+      deleteQuizSession(sessionKey);
     }
-    startQuiz(shuffleArray([...list]), {
-      sessionKey: 'wrong_book_practice',
+
+    const filterLabel = getWrongFilterLabel();
+    startQuiz(shuffleArray([...filtered]), {
+      sessionKey,
       modeKey: 'wrong_book',
-      modeTitle: '错题本重练',
+      modeTitle: filterLabel,
       gradeId: state.currentGrade,
       subjectId: null,
       unitId: null,
-      unitTitle: '错题本重练'
+      unitTitle: `${getCurrentUserInfo().name}的错题本`
     });
   });
 
@@ -7847,9 +8181,10 @@ function renderResumeBanner() {
   const titleText = latest.unitTitle || '错题本重练';
   const modeText = latest.modeTitle || '同步练习';
 
+  const userInfo = getCurrentUserInfo();
   els.resumeBanner.innerHTML = `
     <div class="resume-banner-info">
-      <div class="resume-banner-title">📌 上次练习还没做完，可直接接着做！</div>
+      <div class="resume-banner-title">📌 ${userInfo.icon} ${escapeHtml(userInfo.name)}上次练习还没做完，可直接接着做！</div>
       <div class="resume-banner-sub">${escapeHtml(titleText)} · ${escapeHtml(modeText)} · 已作答 ${answeredCount} / ${latest.questions.length} 题（当前第 ${currentNo} 题）</div>
     </div>
     <div class="resume-banner-actions">
@@ -7906,6 +8241,7 @@ async function restoreUnitContextForSession(session) {
     const gradeLabel = state.currentGrade === 'grade4' ? '四年级上册' : '六年级上册';
     els.unitBadge.textContent = `${gradeLabel} · ${subject.name}`;
     els.unitTitle.textContent = unitMeta.title;
+    els.unitAccentControl.style.display = subject.type === 'english' ? 'inline-flex' : 'none';
     if (subject.type === 'english') {
       renderEnglishKnowledge(data);
     } else {
@@ -7941,6 +8277,7 @@ async function openUnit(subject, unitId) {
 
     els.knowledgeContent.classList.remove('collapsed');
     els.btnToggleKnowledge.textContent = '收起';
+    els.unitAccentControl.style.display = subject.type === 'english' ? 'inline-flex' : 'none';
 
     if (subject.type === 'english') {
       renderEnglishKnowledge(data);
@@ -8832,22 +9169,36 @@ function speakWithWebSpeech(text) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'en-US';
+  const targetLang = state.speechAccent === 'en-US' ? 'en-US' : 'en-GB';
+  utter.lang = targetLang;
   utter.rate = state.speechRate;
 
   const voices = window.speechSynthesis.getVoices();
-  const preferred = voices.find(v => v.lang.startsWith('en') && v.name.includes('Natural'))
-    || voices.find(v => v.lang === 'en-US')
-    || voices.find(v => v.lang.startsWith('en'));
+  const normLang = v => String(v.lang || '').replace('_', '-').toLowerCase();
+  const targetLower = targetLang.toLowerCase();
+
+  let preferred = null;
+  if (targetLang === 'en-GB') {
+    preferred = voices.find(v => normLang(v) === 'en-gb' && /natural|google uk|libby|sonia|ryan|daniel|serena|martha|kate/i.test(v.name))
+      || voices.find(v => normLang(v) === 'en-gb')
+      || voices.find(v => normLang(v).startsWith('en-gb'))
+      || voices.find(v => normLang(v).startsWith('en') && /uk|british/i.test(v.name))
+      || voices.find(v => normLang(v).startsWith('en'));
+  } else {
+    preferred = voices.find(v => normLang(v) === 'en-us' && /natural|google us|aria|jenny|samantha|guy/i.test(v.name))
+      || voices.find(v => normLang(v) === 'en-us')
+      || voices.find(v => normLang(v).startsWith('en-us'))
+      || voices.find(v => normLang(v).startsWith('en'));
+  }
   if (preferred) utter.voice = preferred;
 
   window.speechSynthesis.speak(utter);
 }
 
-// 错题本逻辑
+// 错题本逻辑（按当前用户独立存储）
 function getWrongBook() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEYS.WRONG_BOOK) || '[]');
+    return JSON.parse(localStorage.getItem(userKey(STORAGE_KEYS.WRONG_BOOK)) || '[]');
   } catch {
     return [];
   }
@@ -8856,57 +9207,184 @@ function getWrongBook() {
 function addToWrongBook(question) {
   const list = getWrongBook();
   if (!list.some(item => item.id === question.id)) {
-    list.unshift(question);
-    localStorage.setItem(STORAGE_KEYS.WRONG_BOOK, JSON.stringify(list));
+    const inferredSubject = question.subjectType
+      || (String(question.id || '').includes('_sci_') ? 'science' : 'english');
+    list.unshift({
+      ...question,
+      subjectType: inferredSubject
+    });
+    try {
+      localStorage.setItem(userKey(STORAGE_KEYS.WRONG_BOOK), JSON.stringify(list));
+    } catch { /* ignore */ }
   }
 }
 
 function removeFromWrongBook(id) {
   const list = getWrongBook().filter(item => item.id !== id);
-  localStorage.setItem(STORAGE_KEYS.WRONG_BOOK, JSON.stringify(list));
+  try {
+    localStorage.setItem(userKey(STORAGE_KEYS.WRONG_BOOK), JSON.stringify(list));
+  } catch { /* ignore */ }
+}
+
+function getWrongItemSubject(q) {
+  if (q.subjectType === 'science' || q.subjectType === 'english') return q.subjectType;
+  return String(q.id || '').includes('_sci_') ? 'science' : 'english';
+}
+
+function getFilteredWrongBook() {
+  const list = getWrongBook();
+  return list.filter(q => {
+    if (state.wrongFilter.subject !== 'all' && getWrongItemSubject(q) !== state.wrongFilter.subject) {
+      return false;
+    }
+    if (state.wrongFilter.unit !== 'all' && (q.unitTitle || '同步练习') !== state.wrongFilter.unit) {
+      return false;
+    }
+    return true;
+  });
+}
+
+function getWrongFilterLabel() {
+  const parts = [];
+  if (state.wrongFilter.subject === 'english') parts.push('英语错题');
+  else if (state.wrongFilter.subject === 'science') parts.push('科学错题');
+  else parts.push('全部错题');
+  if (state.wrongFilter.unit !== 'all') parts.push(state.wrongFilter.unit);
+  return parts.join(' · ') + '重练';
 }
 
 function openWrongBook() {
-  const list = getWrongBook();
-  document.getElementById('btnPracticeAllWrong').style.display = list.length > 0 ? 'inline-block' : 'none';
+  const userInfo = getCurrentUserInfo();
+  els.wrongBookTitle.textContent = `📕 ${userInfo.icon} ${userInfo.name}的错题本`;
 
-  if (list.length === 0) {
+  const allList = getWrongBook();
+  const btnPractice = document.getElementById('btnPracticeAllWrong');
+
+  if (allList.length === 0) {
+    els.wrongFilterBar.style.display = 'none';
+    els.wrongFilterBar.innerHTML = '';
+    btnPractice.style.display = 'none';
     els.wrongListContainer.innerHTML = `
       <div class="result-card">
         <div class="result-emoji">✨</div>
-        <h3>太棒了，目前没有错题！</h3>
-        <p class="result-sub">做题时答错的题目会自动收集到这里。</p>
+        <h3>太棒了，${escapeHtml(userInfo.name)}目前没有错题！</h3>
+        <p class="result-sub">做题时答错的题目会自动收集到${escapeHtml(userInfo.name)}的专属错题本里。</p>
       </div>
     `;
-  } else {
-    els.wrongListContainer.innerHTML = list.map(q => `
+    switchView('wrongBook');
+    return;
+  }
+
+  // 统计学科数量并校验当前筛选仍有效
+  const enCount = allList.filter(q => getWrongItemSubject(q) === 'english').length;
+  const sciCount = allList.filter(q => getWrongItemSubject(q) === 'science').length;
+  if (state.wrongFilter.subject === 'english' && enCount === 0) state.wrongFilter.subject = 'all';
+  if (state.wrongFilter.subject === 'science' && sciCount === 0) state.wrongFilter.subject = 'all';
+
+  const subjectFiltered = allList.filter(q =>
+    state.wrongFilter.subject === 'all' || getWrongItemSubject(q) === state.wrongFilter.subject
+  );
+  const unitCounts = {};
+  subjectFiltered.forEach(q => {
+    const key = q.unitTitle || '同步练习';
+    unitCounts[key] = (unitCounts[key] || 0) + 1;
+  });
+  if (state.wrongFilter.unit !== 'all' && !unitCounts[state.wrongFilter.unit]) {
+    state.wrongFilter.unit = 'all';
+  }
+
+  // 渲染筛选栏（学科标签 + 单元下拉）
+  const subjectTabs = [
+    { key: 'all', label: `全部 (${allList.length})` },
+    ...(enCount > 0 ? [{ key: 'english', label: `🔤 英语 (${enCount})` }] : []),
+    ...(sciCount > 0 ? [{ key: 'science', label: `🔬 科学 (${sciCount})` }] : [])
+  ];
+  const unitEntries = Object.entries(unitCounts);
+
+  els.wrongFilterBar.style.display = 'flex';
+  els.wrongFilterBar.innerHTML = `
+    <div class="wrong-filter-tabs">
+      ${subjectTabs.map(t => `
+        <button class="vocab-tab ${state.wrongFilter.subject === t.key ? 'active' : ''}" data-wrong-subject="${t.key}" type="button">${t.label}</button>
+      `).join('')}
+    </div>
+    <select id="wrongUnitSelect" class="wrong-unit-select" aria-label="按单元筛选错题">
+      <option value="all">全部单元 (${subjectFiltered.length} 题)</option>
+      ${unitEntries.map(([uTitle, cnt]) => `
+        <option value="${escapeHtml(uTitle)}" ${state.wrongFilter.unit === uTitle ? 'selected' : ''}>${escapeHtml(uTitle)} (${cnt} 题)</option>
+      `).join('')}
+    </select>
+  `;
+
+  els.wrongFilterBar.querySelectorAll('[data-wrong-subject]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.wrongFilter.subject = btn.dataset.wrongSubject;
+      state.wrongFilter.unit = 'all';
+      openWrongBook();
+    });
+  });
+
+  document.getElementById('wrongUnitSelect').addEventListener('change', e => {
+    state.wrongFilter.unit = e.target.value;
+    openWrongBook();
+  });
+
+  const filtered = getFilteredWrongBook();
+  btnPractice.style.display = filtered.length > 0 ? 'inline-block' : 'none';
+  const isAll = state.wrongFilter.subject === 'all' && state.wrongFilter.unit === 'all';
+  btnPractice.textContent = isAll
+    ? `🚀 开始错题重练 (${filtered.length} 题)`
+    : `🚀 重练当前筛选 (${filtered.length} 题)`;
+
+  els.wrongListContainer.innerHTML = filtered.map(q => {
+    const subjBadge = getWrongItemSubject(q) === 'science' ? '🔬 科学' : '🔤 英语';
+    return `
       <div class="wrong-item">
         <div>
-          <div class="tag tag-soft" style="margin-bottom:6px;">${escapeHtml(q.unitTitle || '练习')} · ${escapeHtml(q.category || '')}</div>
+          <div class="tag tag-soft" style="margin-bottom:6px;">${subjBadge} · ${escapeHtml(q.unitTitle || '练习')} · ${escapeHtml(q.category || '')}</div>
           <div class="wrong-item-q">${escapeHtml(q.question)}</div>
           <div class="wrong-item-a">正确答案：${escapeHtml(q.answer)}</div>
           ${q.explanation ? `<div class="wrong-item-exp">${escapeHtml(q.explanation)}</div>` : ''}
         </div>
-        <button class="btn-small" data-remove="${escapeHtml(q.id)}" type="button">已掌握，移除</button>
+        <div class="wrong-item-actions">
+          <button class="btn-practice-one" data-practice-one="${escapeHtml(q.id)}" type="button">🎯 单题重练</button>
+          <button class="btn-small" data-remove="${escapeHtml(q.id)}" type="button">已掌握，移除</button>
+        </div>
       </div>
-    `).join('');
+    `;
+  }).join('');
 
-    els.wrongListContainer.querySelectorAll('[data-remove]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        removeFromWrongBook(btn.dataset.remove);
-        updateHeaderStats();
-        openWrongBook();
+  els.wrongListContainer.querySelectorAll('[data-practice-one]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = allList.find(item => item.id === btn.dataset.practiceOne);
+      if (!target) return;
+      startQuiz([target], {
+        sessionKey: 'wrong_book_single',
+        modeKey: 'wrong_book_single',
+        modeTitle: '单题错题重练',
+        gradeId: state.currentGrade,
+        subjectId: null,
+        unitId: null,
+        unitTitle: target.unitTitle || `${userInfo.name}的错题本`
       });
     });
-  }
+  });
+
+  els.wrongListContainer.querySelectorAll('[data-remove]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      removeFromWrongBook(btn.dataset.remove);
+      updateHeaderStats();
+      openWrongBook();
+    });
+  });
 
   switchView('wrongBook');
 }
 
-// 断点续答存储逻辑
+// 断点续答存储逻辑（按当前用户独立存储）
 function getQuizSessions() {
   try {
-    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUIZ_SESSIONS) || '{}');
+    const parsed = JSON.parse(localStorage.getItem(userKey(STORAGE_KEYS.QUIZ_SESSIONS)) || '{}');
     return parsed && typeof parsed === 'object' ? parsed : {};
   } catch {
     return {};
@@ -8920,7 +9398,7 @@ function saveQuizSessions(map) {
       .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0))
       .slice(0, 15);
     const trimmed = Object.fromEntries(entries);
-    localStorage.setItem(STORAGE_KEYS.QUIZ_SESSIONS, JSON.stringify(trimmed));
+    localStorage.setItem(userKey(STORAGE_KEYS.QUIZ_SESSIONS), JSON.stringify(trimmed));
   } catch { /* ignore storage quota errors */ }
 }
 
@@ -8938,13 +9416,13 @@ function deleteQuizSession(sessionKey) {
     saveQuizSessions(map);
   }
   try {
-    const lastKey = localStorage.getItem(STORAGE_KEYS.LAST_SESSION_KEY);
+    const lastKey = localStorage.getItem(userKey(STORAGE_KEYS.LAST_SESSION_KEY));
     if (lastKey === sessionKey) {
       const remaining = Object.values(map).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       if (remaining.length > 0) {
-        localStorage.setItem(STORAGE_KEYS.LAST_SESSION_KEY, remaining[0].sessionKey);
+        localStorage.setItem(userKey(STORAGE_KEYS.LAST_SESSION_KEY), remaining[0].sessionKey);
       } else {
-        localStorage.removeItem(STORAGE_KEYS.LAST_SESSION_KEY);
+        localStorage.removeItem(userKey(STORAGE_KEYS.LAST_SESSION_KEY));
       }
     }
   } catch { /* ignore */ }
@@ -8953,7 +9431,7 @@ function deleteQuizSession(sessionKey) {
 function getLatestUnfinishedSession() {
   const map = getQuizSessions();
   try {
-    const lastKey = localStorage.getItem(STORAGE_KEYS.LAST_SESSION_KEY);
+    const lastKey = localStorage.getItem(userKey(STORAGE_KEYS.LAST_SESSION_KEY));
     if (lastKey && map[lastKey] && map[lastKey].questions?.length > 0) {
       return map[lastKey];
     }
@@ -9053,14 +9531,14 @@ function persistCurrentQuizSession(pauseTimer = false) {
   };
   saveQuizSessions(sessions);
   try {
-    localStorage.setItem(STORAGE_KEYS.LAST_SESSION_KEY, quiz.sessionKey);
+    localStorage.setItem(userKey(STORAGE_KEYS.LAST_SESSION_KEY), quiz.sessionKey);
   } catch { /* ignore */ }
 }
 
-// 进度与打卡存储
+// 进度与打卡存储（按当前用户独立存储）
 function getProgressMap() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || '{}');
+    return JSON.parse(localStorage.getItem(userKey(STORAGE_KEYS.PROGRESS)) || '{}');
   } catch {
     return {};
   }
@@ -9073,7 +9551,9 @@ function saveUnitProgress(unitId, accuracy) {
     bestAccuracy: Math.max(prev, accuracy),
     lastPracticed: new Date().toISOString().slice(0, 10)
   };
-  localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(map));
+  try {
+    localStorage.setItem(userKey(STORAGE_KEYS.PROGRESS), JSON.stringify(map));
+  } catch { /* ignore */ }
 }
 
 function recordDailyStreak() {
@@ -9081,20 +9561,22 @@ function recordDailyStreak() {
   const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
   let info = { count: 0, lastDate: '' };
   try {
-    info = JSON.parse(localStorage.getItem(STORAGE_KEYS.STREAK) || '{"count":0,"lastDate":""}');
+    info = JSON.parse(localStorage.getItem(userKey(STORAGE_KEYS.STREAK)) || '{"count":0,"lastDate":""}');
   } catch { /* ignore */ }
 
   if (info.lastDate === today) return;
   if (info.lastDate === yesterday) info.count += 1;
   else info.count = 1;
   info.lastDate = today;
-  localStorage.setItem(STORAGE_KEYS.STREAK, JSON.stringify(info));
+  try {
+    localStorage.setItem(userKey(STORAGE_KEYS.STREAK), JSON.stringify(info));
+  } catch { /* ignore */ }
 }
 
 function updateHeaderStats() {
   els.wrongCount.textContent = getWrongBook().length;
   try {
-    const info = JSON.parse(localStorage.getItem(STORAGE_KEYS.STREAK) || '{"count":0}');
+    const info = JSON.parse(localStorage.getItem(userKey(STORAGE_KEYS.STREAK)) || '{"count":0}');
     els.streakCount.textContent = info.count || 0;
   } catch {
     els.streakCount.textContent = '0';
