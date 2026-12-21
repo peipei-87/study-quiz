@@ -1142,6 +1142,13 @@ button:active:not(:disabled) {
   margin-top: 8px;
 }
 
+.btn-audio.is-playing,
+.btn-audio-mini.is-playing {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(43, 124, 246, 0.22);
+}
+
 .options-list {
   display: flex;
   flex-direction: column;
@@ -8802,9 +8809,7 @@ function switchUser(userId) {
   if (isQuizViewActive()) {
     persistCurrentQuizSession(true);
   }
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  stopAllSpeech();
 
   const wasOnWrongBook = els.views.wrongBook.classList.contains('active');
   state.currentUser = userId;
@@ -9437,7 +9442,7 @@ function renderEnglishKnowledge(data) {
     `).join('');
 
     inner.querySelectorAll('.btn-audio-mini').forEach(btn => {
-      btn.addEventListener('click', () => speakEnglish(btn.dataset.speak, btn.dataset.audio));
+      btn.addEventListener('click', () => speakEnglish(btn.dataset.speak, btn.dataset.audio, { userInitiated: true, triggerBtn: btn }));
     });
   };
 
@@ -9913,10 +9918,10 @@ function renderCurrentQuestion() {
 
   if (q.speakText) {
     const speakBtn = document.getElementById('btnSpeakPrompt');
-    speakBtn.addEventListener('click', () => speakEnglish(q.speakText, q.audio));
+    speakBtn.addEventListener('click', () => speakEnglish(q.speakText, q.audio, { userInitiated: true, triggerBtn: speakBtn }));
     // 仅在未作答的题目上自动轻读，回看历史题目时不打扰
     if (!state.quiz.submitted) {
-      speakEnglish(q.speakText, q.audio);
+      speakEnglish(q.speakText, q.audio, { userInitiated: false, triggerBtn: speakBtn });
     }
   }
 
@@ -10267,47 +10272,212 @@ function finishQuiz() {
   switchView('result');
 }
 
-// 英语语音朗读（优先本地音频，其次浏览器 Web Speech API）
-function speakEnglish(text, audioUrl) {
-  if (!text) return;
+// 英语语音朗读（兼容手机微信/iOS/安卓：优先在线标准真人音频 MP3，离线自动回退浏览器 Web Speech API）
+const sharedTtsAudio = (() => {
+  const audio = new Audio();
+  audio.preload = 'auto';
+  audio.setAttribute('playsinline', '');
+  audio.setAttribute('webkit-playsinline', '');
+  return audio;
+})();
 
-  if (audioUrl) {
-    const audio = new Audio(audioUrl);
-    audio.playbackRate = state.speechRate;
-    audio.play().catch(() => speakWithWebSpeech(text));
-    return;
-  }
-  speakWithWebSpeech(text);
+let currentSpeechReqId = 0;
+let currentSpeechTimeout = null;
+let activeSpeakBtn = null;
+
+function cleanSpeechText(text) {
+  return String(text || '')
+    .replace(/\.{2,}|…+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-function speakWithWebSpeech(text) {
-  if (!('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  const targetLang = state.speechAccent === 'en-US' ? 'en-US' : 'en-GB';
-  utter.lang = targetLang;
-  utter.rate = state.speechRate;
-
-  const voices = window.speechSynthesis.getVoices();
-  const normLang = v => String(v.lang || '').replace('_', '-').toLowerCase();
-  const targetLower = targetLang.toLowerCase();
-
-  let preferred = null;
-  if (targetLang === 'en-GB') {
-    preferred = voices.find(v => normLang(v) === 'en-gb' && /natural|google uk|libby|sonia|ryan|daniel|serena|martha|kate/i.test(v.name))
-      || voices.find(v => normLang(v) === 'en-gb')
-      || voices.find(v => normLang(v).startsWith('en-gb'))
-      || voices.find(v => normLang(v).startsWith('en') && /uk|british/i.test(v.name))
-      || voices.find(v => normLang(v).startsWith('en'));
-  } else {
-    preferred = voices.find(v => normLang(v) === 'en-us' && /natural|google us|aria|jenny|samantha|guy/i.test(v.name))
-      || voices.find(v => normLang(v) === 'en-us')
-      || voices.find(v => normLang(v).startsWith('en-us'))
-      || voices.find(v => normLang(v).startsWith('en'));
+function setSpeakBtnPlaying(btn, playing) {
+  if (activeSpeakBtn && activeSpeakBtn !== btn) {
+    activeSpeakBtn.classList.remove('is-playing');
+    if (activeSpeakBtn.id === 'btnSpeakPrompt') {
+      activeSpeakBtn.textContent = '🔊 点击听英语发音';
+    }
   }
-  if (preferred) utter.voice = preferred;
+  activeSpeakBtn = playing ? btn : null;
+  if (!btn) return;
+  btn.classList.toggle('is-playing', playing);
+  if (btn.id === 'btnSpeakPrompt') {
+    btn.textContent = playing ? '🔊 正在朗读...' : '🔊 点击听英语发音';
+  }
+}
 
-  window.speechSynthesis.speak(utter);
+function stopAllSpeech() {
+  currentSpeechReqId++;
+  if (currentSpeechTimeout) {
+    clearTimeout(currentSpeechTimeout);
+    currentSpeechTimeout = null;
+  }
+  try {
+    sharedTtsAudio.onended = null;
+    sharedTtsAudio.onerror = null;
+    sharedTtsAudio.onplaying = null;
+    sharedTtsAudio.pause();
+  } catch { /* ignore */ }
+  try {
+    if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+      window.speechSynthesis.cancel();
+    }
+  } catch { /* ignore */ }
+  if (activeSpeakBtn) {
+    setSpeakBtnPlaying(activeSpeakBtn, false);
+  }
+}
+
+function buildOnlineTtsUrls(cleanText) {
+  const encoded = encodeURIComponent(cleanText);
+  const isUS = state.speechAccent === 'en-US';
+  const youdaoType = isUS ? 2 : 1; // 1=英式, 2=美式
+  const baiduLan = isUS ? 'en' : 'uk';
+  const baiduSpd = state.speechRate < 0.9 ? 2 : 3;
+  return [
+    `https://dict.youdao.com/dictvoice?audio=${encoded}&type=${youdaoType}`,
+    `https://fanyi.baidu.com/gettts?lan=${baiduLan}&text=${encoded}&spd=${baiduSpd}&source=web`
+  ];
+}
+
+function speakEnglish(text, audioUrl, opts = {}) {
+  const cleanText = cleanSpeechText(text);
+  if (!cleanText) return;
+
+  const { userInitiated = true, triggerBtn = null } = opts;
+  stopAllSpeech();
+  const reqId = currentSpeechReqId;
+
+  const sources = [];
+  if (audioUrl) sources.push(audioUrl);
+  // 在线环境优先使用标准 HTTPS MP3 音频（手机微信 / iOS Safari / 安卓全兼容）
+  if (navigator.onLine !== false) {
+    sources.push(...buildOnlineTtsUrls(cleanText));
+  }
+
+  const tryPlayIndex = idx => {
+    if (reqId !== currentSpeechReqId) return;
+    if (idx >= sources.length) {
+      speakWithWebSpeech(cleanText, reqId, triggerBtn);
+      return;
+    }
+
+    const url = sources[idx];
+    if (currentSpeechTimeout) clearTimeout(currentSpeechTimeout);
+
+    let settled = false;
+    const fallbackNext = () => {
+      if (settled || reqId !== currentSpeechReqId) return;
+      settled = true;
+      if (currentSpeechTimeout) clearTimeout(currentSpeechTimeout);
+      tryPlayIndex(idx + 1);
+    };
+
+    sharedTtsAudio.onloadedmetadata = () => {
+      if (reqId !== currentSpeechReqId) return;
+      sharedTtsAudio.playbackRate = state.speechRate;
+    };
+
+    sharedTtsAudio.onplaying = () => {
+      if (reqId !== currentSpeechReqId) return;
+      settled = true;
+      if (currentSpeechTimeout) clearTimeout(currentSpeechTimeout);
+      sharedTtsAudio.playbackRate = state.speechRate;
+      if (triggerBtn) setSpeakBtnPlaying(triggerBtn, true);
+    };
+
+    sharedTtsAudio.onended = () => {
+      if (reqId !== currentSpeechReqId) return;
+      if (triggerBtn) setSpeakBtnPlaying(triggerBtn, false);
+    };
+
+    sharedTtsAudio.onerror = fallbackNext;
+
+    try {
+      sharedTtsAudio.src = url;
+      sharedTtsAudio.playbackRate = state.speechRate;
+      sharedTtsAudio.currentTime = 0;
+      const playPromise = sharedTtsAudio.play();
+
+      // 3.5 秒未开始播放则切换备用源
+      currentSpeechTimeout = setTimeout(() => {
+        if (!settled && reqId === currentSpeechReqId) {
+          fallbackNext();
+        }
+      }, 3500);
+
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise.catch(err => {
+          if (reqId !== currentSpeechReqId) return;
+          // 手机端自动播放被策略拦截时，不错误切源，等待孩子手动点 🔊 按钮
+          if (!userInitiated && err && err.name === 'NotAllowedError') {
+            settled = true;
+            if (currentSpeechTimeout) clearTimeout(currentSpeechTimeout);
+            return;
+          }
+          fallbackNext();
+        });
+      }
+    } catch {
+      fallbackNext();
+    }
+  };
+
+  tryPlayIndex(0);
+}
+
+function speakWithWebSpeech(text, reqId, triggerBtn) {
+  if (!('speechSynthesis' in window) || reqId !== currentSpeechReqId) {
+    if (triggerBtn) setSpeakBtnPlaying(triggerBtn, false);
+    return;
+  }
+
+  const doSpeak = () => {
+    if (reqId !== currentSpeechReqId) return;
+    const utter = new SpeechSynthesisUtterance(text);
+    const targetLang = state.speechAccent === 'en-US' ? 'en-US' : 'en-GB';
+    utter.lang = targetLang;
+    utter.rate = state.speechRate;
+
+    const voices = window.speechSynthesis.getVoices();
+    const normLang = v => String(v.lang || '').replace('_', '-').toLowerCase();
+
+    let preferred = null;
+    if (targetLang === 'en-GB') {
+      preferred = voices.find(v => normLang(v) === 'en-gb' && /natural|google uk|libby|sonia|ryan|daniel|serena|martha|kate/i.test(v.name))
+        || voices.find(v => normLang(v) === 'en-gb')
+        || voices.find(v => normLang(v).startsWith('en-gb'))
+        || voices.find(v => normLang(v).startsWith('en') && /uk|british/i.test(v.name))
+        || voices.find(v => normLang(v).startsWith('en'));
+    } else {
+      preferred = voices.find(v => normLang(v) === 'en-us' && /natural|google us|aria|jenny|samantha|guy/i.test(v.name))
+        || voices.find(v => normLang(v) === 'en-us')
+        || voices.find(v => normLang(v).startsWith('en-us'))
+        || voices.find(v => normLang(v).startsWith('en'));
+    }
+    if (preferred) utter.voice = preferred;
+
+    utter.onstart = () => {
+      if (reqId === currentSpeechReqId && triggerBtn) setSpeakBtnPlaying(triggerBtn, true);
+    };
+    utter.onend = () => {
+      if (reqId === currentSpeechReqId && triggerBtn) setSpeakBtnPlaying(triggerBtn, false);
+    };
+    utter.onerror = () => {
+      if (reqId === currentSpeechReqId && triggerBtn) setSpeakBtnPlaying(triggerBtn, false);
+    };
+
+    window.speechSynthesis.speak(utter);
+  };
+
+  // 修复 iOS Safari 连续 cancel + speak 同一帧丢音的问题
+  if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+    window.speechSynthesis.cancel();
+    setTimeout(doSpeak, 60);
+  } else {
+    doSpeak();
+  }
 }
 
 // 错题本逻辑（按当前用户独立存储）
