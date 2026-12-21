@@ -858,10 +858,10 @@ button:active:not(:disabled) {
 .vocab-tab {
   background: #f3f6fb;
   color: var(--text-sub);
-  padding: 6px 14px;
+  padding: 7px 16px;
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14.5px;
+  font-weight: 700;
 }
 
 .vocab-tab.active {
@@ -870,54 +870,79 @@ button:active:not(:disabled) {
 }
 
 .vocab-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
 .vocab-card {
   background: #f8fafd;
-  border: 1px solid #eef2f8;
-  border-radius: 14px;
-  padding: 10px 12px;
+  border: 1px solid #e9eff8;
+  border-radius: 16px;
+  padding: 14px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
+}
+
+.vocab-main {
+  flex: 1;
+  min-width: 0;
 }
 
 .vocab-en {
-  font-weight: 700;
-  font-size: 15px;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.3;
   color: var(--text);
+  letter-spacing: 0.2px;
+  word-break: break-word;
+}
+
+.vocab-group-sentences .vocab-en {
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.vocab-meta-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 6px;
+  line-height: 1.45;
 }
 
 .vocab-phonetic {
-  font-size: 12px;
-  color: var(--muted);
+  font-size: 15px;
+  color: #64748b;
+  font-family: "Segoe UI", Arial, sans-serif;
+  white-space: nowrap;
 }
 
 .vocab-zh {
-  font-size: 13px;
-  color: #475569;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #2b3648;
 }
 
 .btn-audio-mini {
   background: var(--primary-soft);
   color: var(--primary-dark);
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 18px;
   flex-shrink: 0;
 }
 
 .science-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 10px;
 }
 
@@ -925,17 +950,18 @@ button:active:not(:disabled) {
   background: #f2fdf8;
   border: 1px solid #d1fae5;
   border-radius: 14px;
-  padding: 12px 14px;
+  padding: 14px 16px;
 }
 
 .science-point-card h4 {
-  font-size: 14.5px;
+  font-size: 16.5px;
   color: #0f766e;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .science-point-card p {
-  font-size: 13px;
+  font-size: 15px;
+  line-height: 1.6;
   color: #334155;
 }
 
@@ -1117,7 +1143,7 @@ button:active:not(:disabled) {
 }
 
 .q-question-text {
-  font-size: 18.5px;
+  font-size: 21px;
   font-weight: 700;
   color: var(--text);
   line-height: 1.5;
@@ -1125,7 +1151,7 @@ button:active:not(:disabled) {
 }
 
 .q-hint {
-  font-size: 13.5px;
+  font-size: 15.5px;
   color: var(--muted);
 }
 
@@ -1159,12 +1185,12 @@ button:active:not(:disabled) {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 13px 15px;
+  padding: 14px 16px;
   border-radius: 14px;
   border: 1.5px solid #e7edf6;
   background: #fafcff;
   text-align: left;
-  font-size: 15.5px;
+  font-size: 17px;
   color: var(--text);
 }
 
@@ -1707,7 +1733,7 @@ button:active:not(:disabled) {
     padding: 18px 15px;
   }
   .q-question-text {
-    font-size: 17px;
+    font-size: 20px;
   }
   .wrong-item {
     flex-direction: column;
@@ -9430,12 +9456,15 @@ function renderEnglishKnowledge(data) {
   const renderGroup = key => {
     const items = data[key] || [];
     const inner = document.getElementById('vocabListInner');
+    inner.className = `vocab-list vocab-group-${key}`;
     inner.innerHTML = items.map(item => `
       <div class="vocab-card">
-        <div>
+        <div class="vocab-main">
           <div class="vocab-en">${escapeHtml(item.en)}</div>
-          ${item.phonetic ? `<div class="vocab-phonetic">${escapeHtml(item.phonetic)}</div>` : ''}
-          <div class="vocab-zh">${escapeHtml(item.zh)}</div>
+          <div class="vocab-meta-line">
+            ${item.phonetic ? `<span class="vocab-phonetic">${escapeHtml(item.phonetic)}</span>` : ''}
+            <span class="vocab-zh">${escapeHtml(item.zh)}</span>
+          </div>
         </div>
         <button class="btn-audio-mini" data-speak="${escapeHtml(item.en)}" data-audio="${item.audio || ''}" title="点击发音" type="button">🔊</button>
       </div>
