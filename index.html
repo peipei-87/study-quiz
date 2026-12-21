@@ -8756,8 +8756,8 @@ function prevQuestion() {
   if (state.quiz.index <= 0) return;
   if (!state.quiz.submitted) captureCurrentQuestionDraft();
   state.quiz.index--;
-  persistCurrentQuizSession(false);
   renderCurrentQuestion();
+  persistCurrentQuizSession(false);
 }
 
 function nextQuestion() {
@@ -8766,8 +8766,8 @@ function nextQuestion() {
   if (state.quiz.index >= state.quiz.questions.length) {
     finishQuiz();
   } else {
-    persistCurrentQuizSession(false);
     renderCurrentQuestion();
+    persistCurrentQuizSession(false);
   }
 }
 
@@ -8972,6 +8972,8 @@ function countSubmittedAnswers(answersMap) {
 function captureCurrentQuestionDraft() {
   const q = state.quiz.questions[state.quiz.index];
   if (!q || state.quiz.submitted) return;
+  const existing = state.quiz.answers[state.quiz.index];
+  if (existing && existing.submitted) return;
 
   const draft = {
     submitted: false,
