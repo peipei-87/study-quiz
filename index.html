@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#eaf4ff" />
   <title>每日小练习 · 四六年级英语与科学同步题库</title>
+  <style>html,body{background-color:#f5f7fb;color:#1c2434;margin:0;min-height:100%;}</style>
   <style>
 :root {
   --bg: #f5f7fb;
@@ -34,9 +37,15 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  background-color: var(--bg);
+  color-scheme: light;
+  min-height: 100%;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--text);
   line-height: 1.55;
   min-height: 100vh;
@@ -966,7 +975,7 @@ button:active:not(:disabled) {
 }
 
 .section-heading {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 800;
   margin-bottom: 12px;
   padding-left: 2px;
@@ -981,8 +990,8 @@ button:active:not(:disabled) {
 .mode-card {
   background: var(--card);
   border: 1.5px solid rgba(255, 255, 255, 0.95);
-  border-radius: var(--radius-lg);
-  padding: 15px;
+  border-radius: 18px;
+  padding: 18px 16px;
   text-align: left;
   box-shadow: var(--shadow-soft);
 }
@@ -998,31 +1007,33 @@ button:active:not(:disabled) {
 }
 
 .mode-icon {
-  font-size: 24px;
-  margin-bottom: 6px;
+  font-size: 28px;
+  margin-bottom: 8px;
   display: block;
 }
 
 .mode-title {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 800;
+  line-height: 1.35;
   color: var(--text);
 }
 
 .mode-desc {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #5c687c;
+  margin-top: 6px;
 }
 
 .mode-resume-badge {
   display: inline-block;
-  margin-top: 8px;
+  margin-top: 10px;
   background: #fef3c7;
   color: #b45309;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 999px;
 }
 
@@ -1922,7 +1933,9 @@ button:active:not(:disabled) {
       <div id="resumeBanner" class="resume-banner" style="display: none;"></div>
 
       <!-- 主卡片：单元同步练习（参照“知识点练习”卡片） -->
-      <div class="knowledge-bank-card" id="subjectsContainer"></div>
+      <div class="knowledge-bank-card" id="subjectsContainer">
+        <div class="empty-search-box">正在加载同步题库...</div>
+      </div>
 
       <!-- 搜索无结果或底部提示 -->
       <p class="home-footnote" id="homeFootnote">
@@ -8657,23 +8670,23 @@ const els = {
   wrongListContainer: document.getElementById('wrongListContainer')
 };
 
-// 统一读取 JSON（优先 fetch，file:// 离线双击打开时自动回退到 window.STUDY_DATA）
+// 统一读取 JSON（优先直读已内嵌内存中的 window.STUDY_DATA，避免弱网/单文件版无谓网络请求造成卡顿；缺失时再 fetch）
 async function loadJsonData(relativePath) {
-  if (window.location.protocol !== 'file:') {
-    try {
-      const res = await fetch(relativePath);
-      if (res.ok) return await res.json();
-    } catch {
-      // 回退到本地 bundle
-    }
-  }
-
   if (window.STUDY_DATA) {
     if (relativePath === 'data/catalog.json' && window.STUDY_DATA.catalog) {
       return window.STUDY_DATA.catalog;
     }
     if (window.STUDY_DATA.units && window.STUDY_DATA.units[relativePath]) {
       return window.STUDY_DATA.units[relativePath];
+    }
+  }
+
+  if (window.location.protocol !== 'file:') {
+    try {
+      const res = await fetch(relativePath);
+      if (res.ok) return await res.json();
+    } catch {
+      // 网络失败
     }
   }
 
@@ -9092,7 +9105,7 @@ function switchView(name) {
     els.navTabBank.classList.toggle('active', name === 'home' || name === 'unit' || name === 'result');
     els.navTabWrong.classList.toggle('active', name === 'wrongBook');
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 }
 
 function getActiveSubjectObj() {
