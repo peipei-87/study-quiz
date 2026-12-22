@@ -601,6 +601,27 @@ button:active:not(:disabled) {
   background: #0f766e;
 }
 
+.unit-circle-icon.phonics {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  box-shadow: 0 2px 6px rgba(109, 40, 217, 0.25);
+}
+
+.unit-special-pill {
+  display: inline-block;
+  margin-left: 7px;
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5b21b6;
+  background: #ede9fe;
+  vertical-align: 1px;
+}
+
+.bank-unit-row.is-phonics-row:hover {
+  background: #f8f5ff;
+}
+
 .unit-circle-icon svg {
   width: 13px;
   height: 13px;
@@ -972,6 +993,248 @@ button:active:not(:disabled) {
   font-size: 15px;
   line-height: 1.6;
   color: #334155;
+}
+
+/* ============ 音标专项词卡速览 ============ */
+.phonics-intro-tip {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  color: #4c1d95;
+  border-radius: 12px;
+  padding: 10px 13px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.phonics-tabs {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.phonics-tab {
+  background: #f3f6fb;
+  color: var(--text-sub);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+
+.phonics-tab:hover {
+  background: #ebe7fe;
+  color: #5b21b6;
+}
+
+.phonics-tab.active {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.28);
+}
+
+.phonics-list-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.phonics-group-block {
+  background: #fafbfe;
+  border: 1px solid #e7edf8;
+  border-radius: 16px;
+  padding: 13px 13px 14px;
+}
+
+.phonics-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.phonics-group-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.phonics-blend-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.phonics-blend-pill.star {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+}
+
+.phonics-sound-text {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.phonics-unit-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.btn-group-drill {
+  background: #ede9fe;
+  color: #5b21b6;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.btn-group-drill:hover {
+  background: #ddd6fe;
+}
+
+.phonics-group-note {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.phonics-word-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.phonics-word-card {
+  background: #ffffff;
+  border: 1px solid #e9eff8;
+  border-radius: 13px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.phonics-word-card.is-star {
+  border-color: #fde68a;
+  background: linear-gradient(135deg, #ffffff 65%, #fffdf2 100%);
+}
+
+.phonics-word-card.is-str-card {
+  border-color: #fed7aa;
+  background: linear-gradient(135deg, #ffffff 65%, #fff7ed 100%);
+}
+
+.phonics-word-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.phonics-word-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.phonics-word-en {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.blend-hl {
+  background: #ede9fe;
+  color: #5b21b6;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+
+.blend-hl.is-str {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.phonics-star-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #b45309;
+  background: #fef3c7;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.phonics-str-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #c2410c;
+  background: #ffedd5;
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.phonics-word-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  margin-top: 4px;
+}
+
+.phonics-word-zh {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.phonics-word-tags {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  flex-wrap: wrap;
+}
+
+.phonics-mini-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5b21b6;
+  background: #f5f3ff;
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.phonics-mini-tag.unit {
+  color: #475569;
+  background: #f1f5f9;
 }
 
 .section-heading {
@@ -1740,6 +2003,9 @@ button:active:not(:disabled) {
   .mode-grid {
     grid-template-columns: 1fr;
   }
+  .phonics-word-grid {
+    grid-template-columns: 1fr;
+  }
   .quiz-card {
     padding: 18px 15px;
   }
@@ -2323,6 +2589,13 @@ window.STUDY_DATA = {
                 "title": "Unit 6 See the world",
                 "subtitle": "22词 · 16词组 · 10句 · 22真题专项 · 感叹句/文化与家乡 · pl/pr",
                 "file": "data/grade6/english/unit6.json"
+              },
+              {
+                "id": "g6_en_phonics",
+                "title": "音标专项 · 12组辅音连缀语音词卡",
+                "subtitle": "12组音标 · 59词（21★原词）· 36道辨音真题 · 听音辨组/拼读/默写",
+                "file": "data/grade6/english/phonics.json",
+                "isPhonics": true
               }
             ]
           },
@@ -8214,6 +8487,1810 @@ window.STUDY_DATA = {
         }
       ]
     },
+    "data/grade6/english/phonics.json": {
+      "unitId": "g6_en_phonics",
+      "unitType": "phonics",
+      "title": "音标专项 · 12组辅音连缀语音词卡",
+      "intro": "单词前标★的 21 个是各单元语音板块明确列出的例词，适合作为跟读和拼读训练的主材料；未标★的词为核心词汇中的同组合词。全部 59 个单词均要求能够默写。",
+      "phonicsGroups": [
+        {
+          "id": "cl",
+          "blend": "cl",
+          "sound": "/kl/",
+          "pairWith": "cr",
+          "unitLabel": "Unit 1 语音板块",
+          "words": [
+            {
+              "en": "clang",
+              "phonetic": "/klæŋ/",
+              "zh": "叮当声",
+              "units": "U1",
+              "star": true
+            },
+            {
+              "en": "clever",
+              "phonetic": "/ˈklevə(r)/",
+              "zh": "聪明的；灵巧的（clever hands）",
+              "units": "U1、U4",
+              "star": true
+            },
+            {
+              "en": "clean",
+              "phonetic": "/kliːn/",
+              "zh": "干净的；清洁",
+              "units": "U4",
+              "star": false
+            },
+            {
+              "en": "cloth",
+              "phonetic": "/klɒθ/",
+              "zh": "布",
+              "units": "U4",
+              "star": false
+            },
+            {
+              "en": "clothes",
+              "phonetic": "/kləʊðz/",
+              "zh": "衣服",
+              "units": "U4",
+              "star": false
+            }
+          ]
+        },
+        {
+          "id": "cr",
+          "blend": "cr",
+          "sound": "/kr/",
+          "pairWith": "cl",
+          "unitLabel": "Unit 1 语音板块",
+          "words": [
+            {
+              "en": "cream",
+              "phonetic": "/kriːm/",
+              "zh": "奶油",
+              "units": "U1",
+              "star": true
+            },
+            {
+              "en": "crayon",
+              "phonetic": "/ˈkreɪən/",
+              "zh": "蜡笔",
+              "units": "U1、U2",
+              "star": true
+            },
+            {
+              "en": "across",
+              "phonetic": "/əˈkrɒs/",
+              "zh": "穿过；流经（run across）",
+              "units": "U3",
+              "star": false
+            }
+          ]
+        },
+        {
+          "id": "dr",
+          "blend": "dr",
+          "sound": "/dr/",
+          "pairWith": "tr",
+          "unitLabel": "Unit 2 语音板块",
+          "words": [
+            {
+              "en": "dress",
+              "phonetic": "/dres/",
+              "zh": "连衣裙",
+              "units": "U2",
+              "star": true
+            },
+            {
+              "en": "draw",
+              "phonetic": "/drɔː/",
+              "zh": "画",
+              "units": "U2、U4",
+              "star": false
+            },
+            {
+              "en": "dreams",
+              "phonetic": "/driːmz/",
+              "zh": "梦想（dreams come true）",
+              "units": "U2",
+              "star": false
+            },
+            {
+              "en": "drum",
+              "phonetic": "/drʌm/",
+              "zh": "鼓",
+              "units": "U4",
+              "star": false
+            },
+            {
+              "en": "drink",
+              "phonetic": "/drɪŋk/",
+              "zh": "喝",
+              "units": "U5",
+              "star": false
+            }
+          ]
+        },
+        {
+          "id": "tr",
+          "blend": "tr",
+          "sound": "/tr/",
+          "pairWith": "dr",
+          "unitLabel": "Unit 2 语音板块",
+          "note": "易错提醒：streets、instrument、strong、Australia 四词的 tr 属于 /str/ 三辅音连缀，读音不是 /tr/。",
+          "words": [
+            {
+              "en": "true",
+              "phonetic": "/truː/",
+              "zh": "真实的",
+              "units": "U2",
+              "star": true
+            },
+            {
+              "en": "truth",
+              "phonetic": "/truːθ/",
+              "zh": "真相",
+              "units": "U2",
+              "star": false
+            },
+            {
+              "en": "trip",
+              "phonetic": "/trɪp/",
+              "zh": "旅行",
+              "units": "U3",
+              "star": false
+            },
+            {
+              "en": "traveller",
+              "phonetic": "/ˈtrævələ(r)/",
+              "zh": "旅行家",
+              "units": "U3",
+              "star": false
+            },
+            {
+              "en": "travel",
+              "phonetic": "/ˈtrævl/",
+              "zh": "旅行",
+              "units": "U3、U6",
+              "star": false
+            },
+            {
+              "en": "country",
+              "phonetic": "/ˈkʌntri/",
+              "zh": "国家",
+              "units": "U6",
+              "star": false
+            },
+            {
+              "en": "streets",
+              "phonetic": "/striːts/",
+              "zh": "街道（复数）",
+              "units": "U3",
+              "star": false,
+              "actualBlend": "str",
+              "actualSound": "/str/",
+              "note": "注意：str 属于 /str/ 三辅音连缀，读音不是 /tr/。"
+            },
+            {
+              "en": "instrument",
+              "phonetic": "/ˈɪnstrəmənt/",
+              "zh": "乐器",
+              "units": "U4",
+              "star": false,
+              "actualBlend": "str",
+              "actualSound": "/str/",
+              "note": "注意：str 属于 /str/ 三辅音连缀，读音不是 /tr/。"
+            },
+            {
+              "en": "strong",
+              "phonetic": "/strɒŋ/",
+              "zh": "强壮的",
+              "units": "U5",
+              "star": false,
+              "actualBlend": "str",
+              "actualSound": "/str/",
+              "note": "注意：str 属于 /str/ 三辅音连缀，读音不是 /tr/。"
+            },
+            {
+              "en": "Australia",
+              "phonetic": "/ɒˈstreɪliə/",
+              "zh": "澳大利亚",
+              "units": "U6",
+              "star": false,
+              "actualBlend": "str",
+              "actualSound": "/str/",
+              "note": "注意：专有名词首字母大写；str 属于 /str/ 三辅音连缀，读音不是 /tr/。"
+            }
+          ]
+        },
+        {
+          "id": "bl",
+          "blend": "bl",
+          "sound": "/bl/",
+          "pairWith": "br",
+          "unitLabel": "Unit 3 语音板块",
+          "words": [
+            {
+              "en": "blue",
+              "phonetic": "/bluː/",
+              "zh": "蓝色的",
+              "units": "U3",
+              "star": true
+            },
+            {
+              "en": "black",
+              "phonetic": "/blæk/",
+              "zh": "黑色的",
+              "units": "U2、U3",
+              "star": true
+            },
+            {
+              "en": "problem",
+              "phonetic": "/ˈprɒbləm/",
+              "zh": "问题（兼含 pr）",
+              "units": "U4、U6",
+              "star": false,
+              "note": "该词同时包含 pr /pr/ 和 bl /bl/ 两组辅音连缀。"
+            },
+            {
+              "en": "vegetables",
+              "phonetic": "/ˈvedʒtəblz/",
+              "zh": "蔬菜（复数）",
+              "units": "U5",
+              "star": false
+            },
+            {
+              "en": "blackboard",
+              "phonetic": "/ˈblækbɔːd/",
+              "zh": "黑板",
+              "units": "U5",
+              "star": false
+            }
+          ]
+        },
+        {
+          "id": "br",
+          "blend": "br",
+          "sound": "/br/",
+          "pairWith": "bl",
+          "unitLabel": "Unit 3 语音板块",
+          "words": [
+            {
+              "en": "brown",
+              "phonetic": "/braʊn/",
+              "zh": "棕色的",
+              "units": "U3",
+              "star": true
+            },
+            {
+              "en": "bring",
+              "phonetic": "/brɪŋ/",
+              "zh": "带来",
+              "units": "U3、U6",
+              "star": true
+            },
+            {
+              "en": "umbrella",
+              "phonetic": "/ʌmˈbrelə/",
+              "zh": "雨伞",
+              "units": "U4",
+              "star": false
+            },
+            {
+              "en": "celebration",
+              "phonetic": "/ˌselɪˈbreɪʃn/",
+              "zh": "庆祝活动",
+              "units": "U6",
+              "star": false
+            }
+          ]
+        },
+        {
+          "id": "fr",
+          "blend": "fr",
+          "sound": "/fr/",
+          "pairWith": "fl",
+          "unitLabel": "Unit 4 语音板块",
+          "words": [
+            {
+              "en": "from",
+              "phonetic": "/frɒm/",
+              "zh": "从……",
+              "units": "U1、U3、U4、U5",
+              "star": true
+            },
+            {
+              "en": "free",
+              "phonetic": "/friː/",
+              "zh": "自由的",
+              "units": "U4",
+              "star": true
+            },
+            {
+              "en": "friends",
+              "phonetic": "/frendz/",
+              "zh": "朋友（复数）",
+              "units": "U2",
+              "star": false
+            },
+            {
+              "en": "fruit",
+              "phonetic": "/fruːt/",
+              "zh": "水果",
+              "units": "U5",
+              "star": false
+            },
+            {
+              "en": "France",
+              "phonetic": "/frɑːns/",
+              "zh": "法国",
+              "units": "U6",
+              "star": false,
+              "note": "注意：国家名首字母需大写。"
+            }
+          ]
+        },
+        {
+          "id": "fl",
+          "blend": "fl",
+          "sound": "/fl/",
+          "pairWith": "fr",
+          "unitLabel": "Unit 4 语音板块",
+          "words": [
+            {
+              "en": "floor",
+              "phonetic": "/flɔː(r)/",
+              "zh": "地板",
+              "units": "U4",
+              "star": true
+            },
+            {
+              "en": "fly",
+              "phonetic": "/flaɪ/",
+              "zh": "飞",
+              "units": "U4",
+              "star": true
+            },
+            {
+              "en": "flu",
+              "phonetic": "/fluː/",
+              "zh": "流感",
+              "units": "U5",
+              "star": false
+            }
+          ]
+        },
+        {
+          "id": "gl",
+          "blend": "gl",
+          "sound": "/ɡl/",
+          "pairWith": "gr",
+          "unitLabel": "Unit 5 语音板块",
+          "words": [
+            {
+              "en": "glass",
+              "phonetic": "/ɡlɑːs/",
+              "zh": "玻璃",
+              "units": "U5",
+              "star": true
+            },
+            {
+              "en": "gladly",
+              "phonetic": "/ˈɡlædli/",
+              "zh": "高兴地",
+              "units": "U5",
+              "star": true
+            },
+            {
+              "en": "glue",
+              "phonetic": "/ɡluː/",
+              "zh": "粘贴",
+              "units": "U4",
+              "star": false
+            }
+          ]
+        },
+        {
+          "id": "gr",
+          "blend": "gr",
+          "sound": "/ɡr/",
+          "pairWith": "gl",
+          "unitLabel": "Unit 5 语音板块",
+          "words": [
+            {
+              "en": "grey",
+              "phonetic": "/ɡreɪ/",
+              "zh": "灰色的",
+              "units": "U2、U5",
+              "star": true
+            },
+            {
+              "en": "great",
+              "phonetic": "/ɡreɪt/",
+              "zh": "棒的",
+              "units": "U4、U5",
+              "star": true
+            },
+            {
+              "en": "green",
+              "phonetic": "/ɡriːn/",
+              "zh": "绿色的",
+              "units": "U2",
+              "star": false
+            },
+            {
+              "en": "angry",
+              "phonetic": "/ˈæŋɡri/",
+              "zh": "生气的",
+              "units": "U2",
+              "star": false
+            },
+            {
+              "en": "grassland",
+              "phonetic": "/ˈɡrɑːslænd/",
+              "zh": "草原",
+              "units": "U3",
+              "star": false
+            }
+          ]
+        },
+        {
+          "id": "pl",
+          "blend": "pl",
+          "sound": "/pl/",
+          "pairWith": "pr",
+          "unitLabel": "Unit 6 语音板块",
+          "words": [
+            {
+              "en": "place",
+              "phonetic": "/pleɪs/",
+              "zh": "地方",
+              "units": "U6",
+              "star": true
+            },
+            {
+              "en": "please",
+              "phonetic": "/pliːz/",
+              "zh": "请",
+              "units": "U2、U6",
+              "star": true
+            },
+            {
+              "en": "people",
+              "phonetic": "/ˈpiːpl/",
+              "zh": "人们",
+              "units": "U1、U2",
+              "star": false
+            },
+            {
+              "en": "plan",
+              "phonetic": "/plæn/",
+              "zh": "计划",
+              "units": "U1、U5",
+              "star": false
+            },
+            {
+              "en": "apple",
+              "phonetic": "/ˈæpl/",
+              "zh": "苹果",
+              "units": "U2",
+              "star": false
+            },
+            {
+              "en": "apples",
+              "phonetic": "/ˈæplz/",
+              "zh": "苹果（复数）",
+              "units": "U2",
+              "star": false
+            },
+            {
+              "en": "example",
+              "phonetic": "/ɪɡˈzɑːmpl/",
+              "zh": "例子",
+              "units": "U2",
+              "star": false
+            },
+            {
+              "en": "places",
+              "phonetic": "/ˈpleɪsɪz/",
+              "zh": "地方（复数）",
+              "units": "U3、U5、U6",
+              "star": false
+            },
+            {
+              "en": "plant",
+              "phonetic": "/plɑːnt/",
+              "zh": "植物",
+              "units": "U4",
+              "star": false
+            }
+          ]
+        },
+        {
+          "id": "pr",
+          "blend": "pr",
+          "sound": "/pr/",
+          "pairWith": "pl",
+          "unitLabel": "Unit 6 语音板块",
+          "words": [
+            {
+              "en": "pretty",
+              "phonetic": "/ˈprɪti/",
+              "zh": "漂亮的",
+              "units": "U6",
+              "star": true
+            },
+            {
+              "en": "problem",
+              "phonetic": "/ˈprɒbləm/",
+              "zh": "问题（兼含 bl）",
+              "units": "U4、U6",
+              "star": false,
+              "note": "该词同时包含 pr /pr/ 和 bl /bl/ 两组辅音连缀。"
+            },
+            {
+              "en": "April",
+              "phonetic": "/ˈeɪprəl/",
+              "zh": "四月",
+              "units": "U6",
+              "star": false,
+              "note": "注意：月份名首字母需大写。"
+            }
+          ]
+        }
+      ],
+      "words": [
+        {
+          "en": "clang",
+          "phonetic": "/klæŋ/",
+          "zh": "叮当声",
+          "units": "U1",
+          "star": true,
+          "blend": "cl",
+          "sound": "/kl/",
+          "actualBlend": "cl",
+          "actualSound": "/kl/",
+          "pairWith": "cr",
+          "audio": ""
+        },
+        {
+          "en": "clever",
+          "phonetic": "/ˈklevə(r)/",
+          "zh": "聪明的；灵巧的（clever hands）",
+          "units": "U1、U4",
+          "star": true,
+          "blend": "cl",
+          "sound": "/kl/",
+          "actualBlend": "cl",
+          "actualSound": "/kl/",
+          "pairWith": "cr",
+          "audio": ""
+        },
+        {
+          "en": "clean",
+          "phonetic": "/kliːn/",
+          "zh": "干净的；清洁",
+          "units": "U4",
+          "star": false,
+          "blend": "cl",
+          "sound": "/kl/",
+          "actualBlend": "cl",
+          "actualSound": "/kl/",
+          "pairWith": "cr",
+          "audio": ""
+        },
+        {
+          "en": "cloth",
+          "phonetic": "/klɒθ/",
+          "zh": "布",
+          "units": "U4",
+          "star": false,
+          "blend": "cl",
+          "sound": "/kl/",
+          "actualBlend": "cl",
+          "actualSound": "/kl/",
+          "pairWith": "cr",
+          "audio": ""
+        },
+        {
+          "en": "clothes",
+          "phonetic": "/kləʊðz/",
+          "zh": "衣服",
+          "units": "U4",
+          "star": false,
+          "blend": "cl",
+          "sound": "/kl/",
+          "actualBlend": "cl",
+          "actualSound": "/kl/",
+          "pairWith": "cr",
+          "audio": ""
+        },
+        {
+          "en": "cream",
+          "phonetic": "/kriːm/",
+          "zh": "奶油",
+          "units": "U1",
+          "star": true,
+          "blend": "cr",
+          "sound": "/kr/",
+          "actualBlend": "cr",
+          "actualSound": "/kr/",
+          "pairWith": "cl",
+          "audio": ""
+        },
+        {
+          "en": "crayon",
+          "phonetic": "/ˈkreɪən/",
+          "zh": "蜡笔",
+          "units": "U1、U2",
+          "star": true,
+          "blend": "cr",
+          "sound": "/kr/",
+          "actualBlend": "cr",
+          "actualSound": "/kr/",
+          "pairWith": "cl",
+          "audio": ""
+        },
+        {
+          "en": "across",
+          "phonetic": "/əˈkrɒs/",
+          "zh": "穿过；流经（run across）",
+          "units": "U3",
+          "star": false,
+          "blend": "cr",
+          "sound": "/kr/",
+          "actualBlend": "cr",
+          "actualSound": "/kr/",
+          "pairWith": "cl",
+          "audio": ""
+        },
+        {
+          "en": "dress",
+          "phonetic": "/dres/",
+          "zh": "连衣裙",
+          "units": "U2",
+          "star": true,
+          "blend": "dr",
+          "sound": "/dr/",
+          "actualBlend": "dr",
+          "actualSound": "/dr/",
+          "pairWith": "tr",
+          "audio": ""
+        },
+        {
+          "en": "draw",
+          "phonetic": "/drɔː/",
+          "zh": "画",
+          "units": "U2、U4",
+          "star": false,
+          "blend": "dr",
+          "sound": "/dr/",
+          "actualBlend": "dr",
+          "actualSound": "/dr/",
+          "pairWith": "tr",
+          "audio": ""
+        },
+        {
+          "en": "dreams",
+          "phonetic": "/driːmz/",
+          "zh": "梦想（dreams come true）",
+          "units": "U2",
+          "star": false,
+          "blend": "dr",
+          "sound": "/dr/",
+          "actualBlend": "dr",
+          "actualSound": "/dr/",
+          "pairWith": "tr",
+          "audio": ""
+        },
+        {
+          "en": "drum",
+          "phonetic": "/drʌm/",
+          "zh": "鼓",
+          "units": "U4",
+          "star": false,
+          "blend": "dr",
+          "sound": "/dr/",
+          "actualBlend": "dr",
+          "actualSound": "/dr/",
+          "pairWith": "tr",
+          "audio": ""
+        },
+        {
+          "en": "drink",
+          "phonetic": "/drɪŋk/",
+          "zh": "喝",
+          "units": "U5",
+          "star": false,
+          "blend": "dr",
+          "sound": "/dr/",
+          "actualBlend": "dr",
+          "actualSound": "/dr/",
+          "pairWith": "tr",
+          "audio": ""
+        },
+        {
+          "en": "true",
+          "phonetic": "/truː/",
+          "zh": "真实的",
+          "units": "U2",
+          "star": true,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "tr",
+          "actualSound": "/tr/",
+          "pairWith": "dr",
+          "audio": ""
+        },
+        {
+          "en": "truth",
+          "phonetic": "/truːθ/",
+          "zh": "真相",
+          "units": "U2",
+          "star": false,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "tr",
+          "actualSound": "/tr/",
+          "pairWith": "dr",
+          "audio": ""
+        },
+        {
+          "en": "trip",
+          "phonetic": "/trɪp/",
+          "zh": "旅行",
+          "units": "U3",
+          "star": false,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "tr",
+          "actualSound": "/tr/",
+          "pairWith": "dr",
+          "audio": ""
+        },
+        {
+          "en": "traveller",
+          "phonetic": "/ˈtrævələ(r)/",
+          "zh": "旅行家",
+          "units": "U3",
+          "star": false,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "tr",
+          "actualSound": "/tr/",
+          "pairWith": "dr",
+          "audio": ""
+        },
+        {
+          "en": "travel",
+          "phonetic": "/ˈtrævl/",
+          "zh": "旅行",
+          "units": "U3、U6",
+          "star": false,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "tr",
+          "actualSound": "/tr/",
+          "pairWith": "dr",
+          "audio": ""
+        },
+        {
+          "en": "country",
+          "phonetic": "/ˈkʌntri/",
+          "zh": "国家",
+          "units": "U6",
+          "star": false,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "tr",
+          "actualSound": "/tr/",
+          "pairWith": "dr",
+          "audio": ""
+        },
+        {
+          "en": "streets",
+          "phonetic": "/striːts/",
+          "zh": "街道（复数）",
+          "units": "U3",
+          "star": false,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "str",
+          "actualSound": "/str/",
+          "pairWith": "tr",
+          "note": "注意：streets 的 str 属于 /str/ 三辅音连缀，读音不是 /tr/。",
+          "audio": ""
+        },
+        {
+          "en": "instrument",
+          "phonetic": "/ˈɪnstrəmənt/",
+          "zh": "乐器",
+          "units": "U4",
+          "star": false,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "str",
+          "actualSound": "/str/",
+          "pairWith": "tr",
+          "note": "注意：instrument 的 str 属于 /str/ 三辅音连缀，读音不是 /tr/。",
+          "audio": ""
+        },
+        {
+          "en": "strong",
+          "phonetic": "/strɒŋ/",
+          "zh": "强壮的",
+          "units": "U5",
+          "star": false,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "str",
+          "actualSound": "/str/",
+          "pairWith": "tr",
+          "note": "注意：strong 的 str 属于 /str/ 三辅音连缀，读音不是 /tr/。",
+          "audio": ""
+        },
+        {
+          "en": "Australia",
+          "phonetic": "/ɒˈstreɪliə/",
+          "zh": "澳大利亚",
+          "units": "U6",
+          "star": false,
+          "blend": "tr",
+          "sound": "/tr/",
+          "actualBlend": "str",
+          "actualSound": "/str/",
+          "pairWith": "tr",
+          "note": "注意：国家名首字母需大写；str 属于 /str/ 三辅音连缀，读音不是 /tr/。",
+          "audio": ""
+        },
+        {
+          "en": "blue",
+          "phonetic": "/bluː/",
+          "zh": "蓝色的",
+          "units": "U3",
+          "star": true,
+          "blend": "bl",
+          "sound": "/bl/",
+          "actualBlend": "bl",
+          "actualSound": "/bl/",
+          "pairWith": "br",
+          "audio": ""
+        },
+        {
+          "en": "black",
+          "phonetic": "/blæk/",
+          "zh": "黑色的",
+          "units": "U2、U3",
+          "star": true,
+          "blend": "bl",
+          "sound": "/bl/",
+          "actualBlend": "bl",
+          "actualSound": "/bl/",
+          "pairWith": "br",
+          "audio": ""
+        },
+        {
+          "en": "problem",
+          "phonetic": "/ˈprɒbləm/",
+          "zh": "问题（兼含 pr 与 bl）",
+          "units": "U4、U6",
+          "star": false,
+          "blend": "bl",
+          "sound": "/bl/",
+          "actualBlend": "bl",
+          "actualSound": "/bl/",
+          "extraBlend": "pr",
+          "pairWith": "br",
+          "note": "该词同时包含 pr /pr/ 和 bl /bl/ 两组辅音连缀。",
+          "audio": ""
+        },
+        {
+          "en": "vegetables",
+          "phonetic": "/ˈvedʒtəblz/",
+          "zh": "蔬菜（复数）",
+          "units": "U5",
+          "star": false,
+          "blend": "bl",
+          "sound": "/bl/",
+          "actualBlend": "bl",
+          "actualSound": "/bl/",
+          "pairWith": "br",
+          "audio": ""
+        },
+        {
+          "en": "blackboard",
+          "phonetic": "/ˈblækbɔːd/",
+          "zh": "黑板",
+          "units": "U5",
+          "star": false,
+          "blend": "bl",
+          "sound": "/bl/",
+          "actualBlend": "bl",
+          "actualSound": "/bl/",
+          "pairWith": "br",
+          "audio": ""
+        },
+        {
+          "en": "brown",
+          "phonetic": "/braʊn/",
+          "zh": "棕色的",
+          "units": "U3",
+          "star": true,
+          "blend": "br",
+          "sound": "/br/",
+          "actualBlend": "br",
+          "actualSound": "/br/",
+          "pairWith": "bl",
+          "audio": ""
+        },
+        {
+          "en": "bring",
+          "phonetic": "/brɪŋ/",
+          "zh": "带来",
+          "units": "U3、U6",
+          "star": true,
+          "blend": "br",
+          "sound": "/br/",
+          "actualBlend": "br",
+          "actualSound": "/br/",
+          "pairWith": "bl",
+          "audio": ""
+        },
+        {
+          "en": "umbrella",
+          "phonetic": "/ʌmˈbrelə/",
+          "zh": "雨伞",
+          "units": "U4",
+          "star": false,
+          "blend": "br",
+          "sound": "/br/",
+          "actualBlend": "br",
+          "actualSound": "/br/",
+          "pairWith": "bl",
+          "audio": ""
+        },
+        {
+          "en": "celebration",
+          "phonetic": "/ˌselɪˈbreɪʃn/",
+          "zh": "庆祝活动",
+          "units": "U6",
+          "star": false,
+          "blend": "br",
+          "sound": "/br/",
+          "actualBlend": "br",
+          "actualSound": "/br/",
+          "pairWith": "bl",
+          "audio": ""
+        },
+        {
+          "en": "from",
+          "phonetic": "/frɒm/",
+          "zh": "从……",
+          "units": "U1、U3、U4、U5",
+          "star": true,
+          "blend": "fr",
+          "sound": "/fr/",
+          "actualBlend": "fr",
+          "actualSound": "/fr/",
+          "pairWith": "fl",
+          "audio": ""
+        },
+        {
+          "en": "free",
+          "phonetic": "/friː/",
+          "zh": "自由的",
+          "units": "U4",
+          "star": true,
+          "blend": "fr",
+          "sound": "/fr/",
+          "actualBlend": "fr",
+          "actualSound": "/fr/",
+          "pairWith": "fl",
+          "audio": ""
+        },
+        {
+          "en": "friends",
+          "phonetic": "/frendz/",
+          "zh": "朋友（复数）",
+          "units": "U2",
+          "star": false,
+          "blend": "fr",
+          "sound": "/fr/",
+          "actualBlend": "fr",
+          "actualSound": "/fr/",
+          "pairWith": "fl",
+          "audio": ""
+        },
+        {
+          "en": "fruit",
+          "phonetic": "/fruːt/",
+          "zh": "水果",
+          "units": "U5",
+          "star": false,
+          "blend": "fr",
+          "sound": "/fr/",
+          "actualBlend": "fr",
+          "actualSound": "/fr/",
+          "pairWith": "fl",
+          "audio": ""
+        },
+        {
+          "en": "France",
+          "phonetic": "/frɑːns/",
+          "zh": "法国",
+          "units": "U6",
+          "star": false,
+          "blend": "fr",
+          "sound": "/fr/",
+          "actualBlend": "fr",
+          "actualSound": "/fr/",
+          "pairWith": "fl",
+          "note": "注意：国家名首字母需大写。",
+          "audio": ""
+        },
+        {
+          "en": "floor",
+          "phonetic": "/flɔː(r)/",
+          "zh": "地板",
+          "units": "U4",
+          "star": true,
+          "blend": "fl",
+          "sound": "/fl/",
+          "actualBlend": "fl",
+          "actualSound": "/fl/",
+          "pairWith": "fr",
+          "audio": ""
+        },
+        {
+          "en": "fly",
+          "phonetic": "/flaɪ/",
+          "zh": "飞",
+          "units": "U4",
+          "star": true,
+          "blend": "fl",
+          "sound": "/fl/",
+          "actualBlend": "fl",
+          "actualSound": "/fl/",
+          "pairWith": "fr",
+          "audio": ""
+        },
+        {
+          "en": "flu",
+          "phonetic": "/fluː/",
+          "zh": "流感",
+          "units": "U5",
+          "star": false,
+          "blend": "fl",
+          "sound": "/fl/",
+          "actualBlend": "fl",
+          "actualSound": "/fl/",
+          "pairWith": "fr",
+          "audio": ""
+        },
+        {
+          "en": "glass",
+          "phonetic": "/ɡlɑːs/",
+          "zh": "玻璃",
+          "units": "U5",
+          "star": true,
+          "blend": "gl",
+          "sound": "/ɡl/",
+          "actualBlend": "gl",
+          "actualSound": "/ɡl/",
+          "pairWith": "gr",
+          "audio": ""
+        },
+        {
+          "en": "gladly",
+          "phonetic": "/ˈɡlædli/",
+          "zh": "高兴地",
+          "units": "U5",
+          "star": true,
+          "blend": "gl",
+          "sound": "/ɡl/",
+          "actualBlend": "gl",
+          "actualSound": "/ɡl/",
+          "pairWith": "gr",
+          "audio": ""
+        },
+        {
+          "en": "glue",
+          "phonetic": "/ɡluː/",
+          "zh": "粘贴",
+          "units": "U4",
+          "star": false,
+          "blend": "gl",
+          "sound": "/ɡl/",
+          "actualBlend": "gl",
+          "actualSound": "/ɡl/",
+          "pairWith": "gr",
+          "audio": ""
+        },
+        {
+          "en": "grey",
+          "phonetic": "/ɡreɪ/",
+          "zh": "灰色的",
+          "units": "U2、U5",
+          "star": true,
+          "blend": "gr",
+          "sound": "/ɡr/",
+          "actualBlend": "gr",
+          "actualSound": "/ɡr/",
+          "pairWith": "gl",
+          "audio": ""
+        },
+        {
+          "en": "great",
+          "phonetic": "/ɡreɪt/",
+          "zh": "棒的",
+          "units": "U4、U5",
+          "star": true,
+          "blend": "gr",
+          "sound": "/ɡr/",
+          "actualBlend": "gr",
+          "actualSound": "/ɡr/",
+          "pairWith": "gl",
+          "audio": ""
+        },
+        {
+          "en": "green",
+          "phonetic": "/ɡriːn/",
+          "zh": "绿色的",
+          "units": "U2",
+          "star": false,
+          "blend": "gr",
+          "sound": "/ɡr/",
+          "actualBlend": "gr",
+          "actualSound": "/ɡr/",
+          "pairWith": "gl",
+          "audio": ""
+        },
+        {
+          "en": "angry",
+          "phonetic": "/ˈæŋɡri/",
+          "zh": "生气的",
+          "units": "U2",
+          "star": false,
+          "blend": "gr",
+          "sound": "/ɡr/",
+          "actualBlend": "gr",
+          "actualSound": "/ɡr/",
+          "pairWith": "gl",
+          "audio": ""
+        },
+        {
+          "en": "grassland",
+          "phonetic": "/ˈɡrɑːslænd/",
+          "zh": "草原",
+          "units": "U3",
+          "star": false,
+          "blend": "gr",
+          "sound": "/ɡr/",
+          "actualBlend": "gr",
+          "actualSound": "/ɡr/",
+          "pairWith": "gl",
+          "audio": ""
+        },
+        {
+          "en": "place",
+          "phonetic": "/pleɪs/",
+          "zh": "地方",
+          "units": "U6",
+          "star": true,
+          "blend": "pl",
+          "sound": "/pl/",
+          "actualBlend": "pl",
+          "actualSound": "/pl/",
+          "pairWith": "pr",
+          "audio": ""
+        },
+        {
+          "en": "please",
+          "phonetic": "/pliːz/",
+          "zh": "请",
+          "units": "U2、U6",
+          "star": true,
+          "blend": "pl",
+          "sound": "/pl/",
+          "actualBlend": "pl",
+          "actualSound": "/pl/",
+          "pairWith": "pr",
+          "audio": ""
+        },
+        {
+          "en": "people",
+          "phonetic": "/ˈpiːpl/",
+          "zh": "人们",
+          "units": "U1、U2",
+          "star": false,
+          "blend": "pl",
+          "sound": "/pl/",
+          "actualBlend": "pl",
+          "actualSound": "/pl/",
+          "pairWith": "pr",
+          "audio": ""
+        },
+        {
+          "en": "plan",
+          "phonetic": "/plæn/",
+          "zh": "计划",
+          "units": "U1、U5",
+          "star": false,
+          "blend": "pl",
+          "sound": "/pl/",
+          "actualBlend": "pl",
+          "actualSound": "/pl/",
+          "pairWith": "pr",
+          "audio": ""
+        },
+        {
+          "en": "apple",
+          "phonetic": "/ˈæpl/",
+          "zh": "苹果",
+          "units": "U2",
+          "star": false,
+          "blend": "pl",
+          "sound": "/pl/",
+          "actualBlend": "pl",
+          "actualSound": "/pl/",
+          "pairWith": "pr",
+          "audio": ""
+        },
+        {
+          "en": "apples",
+          "phonetic": "/ˈæplz/",
+          "zh": "苹果（复数）",
+          "units": "U2",
+          "star": false,
+          "blend": "pl",
+          "sound": "/pl/",
+          "actualBlend": "pl",
+          "actualSound": "/pl/",
+          "pairWith": "pr",
+          "audio": ""
+        },
+        {
+          "en": "example",
+          "phonetic": "/ɪɡˈzɑːmpl/",
+          "zh": "例子",
+          "units": "U2",
+          "star": false,
+          "blend": "pl",
+          "sound": "/pl/",
+          "actualBlend": "pl",
+          "actualSound": "/pl/",
+          "pairWith": "pr",
+          "audio": ""
+        },
+        {
+          "en": "places",
+          "phonetic": "/ˈpleɪsɪz/",
+          "zh": "地方（复数）",
+          "units": "U3、U5、U6",
+          "star": false,
+          "blend": "pl",
+          "sound": "/pl/",
+          "actualBlend": "pl",
+          "actualSound": "/pl/",
+          "pairWith": "pr",
+          "audio": ""
+        },
+        {
+          "en": "plant",
+          "phonetic": "/plɑːnt/",
+          "zh": "植物",
+          "units": "U4",
+          "star": false,
+          "blend": "pl",
+          "sound": "/pl/",
+          "actualBlend": "pl",
+          "actualSound": "/pl/",
+          "pairWith": "pr",
+          "audio": ""
+        },
+        {
+          "en": "pretty",
+          "phonetic": "/ˈprɪti/",
+          "zh": "漂亮的",
+          "units": "U6",
+          "star": true,
+          "blend": "pr",
+          "sound": "/pr/",
+          "actualBlend": "pr",
+          "actualSound": "/pr/",
+          "pairWith": "pl",
+          "audio": ""
+        },
+        {
+          "en": "April",
+          "phonetic": "/ˈeɪprəl/",
+          "zh": "四月",
+          "units": "U6",
+          "star": false,
+          "blend": "pr",
+          "sound": "/pr/",
+          "actualBlend": "pr",
+          "actualSound": "/pr/",
+          "pairWith": "pl",
+          "note": "注意：月份名首字母需大写。",
+          "audio": ""
+        }
+      ],
+      "phrases": [],
+      "sentences": [],
+      "extraQuestions": [
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "clang",
+          "question": "选出辅音连缀发音与 \"clang\"（cl /kl/）相同的一项：",
+          "options": [
+            "clever",
+            "cream",
+            "crayon",
+            "across"
+          ],
+          "answer": "clever",
+          "explanation": "clang /klæŋ/ 和 clever /ˈklevə(r)/ 都含 cl /kl/；cream、crayon、across 均含 cr /kr/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "crayon",
+          "question": "选出辅音连缀发音与 \"crayon\"（cr /kr/）相同的一项：",
+          "options": [
+            "across",
+            "clean",
+            "cloth",
+            "clothes"
+          ],
+          "answer": "across",
+          "explanation": "crayon /ˈkreɪən/ 和 across /əˈkrɒs/ 都含 cr /kr/；clean、cloth、clothes 均为 cl /kl/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "dress",
+          "question": "选出辅音连缀发音与 \"dress\"（dr /dr/）相同的一项：",
+          "options": [
+            "drink",
+            "true",
+            "trip",
+            "travel"
+          ],
+          "answer": "drink",
+          "explanation": "dress /dres/ 和 drink /drɪŋk/ 都含 dr /dr/；true、trip、travel 均为 tr /tr/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "true",
+          "question": "选出辅音连缀发音与 \"true\"（tr /tr/）相同的一项：",
+          "options": [
+            "country",
+            "dress",
+            "draw",
+            "drum"
+          ],
+          "answer": "country",
+          "explanation": "true /truː/ 和 country /ˈkʌntri/ 中的 tr 都发 /tr/；dress、draw、drum 为 dr /dr/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "blue",
+          "question": "选出辅音连缀发音与 \"blue\"（bl /bl/）相同的一项：",
+          "options": [
+            "vegetables",
+            "brown",
+            "bring",
+            "umbrella"
+          ],
+          "answer": "vegetables",
+          "explanation": "blue /bluː/ 和 vegetables /ˈvedʒtəblz/ 都含 bl /bl/；brown、bring、umbrella 均为 br /br/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "brown",
+          "question": "选出辅音连缀发音与 \"brown\"（br /br/）相同的一项：",
+          "options": [
+            "celebration",
+            "black",
+            "blackboard",
+            "blue"
+          ],
+          "answer": "celebration",
+          "explanation": "brown /braʊn/ 和 celebration /ˌselɪˈbreɪʃn/ 都含 br /br/；black、blackboard、blue 为 bl /bl/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "from",
+          "question": "选出辅音连缀发音与 \"from\"（fr /fr/）相同的一项：",
+          "options": [
+            "France",
+            "floor",
+            "fly",
+            "flu"
+          ],
+          "answer": "France",
+          "explanation": "from /frɒm/ 和 France /frɑːns/ 都含 fr /fr/；floor、fly、flu 为 fl /fl/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "floor",
+          "question": "选出辅音连缀发音与 \"floor\"（fl /fl/）相同的一项：",
+          "options": [
+            "flu",
+            "free",
+            "friends",
+            "fruit"
+          ],
+          "answer": "flu",
+          "explanation": "floor /flɔː(r)/ 和 flu /fluː/ 都含 fl /fl/；free、friends、fruit 为 fr /fr/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "glass",
+          "question": "选出辅音连缀发音与 \"glass\"（gl /ɡl/）相同的一项：",
+          "options": [
+            "glue",
+            "grey",
+            "great",
+            "green"
+          ],
+          "answer": "glue",
+          "explanation": "glass /ɡlɑːs/ 和 glue /ɡluː/ 都含 gl /ɡl/；grey、great、green 均为 gr /ɡr/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "great",
+          "question": "选出辅音连缀发音与 \"great\"（gr /ɡr/）相同的一项：",
+          "options": [
+            "angry",
+            "glass",
+            "gladly",
+            "glue"
+          ],
+          "answer": "angry",
+          "explanation": "great /ɡreɪt/ 和 angry /ˈæŋɡri/ 都含 gr /ɡr/；glass、gladly、glue 均为 gl /ɡl/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "place",
+          "question": "选出辅音连缀发音与 \"place\"（pl /pl/）相同的一项：",
+          "options": [
+            "example",
+            "pretty",
+            "problem",
+            "April"
+          ],
+          "answer": "example",
+          "explanation": "place /pleɪs/ 和 example /ɪɡˈzɑːmpl/ 都含 pl /pl/；pretty、April 含 pr /pr/，problem 含 pr /pr/ 与 bl /bl/。"
+        },
+        {
+          "category": "同音辨析",
+          "type": "choice",
+          "speakText": "pretty",
+          "question": "选出辅音连缀发音与 \"pretty\"（pr /pr/）相同的一项：",
+          "options": [
+            "April",
+            "plan",
+            "plant",
+            "please"
+          ],
+          "answer": "April",
+          "explanation": "pretty /ˈprɪti/ 和 April /ˈeɪprəl/ 都含 pr /pr/；plan、plant、please 均为 pl /pl/。"
+        },
+        {
+          "category": "易错找不同",
+          "type": "choice",
+          "question": "选出单词中字母组合 tr 实际发音【不同】的一项：",
+          "hint": "重点区分 /tr/ 与 /str/ 三辅音连缀",
+          "options": [
+            "true",
+            "truth",
+            "trip",
+            "strong"
+          ],
+          "answer": "strong",
+          "explanation": "true /truː/、truth /truːθ/、trip /trɪp/ 中的 tr 发 /tr/；strong /strɒŋ/ 含 str 三辅音连缀，发 /str/，读音不是 /tr/。"
+        },
+        {
+          "category": "易错找不同",
+          "type": "choice",
+          "question": "选出单词中字母组合 tr 实际发音【不同】的一项：",
+          "hint": "注意排查 /str/ 三辅音连缀词",
+          "options": [
+            "traveller",
+            "travel",
+            "country",
+            "streets"
+          ],
+          "answer": "streets",
+          "explanation": "traveller、travel、country 中的 tr 发 /tr/；streets /striːts/ 含 str 三辅音连缀，发 /str/，不是 /tr/。"
+        },
+        {
+          "category": "易错找不同",
+          "type": "choice",
+          "question": "选出下面四个词中，tr 实际发音【不同】的一项：",
+          "hint": "找出哪一个不是 /str/ 三辅音连缀",
+          "options": [
+            "streets",
+            "instrument",
+            "Australia",
+            "truth"
+          ],
+          "answer": "truth",
+          "explanation": "streets、instrument、Australia 都含 str 三辅音连缀，读 /str/；只有 truth /truːθ/ 读 /tr/。"
+        },
+        {
+          "category": "易错找不同",
+          "type": "choice",
+          "question": "选出词首辅音连缀发音【不同】的一项：",
+          "options": [
+            "clean",
+            "cloth",
+            "clothes",
+            "cream"
+          ],
+          "answer": "cream",
+          "explanation": "clean、cloth、clothes 词首均为 cl /kl/；cream /kriːm/ 为 cr /kr/。"
+        },
+        {
+          "category": "易错找不同",
+          "type": "choice",
+          "question": "选出词首辅音连缀发音【不同】的一项：",
+          "options": [
+            "draw",
+            "dreams",
+            "drum",
+            "travel"
+          ],
+          "answer": "travel",
+          "explanation": "draw、dreams、drum 词首均为 dr /dr/；travel /ˈtrævl/ 为 tr /tr/。"
+        },
+        {
+          "category": "易错找不同",
+          "type": "choice",
+          "question": "选出所含辅音连缀（bl / br）发音【不同】的一项：",
+          "options": [
+            "black",
+            "blackboard",
+            "vegetables",
+            "umbrella"
+          ],
+          "answer": "umbrella",
+          "explanation": "black、blackboard、vegetables 均含 bl /bl/；umbrella /ʌmˈbrelə/ 含 br /br/。"
+        },
+        {
+          "category": "易错找不同",
+          "type": "choice",
+          "question": "选出词首辅音连缀发音【不同】的一项：",
+          "options": [
+            "free",
+            "friends",
+            "fruit",
+            "fly"
+          ],
+          "answer": "fly",
+          "explanation": "free、friends、fruit 词首均为 fr /fr/；fly /flaɪ/ 为 fl /fl/。"
+        },
+        {
+          "category": "易错找不同",
+          "type": "choice",
+          "question": "选出词首辅音连缀发音【不同】的一项：",
+          "options": [
+            "grey",
+            "green",
+            "grassland",
+            "gladly"
+          ],
+          "answer": "gladly",
+          "explanation": "grey、green、grassland 词首均为 gr /ɡr/；gladly /ˈɡlædli/ 为 gl /ɡl/。"
+        },
+        {
+          "category": "易错找不同",
+          "type": "choice",
+          "question": "选出所含辅音连缀（pl / pr）发音【不同】的一项：",
+          "options": [
+            "people",
+            "apple",
+            "plant",
+            "April"
+          ],
+          "answer": "April",
+          "explanation": "people /ˈpiːpl/、apple /ˈæpl/、plant /plɑːnt/ 均含 pl /pl/；April /ˈeɪprəl/ 含 pr /pr/。"
+        },
+        {
+          "category": "组合辨析",
+          "type": "choice",
+          "speakText": "problem",
+          "question": "词卡表中，哪一个单词【同时】包含 pr /pr/ 和 bl /bl/ 两组辅音连缀？",
+          "options": [
+            "problem",
+            "umbrella",
+            "blackboard",
+            "celebration"
+          ],
+          "answer": "problem",
+          "explanation": "problem /ˈprɒbləm/ 开头含 pr /pr/，中间含 bl /bl/，因此同时出现在 bl 和 pr 两组词卡中。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "clothes",
+          "question": "音标 /kləʊðz/ 对应的是词卡表中的哪个单词？",
+          "options": [
+            "clothes",
+            "cloth",
+            "clean",
+            "clang"
+          ],
+          "answer": "clothes",
+          "explanation": "clothes /kləʊðz/ 意为“衣服”；注意与 cloth /klɒθ/（布）区分读音与拼写。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "clever",
+          "question": "音标 /ˈklevə(r)/ 对应的是词卡表中的哪个单词？",
+          "options": [
+            "clever",
+            "clean",
+            "crayon",
+            "cream"
+          ],
+          "answer": "clever",
+          "explanation": "clever /ˈklevə(r)/ 是 Unit 1 语音原词（★），意为“聪明的；灵巧的”。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "across",
+          "question": "音标 /əˈkrɒs/ 对应的是词卡表中的哪个单词？",
+          "options": [
+            "across",
+            "April",
+            "angry",
+            "apple"
+          ],
+          "answer": "across",
+          "explanation": "across /əˈkrɒs/ 含 cr /kr/，意为“穿过；流经（run across）”。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "traveller",
+          "question": "音标 /ˈtrævələ(r)/ 对应的是词卡表中的哪个单词？",
+          "options": [
+            "traveller",
+            "travel",
+            "truth",
+            "trip"
+          ],
+          "answer": "traveller",
+          "explanation": "traveller /ˈtrævələ(r)/ 意为“旅行家”，比 travel /ˈtrævl/ 多一个音节且双写 l。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "Australia",
+          "question": "音标 /ɒˈstreɪliə/ 对应的是词卡表中的哪个单词？",
+          "options": [
+            "Australia",
+            "umbrella",
+            "instrument",
+            "celebration"
+          ],
+          "answer": "Australia",
+          "explanation": "Australia /ɒˈstreɪliə/ 意为“澳大利亚”，含 /str/ 三辅音连缀，首字母需大写。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "vegetables",
+          "question": "音标 /ˈvedʒtəblz/ 对应的是词卡表中的哪个单词？",
+          "options": [
+            "vegetables",
+            "blackboard",
+            "umbrella",
+            "problem"
+          ],
+          "answer": "vegetables",
+          "explanation": "vegetables /ˈvedʒtəblz/ 意为“蔬菜（复数）”，含 bl /bl/ 音。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "celebration",
+          "question": "音标 /ˌselɪˈbreɪʃn/ 对应的是词卡表中的哪个单词？",
+          "options": [
+            "celebration",
+            "instrument",
+            "grassland",
+            "Australia"
+          ],
+          "answer": "celebration",
+          "explanation": "celebration /ˌselɪˈbreɪʃn/ 意为“庆祝活动”，含 br /br/ 音。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "gladly",
+          "question": "音标 /ˈɡlædli/ 对应的是词卡表中的哪个单词？",
+          "options": [
+            "gladly",
+            "glass",
+            "grassland",
+            "great"
+          ],
+          "answer": "gladly",
+          "explanation": "gladly /ˈɡlædli/ 是 Unit 5 语音原词（★），含 gl /ɡl/，意为“高兴地”。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "example",
+          "question": "音标 /ɪɡˈzɑːmpl/ 对应的是词卡表中的哪个单词？",
+          "options": [
+            "example",
+            "people",
+            "apples",
+            "places"
+          ],
+          "answer": "example",
+          "explanation": "example /ɪɡˈzɑːmpl/ 意为“例子”，末尾 pl 发 /pl/。"
+        },
+        {
+          "category": "音标配对",
+          "type": "choice",
+          "speakText": "instrument",
+          "question": "单词 \"instrument\"（乐器）的正确音标是哪一项？",
+          "options": [
+            "/ˈɪnstrəmənt/",
+            "/ˈɪntrəmənt/",
+            "/ʌmˈbrelə/",
+            "/ˈæŋɡri/"
+          ],
+          "answer": "/ˈɪnstrəmənt/",
+          "explanation": "instrument 发 /ˈɪnstrəmənt/，中间的 str 发 /str/ 三辅音连缀，不要漏读 s。"
+        },
+        {
+          "category": "语音辨析",
+          "type": "judge",
+          "question": "判断正误：Australia 和 true 中的 tr 发音完全相同，都发 /tr/。",
+          "answer": "错误",
+          "explanation": "错误！Australia /ɒˈstreɪliə/ 中的 str 属于 /str/ 三辅音连缀，读音不是 /tr/；只有 true /truː/ 发 /tr/。"
+        },
+        {
+          "category": "语音辨析",
+          "type": "judge",
+          "question": "判断正误：streets、instrument、strong、Australia 这四个词的 tr 都属于 /str/ 三辅音连缀，读音不是 /tr/。",
+          "answer": "正确",
+          "explanation": "正确！这四个词在六上语音词卡表中被特别标注为 /str/ 三辅音连缀，考试辨音时千万别与 /tr/ 混淆。"
+        },
+        {
+          "category": "语音辨析",
+          "type": "judge",
+          "question": "判断正误：people、apple、example 中的 pl 虽然不在单词开头，但同样发 /pl/ 音，与 place、please 同属一组。",
+          "answer": "正确",
+          "explanation": "正确！people /ˈpiːpl/、apple /ˈæpl/、example /ɪɡˈzɑːmpl/ 中的 pl 都发 /pl/，同属 pl /pl/ 组。"
+        },
+        {
+          "category": "语音辨析",
+          "type": "judge",
+          "question": "判断正误：cloth（布）和 clothes（衣服）都以 cl /kl/ 开头，但后半部分发音不同（/klɒθ/ 与 /kləʊðz/）。",
+          "answer": "正确",
+          "explanation": "正确！两词都以 cl /kl/ 开头，cloth 读 /klɒθ/，clothes 读 /kləʊðz/，默写和辨音都要注意区分。"
+        }
+      ]
+    },
     "data/grade6/science/unit1.json": {
       "unitId": "g6_sci_u1",
       "title": "第一单元 遗传和变异",
@@ -9119,9 +11196,18 @@ function getCachedUnitData(filePath) {
   return window.STUDY_DATA?.units?.[filePath] || null;
 }
 
+function isPhonicsUnit(unitData) {
+  return Boolean(unitData && (unitData.unitType === 'phonics' || Array.isArray(unitData.phonicsGroups)));
+}
+
 function estimateUnitTotalQuestions(subjectType, unitData) {
   if (!unitData) return 0;
   if (subjectType === 'english') {
+    if (isPhonicsUnit(unitData)) {
+      const w = (unitData.words || []).length;
+      const ex = (unitData.extraQuestions || []).length;
+      return w * 2 + ex;
+    }
     const w = (unitData.words || []).length;
     const p = (unitData.phrases || []).length;
     const s = (unitData.sentences || []).length;
@@ -9137,7 +11223,20 @@ function unitMatchesSearch(u, unitData, query) {
   if ((u.title || '').toLowerCase().includes(q)) return true;
   if ((u.subtitle || '').toLowerCase().includes(q)) return true;
   if (!unitData) return false;
-  if (Array.isArray(unitData.words) && unitData.words.some(w => (w.en || '').toLowerCase().includes(q) || (w.zh || '').includes(q))) {
+  if (Array.isArray(unitData.phonicsGroups) && unitData.phonicsGroups.some(g =>
+    (g.blend || '').toLowerCase().includes(q)
+    || (g.sound || '').toLowerCase().includes(q)
+    || (g.unitLabel || '').toLowerCase().includes(q)
+    || (g.note || '').toLowerCase().includes(q)
+  )) {
+    return true;
+  }
+  if (Array.isArray(unitData.words) && unitData.words.some(w =>
+    (w.en || '').toLowerCase().includes(q)
+    || (w.zh || '').includes(q)
+    || (w.phonetic || '').toLowerCase().includes(q)
+    || (w.actualBlend || '').toLowerCase().includes(q)
+  )) {
     return true;
   }
   if (Array.isArray(unitData.phrases) && unitData.phrases.some(p => (p.en || '').toLowerCase().includes(q) || (p.zh || '').includes(q))) {
@@ -9185,15 +11284,19 @@ function renderHome() {
     const accText = doneInfo ? `正确率: ${doneInfo.bestAccuracy}%` : '正确率: 0%';
     const accCls = doneInfo && doneInfo.bestAccuracy >= 80 ? 'unit-row-stat-acc good' : 'unit-row-stat-acc';
 
+    const isPhonics = Boolean(u.isPhonics || isPhonicsUnit(uData));
+    const circleCls = subject.type === 'science' ? 'science' : (isPhonics ? 'phonics' : '');
+    const circleIconSvg = isPhonics
+      ? `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6.5 6.2 6.5 9.5 3.6 9.5 12.4 6.2 9.5 3 9.5 3 6.5"></polygon><path d="M11.6 5.6a3.2 3.2 0 0 1 0 4.8"></path></svg>`
+      : `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 6 8 10 12 6"></polyline></svg>`;
+
     rows.push(`
-      <button class="bank-unit-row" data-unit="${u.id}" type="button">
-        <span class="unit-circle-icon ${subject.type === 'science' ? 'science' : ''}" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="4 6 8 10 12 6"></polyline>
-          </svg>
+      <button class="bank-unit-row${isPhonics ? ' is-phonics-row' : ''}" data-unit="${u.id}" type="button">
+        <span class="unit-circle-icon ${circleCls}" aria-hidden="true">
+          ${circleIconSvg}
         </span>
         <div class="unit-row-body">
-          <div class="unit-row-title">${escapeHtml(u.title)}</div>
+          <div class="unit-row-title">${escapeHtml(u.title)}${isPhonics ? '<span class="unit-special-pill">音标专项</span>' : ''}</div>
           <div class="unit-row-progress-line">
             <div class="mini-bar"><div class="mini-bar-fill" style="width: ${pct}%;"></div></div>
             <span class="unit-row-stat">${answeredEstimate}/${totalQs || '--'}</span>
@@ -9247,7 +11350,17 @@ async function startCrossUnitDrill(kind) {
     }
     state.currentUnitMeta = u;
     if (subject.type === 'english') {
-      if (kind === 'dictation') {
+      if (isPhonicsUnit(data)) {
+        if (kind === 'dictation') {
+          pool.push(...buildPhonicsDictationQuestions(data, false));
+        } else if (kind === 'exam') {
+          pool.push(...buildPhonicsDiscriminateQuestions(data));
+        } else if (kind === 'daily') {
+          pool.push(...buildPhonicsDiscriminateQuestions(data));
+        } else {
+          pool.push(...buildPhonicsDiscriminateQuestions(data), ...buildPhonicsListenBlendQuestions(data));
+        }
+      } else if (kind === 'dictation') {
         pool.push(...buildEnglishDictationQuestions(data));
       } else if (kind === 'exam') {
         const all = buildEnglishQuestions(data);
@@ -9399,8 +11512,16 @@ async function restoreUnitContextForSession(session) {
     els.unitTitle.textContent = unitMeta.title;
     if (els.unitSubtitleText) els.unitSubtitleText.textContent = unitMeta.subtitle || '';
     els.unitAccentControl.style.display = subject.type === 'english' ? 'inline-flex' : 'none';
+    const knowledgeHeading = document.querySelector('#knowledgePanel .knowledge-header h3');
+    if (knowledgeHeading) {
+      knowledgeHeading.textContent = isPhonicsUnit(data) ? '🔊 12组音标语音词卡速览' : '📖 本单元重点速览';
+    }
     if (subject.type === 'english') {
-      renderEnglishKnowledge(data);
+      if (isPhonicsUnit(data)) {
+        renderPhonicsKnowledge(data);
+      } else {
+        renderEnglishKnowledge(data);
+      }
     } else {
       renderScienceKnowledge(data);
     }
@@ -9410,7 +11531,11 @@ async function restoreUnitContextForSession(session) {
 function refreshCurrentUnitModes() {
   if (!state.currentSubject || !state.currentUnitData) return;
   if (state.currentSubject.type === 'english') {
-    renderEnglishModes(state.currentUnitData);
+    if (isPhonicsUnit(state.currentUnitData)) {
+      renderPhonicsModes(state.currentUnitData);
+    } else {
+      renderEnglishModes(state.currentUnitData);
+    }
   } else {
     renderScienceModes(state.currentUnitData);
   }
@@ -9437,9 +11562,19 @@ async function openUnit(subject, unitId) {
     els.btnToggleKnowledge.textContent = '收起';
     els.unitAccentControl.style.display = subject.type === 'english' ? 'inline-flex' : 'none';
 
+    const knowledgeHeading = document.querySelector('#knowledgePanel .knowledge-header h3');
+    if (knowledgeHeading) {
+      knowledgeHeading.textContent = isPhonicsUnit(data) ? '🔊 12组音标语音词卡速览' : '📖 本单元重点速览';
+    }
+
     if (subject.type === 'english') {
-      renderEnglishKnowledge(data);
-      renderEnglishModes(data);
+      if (isPhonicsUnit(data)) {
+        renderPhonicsKnowledge(data);
+        renderPhonicsModes(data);
+      } else {
+        renderEnglishKnowledge(data);
+        renderEnglishModes(data);
+      }
     } else {
       renderScienceKnowledge(data);
       renderScienceModes(data);
@@ -9521,6 +11656,409 @@ function renderEnglishModes(data) {
   renderModeCards(getEnglishModes(data));
 }
 
+// ============ 音标专项：词卡速览与专属题型引擎 ============
+const PHONICS_BLEND_CATALOG = [
+  { blend: 'cl', sound: '/kl/' },
+  { blend: 'cr', sound: '/kr/' },
+  { blend: 'dr', sound: '/dr/' },
+  { blend: 'tr', sound: '/tr/' },
+  { blend: 'str', sound: '/str/' },
+  { blend: 'bl', sound: '/bl/' },
+  { blend: 'br', sound: '/br/' },
+  { blend: 'fr', sound: '/fr/' },
+  { blend: 'fl', sound: '/fl/' },
+  { blend: 'gl', sound: '/ɡl/' },
+  { blend: 'gr', sound: '/ɡr/' },
+  { blend: 'pl', sound: '/pl/' },
+  { blend: 'pr', sound: '/pr/' }
+];
+
+function highlightBlendHtml(word, blend, isStr = false) {
+  const safeWord = String(word || '');
+  const target = String(blend || '');
+  if (!target) return escapeHtml(safeWord);
+  const idx = safeWord.toLowerCase().indexOf(target.toLowerCase());
+  if (idx === -1) return escapeHtml(safeWord);
+  const before = safeWord.slice(0, idx);
+  const match = safeWord.slice(idx, idx + target.length);
+  const after = safeWord.slice(idx + target.length);
+  return `${escapeHtml(before)}<mark class="blend-hl${isStr ? ' is-str' : ''}">${escapeHtml(match)}</mark>${escapeHtml(after)}`;
+}
+
+function maskBlendInWord(word, blend) {
+  const safeWord = String(word || '');
+  const target = String(blend || '');
+  const idx = safeWord.toLowerCase().indexOf(target.toLowerCase());
+  if (idx === -1) return safeWord;
+  return `${safeWord.slice(0, idx)}___${safeWord.slice(idx + target.length)}`;
+}
+
+function getPhonicsBlendOptionLabel(blend) {
+  const found = PHONICS_BLEND_CATALOG.find(item => item.blend === blend);
+  return found ? `${found.blend} ${found.sound}` : blend;
+}
+
+function renderPhonicsKnowledge(data) {
+  const groups = data.phonicsGroups || [];
+  const totalWords = (data.words || []).length;
+  const starWords = (data.words || []).filter(w => w.star);
+
+  const tabs = [
+    { key: 'all', label: `全部12组 (${totalWords})` },
+    { key: 'star', label: `★ 原词 (${starWords.length})` },
+    ...groups.map(g => ({ key: g.id, label: `${g.blend} ${g.sound}` }))
+  ];
+
+  els.knowledgeContent.innerHTML = `
+    ${data.intro ? `<div class="phonics-intro-tip">💡 ${escapeHtml(data.intro)}</div>` : ''}
+    <div class="phonics-tabs" role="tablist">
+      ${tabs.map((t, i) => `<button class="phonics-tab ${i === 0 ? 'active' : ''}" data-phonics-tab="${escapeHtml(t.key)}" type="button">${escapeHtml(t.label)}</button>`).join('')}
+    </div>
+    <div id="phonicsListInner" class="phonics-list-inner"></div>
+  `;
+
+  const renderWordCard = (w, displayBlend, displaySound) => {
+    const actualBlend = w.actualBlend || displayBlend;
+    const isStr = actualBlend === 'str';
+    return `
+      <div class="phonics-word-card${w.star ? ' is-star' : ''}${isStr ? ' is-str-card' : ''}">
+        <div class="phonics-word-main">
+          <div class="phonics-word-top">
+            <span class="phonics-word-en">${highlightBlendHtml(w.en, actualBlend, isStr)}</span>
+            ${w.star ? '<span class="phonics-star-badge">★ 原词</span>' : ''}
+            ${isStr ? '<span class="phonics-str-badge">/str/ 易错</span>' : ''}
+          </div>
+          <div class="phonics-word-meta">
+            ${w.phonetic ? `<span class="vocab-phonetic">${escapeHtml(w.phonetic)}</span>` : ''}
+            <span class="phonics-word-zh">${escapeHtml(w.zh)}</span>
+          </div>
+          <div class="phonics-word-tags">
+            ${displaySound ? `<span class="phonics-mini-tag">${escapeHtml(actualBlend)} ${escapeHtml(w.actualSound || displaySound)}</span>` : ''}
+            ${w.units ? `<span class="phonics-mini-tag unit">${escapeHtml(w.units)}</span>` : ''}
+          </div>
+        </div>
+        <button class="btn-audio-mini" data-speak="${escapeHtml(w.en)}" data-audio="${w.audio || ''}" title="点击发音" type="button">🔊</button>
+      </div>
+    `;
+  };
+
+  const renderGroupBlock = g => `
+    <div class="phonics-group-block">
+      <div class="phonics-group-head">
+        <div class="phonics-group-title-wrap">
+          <span class="phonics-blend-pill">${escapeHtml(g.blend)}</span>
+          <span class="phonics-sound-text">${escapeHtml(g.sound)}</span>
+          <span class="phonics-unit-label">${escapeHtml(g.unitLabel || '')} · ${g.words.length}词</span>
+        </div>
+        <button class="btn-group-drill" data-drill-group="${escapeHtml(g.id)}" type="button">🎯 练本组</button>
+      </div>
+      ${g.note ? `<div class="phonics-group-note">⚠️ ${escapeHtml(g.note)}</div>` : ''}
+      <div class="phonics-word-grid">
+        ${g.words.map(w => renderWordCard(w, g.blend, g.sound)).join('')}
+      </div>
+    </div>
+  `;
+
+  const renderTab = tabKey => {
+    const inner = document.getElementById('phonicsListInner');
+    if (!inner) return;
+
+    if (tabKey === 'all') {
+      inner.innerHTML = groups.map(renderGroupBlock).join('');
+    } else if (tabKey === 'star') {
+      inner.innerHTML = `
+        <div class="phonics-group-block">
+          <div class="phonics-group-head">
+            <div class="phonics-group-title-wrap">
+              <span class="phonics-blend-pill star">★</span>
+              <span class="phonics-sound-text">课本语音板块原词（共 ${starWords.length} 词）</span>
+            </div>
+            <button class="btn-group-drill" data-drill-star="1" type="button">⭐ 精练★原词</button>
+          </div>
+          <div class="phonics-word-grid">
+            ${starWords.map(w => renderWordCard(w, w.blend, w.sound)).join('')}
+          </div>
+        </div>
+      `;
+    } else {
+      const targetGroup = groups.find(g => g.id === tabKey);
+      inner.innerHTML = targetGroup ? renderGroupBlock(targetGroup) : '';
+    }
+
+    inner.querySelectorAll('.btn-audio-mini').forEach(btn => {
+      btn.addEventListener('click', () => speakEnglish(btn.dataset.speak, btn.dataset.audio, { userInitiated: true, triggerBtn: btn }));
+    });
+
+    inner.querySelectorAll('[data-drill-group]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const gId = btn.dataset.drillGroup;
+        const gObj = groups.find(g => g.id === gId);
+        if (!gObj) return;
+        const qs = buildPhonicsGroupQuestions(data, gObj);
+        const unitId = state.currentUnitMeta?.id || 'g6_en_phonics';
+        const sessionKey = `${unitId}__group_${gObj.id}`;
+        deleteQuizSession(sessionKey);
+        startQuiz(shuffleArray(qs), {
+          sessionKey,
+          modeKey: `group_${gObj.id}`,
+          modeTitle: `${gObj.blend} ${gObj.sound} 专项练习`,
+          gradeId: state.currentGrade,
+          subjectId: state.currentSubject?.id || null,
+          unitId,
+          unitTitle: state.currentUnitMeta?.title || data.title
+        });
+      });
+    });
+
+    inner.querySelectorAll('[data-drill-star]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const modes = getPhonicsModes(data);
+        const starMode = modes.find(m => m.key === 'star_words');
+        if (!starMode) return;
+        const unitId = state.currentUnitMeta?.id || 'g6_en_phonics';
+        const sessionKey = `${unitId}__star_words`;
+        const saved = getQuizSession(sessionKey);
+        if (saved && saved.questions?.length > 0) {
+          resumeQuizSession(saved);
+        } else {
+          startQuiz(shuffleArray([...starMode.qs]), {
+            sessionKey,
+            modeKey: 'star_words',
+            modeTitle: starMode.title,
+            gradeId: state.currentGrade,
+            subjectId: state.currentSubject?.id || null,
+            unitId,
+            unitTitle: state.currentUnitMeta?.title || data.title
+          });
+        }
+      });
+    });
+  };
+
+  els.knowledgeContent.querySelectorAll('.phonics-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      els.knowledgeContent.querySelectorAll('.phonics-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      renderTab(tab.dataset.phonicsTab);
+    });
+  });
+
+  renderTab('all');
+}
+
+function createPhonicsListenBlendQuestion(w, unitId, idx, unitTitle, overrideGroup = null) {
+  const targetBlend = w.actualBlend || overrideGroup?.blend || w.blend;
+  const targetSound = w.actualSound || overrideGroup?.sound || w.sound;
+  const answer = `${targetBlend} ${targetSound}`;
+  const masked = maskBlendInWord(w.en, targetBlend);
+
+  const distractorBlends = [];
+  const addDistractor = b => {
+    if (!b || b === targetBlend || b === w.extraBlend || distractorBlends.includes(b)) return;
+    // 避免同一词里真实存在的另一组合干扰（如 problem 兼含 pr 与 bl）
+    if (w.en.toLowerCase().includes(b) && b !== 'tr') return;
+    distractorBlends.push(b);
+  };
+
+  // 优先加入本单元易混对及 /str/ vs /tr/ 易错项
+  if (targetBlend === 'str') {
+    addDistractor('tr');
+    addDistractor('dr');
+  } else if (targetBlend === 'tr') {
+    addDistractor('str');
+    addDistractor('dr');
+  } else {
+    addDistractor(overrideGroup?.pairWith || w.pairWith);
+  }
+
+  const poolCandidates = PHONICS_BLEND_CATALOG
+    .map(item => item.blend)
+    .filter(b => (targetBlend === 'tr' || targetBlend === 'str' || targetBlend === 'dr') ? true : b !== 'str');
+
+  for (const b of shuffleArray(poolCandidates)) {
+    if (distractorBlends.length >= 3) break;
+    addDistractor(b);
+  }
+
+  const options = shuffleArray([answer, ...distractorBlends.slice(0, 3).map(getPhonicsBlendOptionLabel)]);
+  const starTip = w.star ? '★ 课本语音原词 · ' : '';
+  const extraNote = w.note ? ` ${w.note}` : '';
+
+  return {
+    id: `${unitId}_ph_lb_${overrideGroup ? overrideGroup.id + '_' : ''}${idx}`,
+    subjectType: 'english',
+    category: '听音辨组',
+    type: 'choice',
+    unitTitle,
+    speakText: w.en,
+    audio: w.audio || '',
+    question: `听发音，选出单词中缺失的辅音连缀：\n${masked}（${w.zh}）`,
+    hint: `${starTip}所属单元：${w.units || '六上'} · 点击上方按钮反复听发音`,
+    options,
+    answer,
+    explanation: `完整单词为 ${w.en} ${w.phonetic || ''}（${w.zh}），含 ${answer}。${extraNote}`
+  };
+}
+
+function createPhonicsLetterFillQuestion(w, unitId, idx, unitTitle, overrideGroup = null) {
+  const targetBlend = w.actualBlend || overrideGroup?.blend || w.blend;
+  const targetSound = w.actualSound || overrideGroup?.sound || w.sound;
+  const matchIdx = w.en.toLowerCase().indexOf(targetBlend.toLowerCase());
+
+  const blankSet = new Set();
+  if (matchIdx !== -1) {
+    for (let k = 0; k < targetBlend.length; k++) {
+      blankSet.add(matchIdx + k);
+    }
+  }
+
+  // 较长单词额外挖 1 个非首字母增加拼读记忆度
+  if (w.en.length >= 7 && blankSet.size <= 2) {
+    const extraCandidates = [];
+    for (let i = 1; i < w.en.length; i++) {
+      if (/[a-zA-Z]/.test(w.en[i]) && !blankSet.has(i)) extraCandidates.push(i);
+    }
+    if (extraCandidates.length > 0) {
+      blankSet.add(shuffleArray(extraCandidates)[0]);
+    }
+  }
+
+  const slots = [];
+  const missingChars = [];
+  for (let i = 0; i < w.en.length; i++) {
+    if (blankSet.has(i)) {
+      slots.push({ pos: i, char: '', fixed: false, expected: w.en[i] });
+      const ch = (i === 0 && /[A-Z]/.test(w.en[i])) ? w.en[i] : w.en[i].toLowerCase();
+      missingChars.push(ch);
+    } else {
+      slots.push({ pos: i, char: w.en[i], fixed: true, expected: w.en[i] });
+    }
+  }
+
+  // 针对性挑选易混干扰字母（l/r, c/g/p, d/t, b/p, f/v）
+  const confusingMap = { l: 'r', r: 'l', c: 'g', g: 'c', d: 't', t: 'd', b: 'p', p: 'b', f: 'p', s: 'c' };
+  const missingLower = missingChars.map(c => c.toLowerCase());
+  const distractors = [];
+  for (const ch of missingLower) {
+    const conf = confusingMap[ch];
+    if (conf && !missingLower.includes(conf) && !distractors.includes(conf)) {
+      distractors.push(conf);
+      if (distractors.length >= 2) break;
+    }
+  }
+  const alphabet = 'bcdfglprstaeiou';
+  while (distractors.length < 2) {
+    const ch = alphabet[Math.floor(Math.random() * alphabet.length)];
+    if (!missingLower.includes(ch) && !distractors.includes(ch)) {
+      distractors.push(ch);
+    }
+  }
+
+  const bank = shuffleArray([...missingChars, ...distractors]).map((ch, bIdx) => ({
+    id: bIdx,
+    char: ch
+  }));
+
+  return {
+    id: `${unitId}_ph_lf_${overrideGroup ? overrideGroup.id + '_' : ''}${idx}`,
+    subjectType: 'english',
+    category: '拼读补全',
+    type: 'letter-fill',
+    unitTitle,
+    speakText: w.en,
+    audio: w.audio || '',
+    question: `听发音，选字母补全语音词卡单词：“${w.zh}”`,
+    hint: `音标：${w.phonetic || ''} · 辅音连缀 ${targetBlend} ${targetSound}${w.star ? ' · ★原词' : ''}`,
+    slots,
+    bank,
+    answer: w.en,
+    explanation: `完整单词为 ${w.en} ${w.phonetic || ''}（${w.zh}）。${w.note || ''}`
+  };
+}
+
+function buildPhonicsDiscriminateQuestions(data) {
+  const unitId = state.currentUnitMeta?.id || data.unitId || 'g6_en_phonics';
+  const unitTitle = state.currentUnitMeta?.title || data.title || '音标专项';
+  return (data.extraQuestions || []).map((q, idx) => ({
+    ...q,
+    id: q.id || `${unitId}_ph_ex_${idx}`,
+    subjectType: 'english',
+    unitTitle
+  }));
+}
+
+function buildPhonicsListenBlendQuestions(data, starOnly = false) {
+  const unitId = state.currentUnitMeta?.id || data.unitId || 'g6_en_phonics';
+  const unitTitle = state.currentUnitMeta?.title || data.title || '音标专项';
+  const list = starOnly ? (data.words || []).filter(w => w.star) : (data.words || []);
+  return list.map((w, idx) => createPhonicsListenBlendQuestion(w, unitId, idx, unitTitle));
+}
+
+function buildPhonicsLetterFillQuestions(data, starOnly = false) {
+  const unitId = state.currentUnitMeta?.id || data.unitId || 'g6_en_phonics';
+  const unitTitle = state.currentUnitMeta?.title || data.title || '音标专项';
+  const list = starOnly ? (data.words || []).filter(w => w.star) : (data.words || []);
+  return list.map((w, idx) => createPhonicsLetterFillQuestion(w, unitId, idx, unitTitle));
+}
+
+function buildPhonicsDictationQuestions(data, starOnly = false) {
+  const unitId = state.currentUnitMeta?.id || data.unitId || 'g6_en_phonics';
+  const unitTitle = state.currentUnitMeta?.title || data.title || '音标专项';
+  const list = starOnly ? (data.words || []).filter(w => w.star) : (data.words || []);
+  return list.map((w, idx) => {
+    const targetBlend = w.actualBlend || w.blend;
+    const targetSound = w.actualSound || w.sound;
+    return {
+      id: `${unitId}_ph_dict_${starOnly ? 'star_' : ''}${idx}`,
+      subjectType: 'english',
+      category: starOnly ? '★原词默写' : '词卡默写',
+      type: 'fill',
+      unitTitle,
+      speakText: w.en,
+      audio: w.audio || '',
+      question: `听发音并默写语音词卡单词：“${w.zh}”`,
+      hint: `音标：${w.phonetic || ''} · 含 ${targetBlend} ${targetSound} · 共 ${w.en.length} 个字母${w.star ? ' · ★课本原词' : ''}`,
+      answer: w.en,
+      explanation: `正确拼写为 ${w.en} ${w.phonetic || ''}（${w.zh}，所属单元：${w.units || '六上'}）。${w.note || ''}`
+    };
+  });
+}
+
+function buildPhonicsGroupQuestions(data, group) {
+  const unitId = state.currentUnitMeta?.id || data.unitId || 'g6_en_phonics';
+  const unitTitle = state.currentUnitMeta?.title || data.title || '音标专项';
+  const qs = [];
+  (group.words || []).forEach((w, idx) => {
+    qs.push(createPhonicsListenBlendQuestion(w, unitId, idx, unitTitle, group));
+    qs.push(createPhonicsLetterFillQuestion(w, unitId, idx, unitTitle, group));
+  });
+  return qs;
+}
+
+function getPhonicsModes(data) {
+  const discriminateQs = buildPhonicsDiscriminateQuestions(data);
+  const listenBlendQs = buildPhonicsListenBlendQuestions(data, false);
+  const letterFillQs = buildPhonicsLetterFillQuestions(data, false);
+  const starListenQs = buildPhonicsListenBlendQuestions(data, true);
+  const starFillQs = buildPhonicsLetterFillQuestions(data, true);
+  const starWordsQs = [...starListenQs, ...starFillQs];
+  const starDictQs = buildPhonicsDictationQuestions(data, true);
+  const allDictQs = buildPhonicsDictationQuestions(data, false);
+
+  return [
+    { key: 'discriminate', icon: '🎯', title: '语音辨音真题', desc: `同音辨析 · 找不同 · /str/避坑 · 音标配对（${discriminateQs.length} 题）`, qs: discriminateQs },
+    { key: 'listen_blend', icon: '👂', title: '听音辨字母组合', desc: `听发音选辅音连缀与音标，覆盖全部词卡（${listenBlendQs.length} 题）`, qs: listenBlendQs },
+    { key: 'letter_fill', icon: '🧩', title: '拼读补全单词', desc: `挖空辅音连缀字母，边听边拼全词卡（${letterFillQs.length} 题）`, qs: letterFillQs },
+    { key: 'star_words', icon: '⭐', title: '21个★原词精练', desc: `聚焦课本语音板块原词，辨音 + 拼读（${starWordsQs.length} 题）`, qs: starWordsQs },
+    { key: 'star_dictation', icon: '✍️', title: '★原词默写（21词）', desc: `听发音键盘默写 21 个语音板块核心例词（${starDictQs.length} 题）`, qs: starDictQs },
+    { key: 'dictation', icon: '📝', title: '全部词卡默写（59词）', desc: `词卡表全部 59 词听写通关，强化拼写（${allDictQs.length} 题）`, qs: allDictQs }
+  ].filter(m => m.qs.length > 0);
+}
+
+function renderPhonicsModes(data) {
+  renderModeCards(getPhonicsModes(data));
+}
+
 // 渲染科学重点速览
 function renderScienceKnowledge(data) {
   const points = data.knowledgePoints || [];
@@ -9564,6 +12102,18 @@ function rebuildQuestionsForMode(modeKey, fallbackQuestions) {
     return shuffleArray(list.length > 0 ? [...list] : [...(fallbackQuestions || [])]);
   }
   if (state.currentUnitData && state.currentSubject) {
+    if (state.currentSubject.type === 'english' && isPhonicsUnit(state.currentUnitData)) {
+      if (modeKey && modeKey.startsWith('group_')) {
+        const gId = modeKey.slice('group_'.length);
+        const gObj = (state.currentUnitData.phonicsGroups || []).find(g => g.id === gId);
+        if (gObj) return shuffleArray(buildPhonicsGroupQuestions(state.currentUnitData, gObj));
+      }
+      const modes = getPhonicsModes(state.currentUnitData);
+      const matched = modes.find(m => m.key === modeKey);
+      if (matched && matched.qs.length > 0) {
+        return shuffleArray([...matched.qs]);
+      }
+    }
     const modes = state.currentSubject.type === 'english'
       ? getEnglishModes(state.currentUnitData)
       : getScienceModes(state.currentUnitData);
