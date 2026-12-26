@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <meta name="theme-color" content="#eaf4ff" />
-  <title>每日小练习 · 四六年级英语与科学同步题库</title>
+  <title>每日小练习 · 四六年级同步与软考高项题库</title>
   <style>html,body{background-color:#f5f7fb;color:#1c2434;margin:0;min-height:100%;}</style>
   <style>
 :root {
@@ -2026,6 +2026,619 @@ button:active:not(:disabled) {
   }
 }
 
+/* ============ 角色切换显示控制：高项 vs 哥哥/弟弟 ============ */
+.gaoxiang-only,
+.gaoxiang-only-setting {
+  display: none;
+}
+
+body.role-gaoxiang .kids-only,
+body.role-gaoxiang .kids-only-setting {
+  display: none !important;
+}
+
+body.role-gaoxiang .gaoxiang-only {
+  display: block;
+}
+
+body.role-gaoxiang .gaoxiang-only-setting {
+  display: flex;
+}
+
+/* 三角色切换胶囊在窄屏手机上更紧凑 */
+.user-switcher {
+  flex-shrink: 0;
+}
+.user-pill {
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .user-pill {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+}
+
+/* ============ 软考高项角色专属 UI ============ */
+.gx-hero-card {
+  background: linear-gradient(140deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%);
+  color: #ffffff;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 10px 26px rgba(29, 78, 216, 0.22);
+  margin-bottom: 14px;
+}
+
+.gx-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.gx-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.gx-hero-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.gx-hero-pill.soft {
+  background: rgba(254, 243, 199, 0.22);
+  color: #fef3c7;
+}
+
+.gx-hero-title {
+  margin: 0 0 3px;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.gx-hero-sub {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.gx-countdown-box {
+  min-width: 78px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 14px;
+  padding: 8px 10px;
+  flex-shrink: 0;
+}
+
+.gx-countdown-box strong {
+  display: block;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.gx-countdown-box span {
+  font-size: 10.5px;
+  opacity: 0.92;
+}
+
+.gx-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.gx-quick-btn {
+  border: none;
+  border-radius: 14px;
+  padding: 10px 6px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.gx-quick-btn .gx-q-ico { font-size: 20px; line-height: 1.2; }
+.gx-quick-btn strong { font-size: 12.5px; }
+.gx-quick-btn small { font-size: 10.5px; color: #64748b; }
+
+.gx-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: #e6edf7;
+  padding: 4px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.gx-subtab {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.gx-subtab.active {
+  background: #ffffff;
+  color: #1d4ed8;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.gx-module-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gx-mod-card {
+  background: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 16px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}
+
+.gx-mod-row {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.gx-mod-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.gx-mod-body { flex: 1; min-width: 0; }
+
+.gx-mod-title-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gx-mod-title-line h3 {
+  margin: 0;
+  font-size: 15px;
+  color: #0f172a;
+}
+
+.gx-chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.gx-chip.hot { background: #fff1f2; color: #e11d48; }
+.gx-chip.ok { background: #ecfdf5; color: #059669; }
+
+.gx-mod-summary {
+  margin: 5px 0 9px;
+  font-size: 12.5px;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.gx-mod-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #64748b;
+  border-top: 1px dashed #e2e8f0;
+  padding-top: 8px;
+}
+
+.gx-mod-btns { display: flex; gap: 6px; }
+
+.gx-mini-btn {
+  border: 1px solid #dbe4f0;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.gx-mini-btn.primary {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+/* 模块详情：树形结构图 + 对比表 + 口诀 */
+.gx-detail-block {
+  margin-bottom: 14px;
+}
+
+.gx-block-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.gx-tree-root {
+  background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.gx-tree-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-left: 3px solid #bfdbfe;
+  margin-left: 8px;
+  padding-left: 11px;
+}
+
+.gx-tree-branch {
+  position: relative;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+
+.gx-tree-branch::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 14px;
+  width: 11px;
+  height: 3px;
+  background: #93c5fd;
+}
+
+.gx-branch-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+}
+
+.gx-branch-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gx-leaf-chip {
+  font-size: 12px;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  color: #1e293b;
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+
+.gx-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gx-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.gx-table th {
+  background: #f1f5f9;
+  color: #334155;
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 2px solid #cbd5e1;
+  white-space: nowrap;
+}
+.gx-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+.gx-tips-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 0;
+}
+
+.gx-tips-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #78350f;
+}
+.gx-tips-list li { margin-bottom: 5px; }
+
+/* 结构图谱视图 */
+.gx-seg-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.gx-seg-btn {
+  border: 1px solid #dbe4f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 4px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.gx-seg-btn.active {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.gx-tip-banner {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 12.5px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.gx-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.gx-pill {
+  border: 1px solid #dbe4f0;
+  background: #ffffff;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.gx-pill.active {
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.gx-ka-box {
+  background: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.gx-ka-title {
+  font-weight: 800;
+  font-size: 14px;
+  color: #1e3a8a;
+  margin-bottom: 8px;
+}
+
+.gx-proc-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gx-proc-chip {
+  border: none;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.gx-proc-chip.dim { opacity: 0.2; }
+.gx-proc-chip.pg-init { background: #2563eb; }
+.gx-proc-chip.pg-plan { background: #7c3aed; }
+.gx-proc-chip.pg-exec { background: #059669; }
+.gx-proc-chip.pg-mon { background: #d97706; }
+.gx-proc-chip.pg-close { background: #dc2626; }
+
+.gx-pd-card {
+  background: #ffffff;
+  border: 1px solid #e6edf7;
+  border-left: 4px solid #1d4ed8;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.gx-pd-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.gx-pd-top strong { font-size: 14.5px; color: #1e3a8a; }
+.gx-pd-map {
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #ede9fe;
+  color: #6d28d9;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.gx-pd-goal { margin: 0 0 6px; font-size: 13px; color: #1e293b; }
+.gx-pd-hot {
+  margin: 0;
+  font-size: 12px;
+  color: #b45309;
+  background: #fffbeb;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+
+.gx-flow-list { display: flex; flex-direction: column; gap: 8px; }
+.gx-flow-step {
+  background: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.gx-flow-step strong { display: block; font-size: 14px; color: #1d4ed8; margin-bottom: 3px; }
+.gx-flow-step p { margin: 0; font-size: 12.5px; color: #64748b; }
+.gx-flow-arrow { text-align: center; color: #94a3b8; font-weight: 800; line-height: 1; }
+
+.gx-formula-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+.gx-formula-row:last-child { border-bottom: none; }
+.gx-formula-k { font-size: 12.5px; font-weight: 700; color: #1e3a8a; }
+.gx-formula-v { font-size: 12.5px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: #0f172a; }
+
+/* 20组对比速记卡 */
+.gx-cmp-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.gx-cmp-stat { font-size: 13px; color: #475569; }
+.gx-cmp-stat strong { color: #1d4ed8; }
+
+.gx-mode-switch {
+  display: inline-flex;
+  background: #e2e8f0;
+  padding: 3px;
+  border-radius: 999px;
+}
+.gx-mode-switch button {
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.gx-mode-switch button.active {
+  background: #ffffff;
+  color: #1d4ed8;
+}
+
+.gx-cmp-list { display: flex; flex-direction: column; gap: 11px; }
+.gx-cmp-card {
+  background: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 16px;
+  padding: 13px;
+  box-shadow: var(--shadow-soft);
+}
+.gx-cmp-card.mastered { border-color: #6ee7b7; background: #fcfffe; }
+.gx-cmp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.gx-cmp-head h4 { margin: 0; font-size: 14.5px; color: #0f172a; }
+.gx-cmp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.gx-cmp-col {
+  border-radius: 11px;
+  padding: 9px 10px;
+  font-size: 12.5px;
+}
+.gx-cmp-col.left { background: #eff6ff; border: 1px solid #dbeafe; }
+.gx-cmp-col.right { background: #f5f3ff; border: 1px solid #ede9fe; }
+.gx-cmp-col strong { display: block; margin-bottom: 4px; font-size: 12.5px; }
+.gx-cmp-col ul { margin: 0; padding-left: 15px; color: #334155; }
+.gx-cmp-col li { margin-bottom: 3px; }
+.gx-cmp-mnemonic {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: 9px;
+  margin-bottom: 9px;
+}
+.gx-cmp-body.masked .gx-cmp-grid,
+.gx-cmp-body.masked .gx-cmp-mnemonic {
+  filter: blur(7px);
+  user-select: none;
+  pointer-events: none;
+}
+.gx-mask-btn {
+  width: 100%;
+  border: 1px dashed #1d4ed8;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+.gx-cmp-foot { display: flex; justify-content: flex-end; }
+
+.gx-proc-modal-tags { display: flex; gap: 6px; margin-bottom: 10px; }
+.gx-proc-modal-tip { margin: 0; font-size: 14px; line-height: 1.6; color: #334155; }
+
+@media (max-width: 460px) {
+  .gx-quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .gx-cmp-grid { grid-template-columns: 1fr; }
+}
+
 </style>
 </head>
 <body>
@@ -2053,11 +2666,12 @@ button:active:not(:disabled) {
         <div class="user-switcher" role="group" aria-label="切换用户">
           <button class="user-pill active" data-user="gege" type="button">哥哥</button>
           <button class="user-pill" data-user="didi" type="button">弟弟</button>
+          <button class="user-pill" data-user="gaoxiang" type="button">高项</button>
         </div>
       </header>
 
       <!-- 学科选项卡 + 年级切换 + 刷题设置 -->
-      <div class="subject-nav-row">
+      <div class="subject-nav-row kids-only">
         <div class="subject-tabs" role="tablist" aria-label="选择学科">
           <button class="subject-tab active" data-subject-type="english" type="button">
             <span class="subject-tab-badge badge-indigo">外研版</span>
@@ -2089,7 +2703,7 @@ button:active:not(:disabled) {
       </div>
 
       <!-- 4 宫格快捷功能图标行 -->
-      <div class="quick-grid">
+      <div class="quick-grid kids-only">
         <button class="quick-item" id="btnQuickResume" type="button">
           <div class="quick-icon-box">
             <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
@@ -2167,7 +2781,7 @@ button:active:not(:disabled) {
       </div>
 
       <!-- 双列特色刷题卡片 -->
-      <div class="feature-grid">
+      <div class="feature-grid kids-only">
         <button class="feature-card feature-purple" id="btnRandomPractice" type="button">
           <div class="feature-title">随机练习</div>
           <div class="feature-sub">混合本册考点 · 15题抽测</div>
@@ -2199,13 +2813,16 @@ button:active:not(:disabled) {
       <div id="resumeBanner" class="resume-banner" style="display: none;"></div>
 
       <!-- 主卡片：单元同步练习（参照“知识点练习”卡片） -->
-      <div class="knowledge-bank-card" id="subjectsContainer">
+      <div class="knowledge-bank-card kids-only" id="subjectsContainer">
         <div class="empty-search-box">正在加载同步题库...</div>
       </div>
 
+      <!-- 高项角色主工作区（切换至「高项」角色时显示） -->
+      <div id="gaoxiangHomeArea" class="gaoxiang-only"></div>
+
       <!-- 搜索无结果或底部提示 -->
       <p class="home-footnote" id="homeFootnote">
-        数据按「哥哥 / 弟弟」独立保存在当前设备，做题中途退出自动保存进度，随时可继续作答。
+        数据按「哥哥 / 弟弟 / 高项」独立保存在当前设备，做题中途退出自动保存进度，随时可继续作答。
       </p>
     </section>
 
@@ -2337,6 +2954,7 @@ button:active:not(:disabled) {
         <div class="user-switcher" role="group" aria-label="切换用户">
           <button class="user-pill active" data-user="gege" type="button">哥哥</button>
           <button class="user-pill" data-user="didi" type="button">弟弟</button>
+          <button class="user-pill" data-user="gaoxiang" type="button">高项</button>
         </div>
       </div>
 
@@ -2398,16 +3016,24 @@ button:active:not(:disabled) {
 
       <div class="setting-row">
         <div>
-          <div class="setting-label">当前学习用户</div>
-          <div class="setting-desc">哥哥与弟弟的错题本、进度与打卡完全独立</div>
+          <div class="setting-label">当前学习角色</div>
+          <div class="setting-desc">哥哥、弟弟与高项的错题本、进度与打卡完全独立</div>
         </div>
         <div class="user-switcher" role="group">
           <button class="user-pill active" data-user="gege" type="button">👦 哥哥</button>
           <button class="user-pill" data-user="didi" type="button">🧒 弟弟</button>
+          <button class="user-pill" data-user="gaoxiang" type="button">🎓 高项</button>
         </div>
       </div>
 
-      <div class="setting-row">
+      <div class="setting-row gaoxiang-only-setting">
+        <div>
+          <div class="setting-label">软考高项备考版本</div>
+          <div class="setting-desc">《信息系统项目管理师教程（第4版）》24章 + 2026年5月真题考点 · 目标2027年5月通关</div>
+        </div>
+      </div>
+
+      <div class="setting-row kids-only-setting">
         <div>
           <div class="setting-label">选择年级教材</div>
           <div class="setting-desc">外研版新课标英语 · 青岛版新课标科学</div>
@@ -2418,7 +3044,7 @@ button:active:not(:disabled) {
         </div>
       </div>
 
-      <div class="setting-row">
+      <div class="setting-row kids-only-setting">
         <div>
           <div class="setting-label">英语朗读口音</div>
           <div class="setting-desc">外研版课本与音标默认为英式发音</div>
@@ -2429,7 +3055,7 @@ button:active:not(:disabled) {
         </div>
       </div>
 
-      <div class="setting-row">
+      <div class="setting-row kids-only-setting">
         <div>
           <div class="setting-label">默认朗读语速</div>
           <div class="setting-desc">听写或跟读时可调慢至 0.7x</div>
@@ -2439,6 +3065,18 @@ button:active:not(:disabled) {
           <button class="btn-speed" data-rate="0.72" type="button">0.7x 慢速</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- 高项49过程详情弹窗 -->
+  <div class="modal-mask" id="gxProcModal" style="display: none;">
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="gxProcTitle">
+      <div class="modal-head">
+        <h3 id="gxProcTitle">过程详情</h3>
+        <button class="btn-modal-close" id="btnCloseGxProcModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div id="gxProcTags" class="gx-proc-modal-tags"></div>
+      <p id="gxProcTip" class="gx-proc-modal-tip"></p>
     </div>
   </div>
 
@@ -10618,6 +11256,3264 @@ window.STUDY_DATA = {
 
 </script>
   <script>
+// 自动生成，请勿手动修改。更新软考题库后运行 node scripts/build-ruankao.js
+window.RUANKAO_DATA = {
+  "modules": {
+    "examDate": "2027-05-29",
+    "title": "软考高项 · 2027年5月备考专区",
+    "subtitle": "信息系统项目管理师（第4版教材 + 2026年5月最新考情）",
+    "modules": [
+      {
+        "id": "m1_it_base",
+        "code": "01",
+        "title": "信息化与IT基础",
+        "chapters": "第1~5章",
+        "weight": "15%~20%",
+        "tag": "2026热点",
+        "icon": "🌐",
+        "summary": "数字中国、新基建、新一代IT与AI安全、IT治理vs管理、DCMM vs CMMI、信息系统监理",
+        "tree": {
+          "root": "信息化与IT基础（第1~5章）",
+          "branches": [
+            {
+              "name": "第1章 信息化发展",
+              "items": [
+                "数字中国（经济/政府/社会/生态）",
+                "新基建（信息/融合/创新）",
+                "信息化 vs 数字化转型（数据要素驱动）"
+              ]
+            },
+            {
+              "name": "第2章 信息技术发展",
+              "items": [
+                "物联网三层（感知RFID/网络/应用）",
+                "云计算（IaaS/PaaS/SaaS）",
+                "大数据5V（价值密度低）",
+                "区块链与AI安全（投毒/幻觉/提示注入）"
+              ]
+            },
+            {
+              "name": "第3~4章 治理与管理",
+              "items": [
+                "IT治理（EDM评估指导监督）vs IT管理（PBRM）",
+                "IT审计与COBIT",
+                "DCMM（5级8域，第3级稳健级）"
+              ]
+            },
+            {
+              "name": "第5章 信息系统工程",
+              "items": [
+                "CMMI（5级，第3级已定义级）",
+                "软件开发模型与数据工程",
+                "监理：四控（质/进/投/变）三管一协调"
+              ]
+            }
+          ]
+        },
+        "compareTables": [
+          {
+            "title": "IT治理 vs IT管理",
+            "headers": [
+              "维度",
+              "IT治理",
+              "IT管理"
+            ],
+            "rows": [
+              [
+                "主体",
+                "董事会/最高管理层",
+                "执行层/CIO/部门经理"
+              ],
+              [
+                "核心活动",
+                "EDM（评估·指导·监督）",
+                "PBRM（规划·构建·运行·监控）"
+              ],
+              [
+                "目标口诀",
+                "做正确的事（战略对齐）",
+                "正确地做事（执行交付）"
+              ]
+            ]
+          },
+          {
+            "title": "DCMM vs CMMI（5级对比）",
+            "headers": [
+              "级别",
+              "DCMM（数据管理）",
+              "CMMI（软件过程）"
+            ],
+            "rows": [
+              [
+                "1~2级",
+                "初始级 → 受管理级",
+                "初始级 → 已管理级"
+              ],
+              [
+                "第3级★",
+                "稳健级（高频考点！）",
+                "已定义级（高频考点！）"
+              ],
+              [
+                "4~5级",
+                "量化管理级 → 优化级",
+                "量化管理级 → 优化级"
+              ]
+            ]
+          }
+        ],
+        "tips": [
+          "数字经济 = 数字产业化（ICT产业）+ 产业数字化（传统行业改造）。",
+          "数据质量评价6大维度（GB/T 36344，2026第一批论文考点）：规（规范）完（完整）准（准确）、一（一致）时（时效）访（可访问）。",
+          "信息系统工程监理是“四控”（质量、进度、投资、变更），千万别漏掉变更控制！"
+        ]
+      },
+      {
+        "id": "m2_init_change",
+        "code": "02",
+        "title": "立项、整合与配置变更",
+        "chapters": "第6~8、19章",
+        "weight": "15% · 案例必考",
+        "tag": "变更闭环",
+        "icon": "🔄",
+        "summary": "价值交付、生命周期选型、详细可研不可省、整合7过程、配置三库权限、CCB整体变更闭环",
+        "tree": {
+          "root": "立项 → 整合 → 配置变更闭环",
+          "branches": [
+            {
+              "name": "第6~7章 概论与立项",
+              "items": [
+                "5种生命周期（预测/迭代/增量/敏捷/混合）",
+                "项目建议书（必要性）→ 初可研 → 详可研（不可省略！±10%）",
+                "第三方项目评估与立项决策"
+              ]
+            },
+            {
+              "name": "第8章 整合管理（7过程）",
+              "items": [
+                "制定章程（发起人发，授权PM）",
+                "制订计划 / 指导工作 / 管理知识",
+                "监控工作 / 整体变更控制 / 结束项目（经验教训入OPA）"
+              ]
+            },
+            {
+              "name": "第19章 配置与变更",
+              "items": [
+                "三库：开发库（动态）/ 受控库（主库需审批）/ 产品库（静态只读）",
+                "审计：功能审计FCA（好不好用）+ 物理审计PCA（全不全）",
+                "变更6步：申请→评估→CCB审批→更新基准→实施→验证归档"
+              ]
+            }
+          ]
+        },
+        "compareTables": [
+          {
+            "title": "配置库“三库”权限对比",
+            "headers": [
+              "库名（别名）",
+              "操作权限",
+              "存放内容"
+            ],
+            "rows": [
+              [
+                "开发库（动态库）",
+                "个人自由读写修改",
+                "正在编写的代码与草稿"
+              ],
+              [
+                "受控库（主库）",
+                "检出/检入，修改须CCB审批",
+                "阶段性基线产品"
+              ],
+              [
+                "产品库（静态库）",
+                "严禁直接修改，仅用于发布",
+                "通过验收的正式发行版"
+              ]
+            ]
+          },
+          {
+            "title": "变更请求三类区分（2026考）",
+            "headers": [
+              "类型",
+              "核心对象",
+              "典型例子"
+            ],
+            "rows": [
+              [
+                "纠正措施",
+                "未来执行绩效（已出现偏差）",
+                "进度落后后增加人手赶回计划"
+              ],
+              [
+                "预防措施",
+                "未来执行绩效（防潜在偏差）",
+                "提前培训降低未来返工率"
+              ],
+              [
+                "缺陷补救",
+                "不合格产品/代码组件",
+                "修复测试发现的支付计算Bug"
+              ]
+            ]
+          }
+        ],
+        "tips": [
+          "项目章程由发起人或高管签发，不是项目经理签发！",
+          "案例找错万能套路：口头变更未书面申请、未做全面影响评估、PM擅自批准未交CCB、改完未更新基准与通知干系人。",
+          "配置版本号：草稿 0.YZ，正式发布 X.Y，正在修改 X.YZ。"
+        ]
+      },
+      {
+        "id": "m3_ten_areas",
+        "code": "03",
+        "title": "十大管理与49过程核心",
+        "chapters": "第8~17章",
+        "weight": "40%+ · 核心基石",
+        "tag": "全科必背",
+        "icon": "🧭",
+        "summary": "49过程归属规律、范围基准与WBS、质量老新七工具、风险10大策略、合同分类（2026案例）、干系人凸显模型",
+        "tree": {
+          "root": "十大知识领域 · 49过程速记规律",
+          "branches": [
+            {
+              "name": "过程组分布铁律",
+              "items": [
+                "启2 · 规24 · 执10 · 监12 · 收1 = 49",
+                "范围/进度/成本全无执行过程组",
+                "“管理XX”在执行，“控制/监督XX”在监控"
+              ]
+            },
+            {
+              "name": "范围·质量核心",
+              "items": [
+                "范围基准 = 范围说明书 + WBS + WBS词典（说W词）",
+                "质量老七（鱼骨图/帕累托/控制图七点规则）",
+                "一致性成本（预防+评估）vs 非一致性（内外部失败）"
+              ]
+            },
+            {
+              "name": "资源·沟通·干系人",
+              "items": [
+                "塔克曼五阶段：形成→震荡→规范→成熟→解散",
+                "冲突五法：合作/解决问题是唯一双赢",
+                "沟通渠道 N=n(n-1)/2；干系人凸显模型（权力/紧迫性/合法性）"
+              ]
+            },
+            {
+              "name": "风险·采购（2026热点）",
+              "items": [
+                "威胁：上报/规避/转移/减轻/接受；机会：上报/开拓/分享/提高/接受",
+                "应急储备（基准内）vs 管理储备（基准外需审批）",
+                "总价合同（FFP/FPIF/FP-EPA）vs 成本补偿 vs 工料T&M"
+              ]
+            }
+          ]
+        },
+        "compareTables": [
+          {
+            "title": "合同类型风险对比（2026案例真题！）",
+            "headers": [
+              "合同类型",
+              "主要风险承担方",
+              "最佳适用场景"
+            ],
+            "rows": [
+              [
+                "FFP 固定总价",
+                "卖方风险最大",
+                "范围极明确、周期短、物价稳定"
+              ],
+              [
+                "FP-EPA 经济调价总价",
+                "买卖共担（按指数调价）",
+                "长周期、芯片/原材料价格剧烈波动★"
+              ],
+              [
+                "FPIF 总价加激励",
+                "买卖共担（有最高限价）",
+                "范围明确且鼓励卖方降本增效"
+              ],
+              [
+                "CPFF/CPIF 成本补偿",
+                "买方风险大",
+                "前沿研发、范围极不明确"
+              ],
+              [
+                "T&M 工料合同",
+                "买卖适中（需设上限）",
+                "紧急招专家、短期小额支持"
+              ]
+            ]
+          }
+        ],
+        "tips": [
+          "控制图“七点规则”：连续7个点在均值同侧，即使未超±3σ控制限，也属失控！",
+          "2026年5月案例直接考了：凸显模型三维度（权力、紧迫性、合法性）与鱼骨图（人机料法环测）。",
+          "先“控制质量”（内部检查做对），再“确认范围”（客户正式签字验收）。"
+        ]
+      },
+      {
+        "id": "m4_perf_high",
+        "code": "04",
+        "title": "八大绩效域与高阶治理",
+        "chapters": "第18、20、22~23章",
+        "weight": "15% · 第4版重头戏",
+        "tag": "第4版核心",
+        "icon": "🏛️",
+        "summary": "八大绩效域口诀与5大度量陷阱、项目/项目集/项目组合对比、三种PMO权限、BSC平衡计分卡与SECI知识管理",
+        "tree": {
+          "root": "绩效域（价值）+ 高阶与组织治理",
+          "branches": [
+            {
+              "name": "第18章 八大绩效域",
+              "items": [
+                "口诀：干团开规，工交度不",
+                "团队：仆人式领导（扫障碍赋能）",
+                "度量：SMART、领先vs滞后指标、5大陷阱（霍桑/虚荣/士气/误用/确认偏误）"
+              ]
+            },
+            {
+              "name": "第20章 高级项目管理",
+              "items": [
+                "项目（单一成果）→ 项目集（关联协同收益）→ 项目组合（战略对齐+含运营）",
+                "OPM 组织级项目管理",
+                "PMO：支持型（低）/ 控制型（中）/ 指令型（高）"
+              ]
+            },
+            {
+              "name": "第22~23章 组织治理与管理",
+              "items": [
+                "战略分析：PEST / SWOT / 波特五力",
+                "绩效考核：BSC四维（财务/客户/内部流程/学习成长）、KPI、OKR",
+                "BPM：BPR彻底重组 vs BPI渐进改进；知识SECI四转化"
+              ]
+            }
+          ]
+        },
+        "compareTables": [
+          {
+            "title": "项目 vs 项目集 vs 项目组合",
+            "headers": [
+              "维度",
+              "项目",
+              "项目集",
+              "项目组合"
+            ],
+            "rows": [
+              [
+                "组件关联",
+                "单一独立",
+                "必须高度相关",
+                "不一定相关（含运营）"
+              ],
+              [
+                "核心目标",
+                "交付具体成果",
+                "获取整体协同收益",
+                "组织战略对齐与排序"
+              ],
+              [
+                "变更态度",
+                "严控基准变更",
+                "主动拥抱协同变更",
+                "随战略动态调整组合"
+              ]
+            ]
+          },
+          {
+            "title": "三种 PMO 控制力对比",
+            "headers": [
+              "PMO类型",
+              "控制程度",
+              "核心特征"
+            ],
+            "rows": [
+              [
+                "支持型",
+                "低",
+                "顾问角色：提供模板、培训、经验库"
+              ],
+              [
+                "控制型",
+                "中",
+                "要求合规：强制流程/工具并开展审计"
+              ],
+              [
+                "指令型",
+                "高",
+                "直接管理：由PMO指派并直管项目经理"
+              ]
+            ]
+          }
+        ],
+        "tips": [
+          "区分度量陷阱：因为被看而改变行为=霍桑效应；好看无用=虚荣指标；把1个大Bug拆成10个小Bug刷数=误用度量指标。",
+          "项目组合管理包含持续运营工作，项目集不包含！"
+        ]
+      },
+      {
+        "id": "m5_calc_or",
+        "code": "05",
+        "title": "计算题与运筹学专题",
+        "chapters": "第10~11、15、21章",
+        "weight": "案例25分 + 选择5分",
+        "tag": "必拿满分",
+        "icon": "🧮",
+        "summary": "挣值EVM全公式、关键路径与时差压缩、三点估算PERT、2026案例EMV风险决策、后悔值与图论运筹",
+        "tree": {
+          "root": "软考高项五大计算武器库",
+          "branches": [
+            {
+              "name": "1. 挣值管理 EVM（年年必考）",
+              "items": [
+                "CV=EV-AC, SV=EV-PV, CPI=EV/AC, SPI=EV/PV（EV永远在前！）",
+                "非典型 EAC=AC+(BAC-EV) | 典型 EAC=BAC/CPI",
+                "TCPI=(BAC-EV)/(BAC-AC)"
+              ]
+            },
+            {
+              "name": "2. 进度网络图 CPM & PERT",
+              "items": [
+                "正推取大求EF，逆推取小求LS",
+                "总时差 TF=LS-ES，自由时差 FF=min(紧后ES)-EF",
+                "PERT: tE=(O+4M+P)/6, σ=(P-O)/6（68.26% / 95.46% / 99.73%）"
+              ]
+            },
+            {
+              "name": "3. 风险与决策（2026大热！）",
+              "items": [
+                "EMV = Σ(概率×成本/收益)——2026案例大题！",
+                "不确定决策：乐观(大中取大)/悲观(小中取大)/后悔值(按列求后悔→按行取大→选最小)"
+              ]
+            },
+            {
+              "name": "4. 第21章 运筹学",
+              "items": [
+                "线性规划（求可行域顶点极值）",
+                "最小生成树（Kruskal从小到大加边不成环）",
+                "最短路径（Dijkstra）与最大流量、博弈论纳什均衡"
+              ]
+            }
+          ]
+        },
+        "compareTables": [
+          {
+            "title": "典型偏差 vs 非典型偏差（秒判公式）",
+            "headers": [
+              "偏差类型",
+              "题干关键词",
+              "EAC 计算公式"
+            ],
+            "rows": [
+              [
+                "非典型偏差",
+                "纠偏后按原计划效率、问题不再发生",
+                "EAC = AC + (BAC - EV)"
+              ],
+              [
+                "典型偏差",
+                "保持当前趋势不变、未采取纠偏措施",
+                "EAC = BAC / CPI"
+              ],
+              [
+                "双因素影响",
+                "同时考虑成本与进度绩效影响",
+                "EAC = AC + (BAC - EV)/(CPI × SPI)"
+              ]
+            ]
+          }
+        ],
+        "tips": [
+          "压缩工期（赶工）最大陷阱：压缩时一旦出现多条并行关键路径，必须同时压缩所有关键路径才能真正缩短总工期！",
+          "2026案例新考点 EMV 方案对比：总期望成本 = 固定投入/应急费 + Σ(方案后概率 × 方案后损失)，成本越小越优！"
+        ]
+      },
+      {
+        "id": "m6_law_std",
+        "code": "06",
+        "title": "法律法规与国家标准",
+        "chapters": "第24章 + 2026合规",
+        "weight": "8%~10%",
+        "tag": "送分记忆",
+        "icon": "⚖️",
+        "summary": "招投标法vs政采法数字期限、著作权/专利权归属与保护期、三法一办法（网安/数安/个保/生成式AI）、数据质量国标",
+        "tree": {
+          "root": "法规数字与国家标准速记网",
+          "branches": [
+            {
+              "name": "招投标与政府采购核心数字",
+              "items": [
+                "招标门槛：施工≥400万 / 货物≥200万 / 服务≥100万",
+                "发标至截止≥20日；澄清修改≥15日前；签约≤30日",
+                "投标保证金≤2%；履约保证金≤10%；评委≥5人单数且专家≥2/3",
+                "单一来源添购上限：不超过原合同金额 10%"
+              ]
+            },
+            {
+              "name": "知识产权保护期与归属",
+              "items": [
+                "软件著作权：自然人终生+50年 / 法人发表后50年",
+                "委托开发无约定：著作权归受托人（开发方）！",
+                "专利（申请日起）：发明20年 / 外观设计15年★ / 实用新型10年"
+              ]
+            },
+            {
+              "name": "安全法规与2026新标",
+              "items": [
+                "数安法：一般/重要/国家核心数据分类分级",
+                "个保法：敏感个人信息（含未满14周岁）须单独同意",
+                "生成式AI办法：合法语料、防幻觉、显著标识、算法备案",
+                "GB/T 36344：数据质量6维度与3大准确性计算公式"
+              ]
+            }
+          ]
+        },
+        "compareTables": [
+          {
+            "title": "招投标与知识产权高频数字表",
+            "headers": [
+              "考点",
+              "法定数字/规则",
+              "高频坑点提醒"
+            ],
+            "rows": [
+              [
+                "投标 / 履约保证金",
+                "≤ 2% / ≤ 10%",
+                "别把两个比例记反！"
+              ],
+              [
+                "单一来源添购上限",
+                "≤ 原合同 10%",
+                "政采法超高频单选"
+              ],
+              [
+                "外观设计专利期",
+                "15年（自申请日起）",
+                "新专利法已从10年改为15年！"
+              ],
+              [
+                "委托软件未约定归属",
+                "归受托人（乙方）",
+                "不是归出钱的甲方！"
+              ]
+            ]
+          }
+        ],
+        "tips": [
+          "标准代号：GB强制国标、GB/T推荐国标、SJ/T电子行标、DB地标、T/团标、Q/企标。",
+          "《数据安全法》最高保护级别叫“国家核心数据”，不是“绝密数据”。"
+        ]
+      },
+      {
+        "id": "m7_case_2026",
+        "code": "07",
+        "title": "2026真题剖析与案例模板",
+        "chapters": "案例实战专题",
+        "weight": "案例 75分决胜",
+        "tag": "2026真题",
+        "icon": "🔍",
+        "summary": "2026采购违约换供方复盘、安全类度量指标4件套模板、十大管理案例找错高频坑点与万能踩分话术",
+        "tree": {
+          "root": "案例分析 75分拿分框架",
+          "branches": [
+            {
+              "name": "2026年5月真实场景复盘",
+              "items": [
+                "2亿智算采购误用FFP导致芯片涨价违约（应选FP-EPA）",
+                "EMV风险应对方案成本对比优选（计算必拿分）",
+                "安全类度量指标设计（名称+定义+公式+用途）",
+                "凸显模型分类多方干系人 + 鱼骨图排查订单超时根因"
+              ]
+            },
+            {
+              "name": "案例找错四大必抓红线",
+              "items": [
+                "变更红线：口头提/未评估/PM自批/未通知",
+                "范围红线：镀金/蔓延/缺需求跟踪/未正式验收",
+                "质量红线：无独立QA/缺质量审计/测试走过场",
+                "沟通风险红线：周报隐瞒实情/风险只识不管"
+              ]
+            }
+          ]
+        },
+        "compareTables": [
+          {
+            "title": "2026安全度量指标设计模板（直接背！）",
+            "headers": [
+              "指标名",
+              "计算公式",
+              "管理用途"
+            ],
+            "rows": [
+              [
+                "敏感数据脱敏覆盖率",
+                "已脱敏字段数 ÷ 敏感字段总数 × 100%",
+                "防训练/测试隐私泄露"
+              ],
+              [
+                "高危漏洞按期修复率",
+                "按期关闭高危数 ÷ 发现总数 × 100%",
+                "监控安全闭环效率"
+              ],
+              [
+                "AI对抗攻击防御成功率",
+                "成功拦截数 ÷ 红队对抗测试总数 × 100%",
+                "量化模型安全鲁棒性"
+              ]
+            ]
+          }
+        ],
+        "tips": [
+          "案例问答题答题黄金公式：现象定位（题干原话浓缩）+ 违反的理论/流程 + 后果或具体改进措施。",
+          "更换供应商正确顺序：先调研评估替代方案及影响 → 将方案附在变更请求中报CCB审批 → 获批后再签约切换！"
+        ]
+      },
+      {
+        "id": "m8_paper_2026",
+        "code": "08",
+        "title": "高分论文素材与框架库",
+        "chapters": "论文实战专题",
+        "weight": "论文 75分决胜",
+        "tag": "去模板化",
+        "icon": "✍️",
+        "summary": "2500字黄金五段结构、数据要素×质量与AI安全风险两套2026真题拆解、十大管理+八大绩效域融合高分句式",
+        "tree": {
+          "root": "2500字机考高分论文（120分钟）",
+          "branches": [
+            {
+              "name": "五段字数与时间配比",
+              "items": [
+                "1.摘要 250-300字（10分钟）",
+                "2.项目背景与职责 350-400字（15分钟）",
+                "3.行业子题精准回应 300-400字（20分钟）",
+                "4.管理过程+真实冲突 1100-1200字（55分钟）",
+                "5.量化成效与反思 250-300字（15分钟+5分钟检查）"
+              ]
+            },
+            {
+              "name": "必打磨2套万能项目背景",
+              "items": [
+                "背景A：数据要素流通/数据中台（适配质量/范围/成本/采购/干系人）",
+                "背景B：大模型智能客服/AI应用（适配风险/安全/进度/资源/敏捷混合）"
+              ]
+            },
+            {
+              "name": "2026双批次真题硬核得分点",
+              "items": [
+                "数据质量6维度 + 3大准确性指标（记录准确率/值域合规率/权威源一致率）",
+                "AI安全3大典型风险（语料泄露/模型幻觉RAG兜底/提示词注入护栏）",
+                "正文自然融入2~3个第4版“绩效域”术语（干系人/度量/交付/不确定性）"
+              ]
+            }
+          ]
+        },
+        "compareTables": [
+          {
+            "title": "3条典型AI风险与应对速背表（2026第二批论文）",
+            "headers": [
+              "典型AI风险",
+              "应对策略",
+              "具体落地措施"
+            ],
+            "rows": [
+              [
+                "训练数据泄露/违规",
+                "规避 + 减轻",
+                "私有化部署 + 自动化脱敏网关 + 分级审计"
+              ],
+              [
+                "模型幻觉误导业务",
+                "减轻",
+                "引入RAG绑定权威知识库 + 关键决策人工复核"
+              ],
+              [
+                "提示词注入/投毒攻击",
+                "减轻 + 转移",
+                "输入输出安全护栏 + 第三方红队测试 + 熔断降级"
+              ]
+            ]
+          }
+        ],
+        "tips": [
+          "千万别漏答题目要求的小问（如指定写3个指标及计算公式），漏答直接扣10~15分！",
+          "切忌通篇抄ITTO名词，每段必须写清：遇到了什么具体项目问题 → 用了什么工具方法 → 取得了什么量化效果。"
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "rk_01_01",
+      "moduleId": "m1_it_base",
+      "type": "choice",
+      "category": "DCMM成熟度",
+      "is2026": true,
+      "question": "在国家标准《数据管理能力成熟度评估模型》（DCMM）中，组织已制定并发布了组织级的数据管理制度与统一规范，这对应于 DCMM 的哪一个等级？",
+      "options": [
+        "受管理级",
+        "稳健级",
+        "量化管理级",
+        "优化级"
+      ],
+      "answer": "稳健级",
+      "explanation": "DCMM 五级为：初始级、受管理级、稳健级（组织级统一标准）、量化管理级、优化级。注意区分 CMMI 第3级叫“已定义级”。"
+    },
+    {
+      "id": "rk_01_02",
+      "moduleId": "m1_it_base",
+      "type": "choice",
+      "category": "新一代IT",
+      "is2026": true,
+      "question": "在物联网三层体系架构中，用于实现物品自动识别与原始数据采集的 RFID（射频识别）标签、传感器和二维码属于哪一层？",
+      "options": [
+        "感知层",
+        "网络层",
+        "平台层",
+        "应用层"
+      ],
+      "answer": "感知层",
+      "explanation": "物联网三层为感知层、网络层、应用层。RFID、传感器、摄像头、二维码均属于感知层。"
+    },
+    {
+      "id": "rk_01_03",
+      "moduleId": "m1_it_base",
+      "type": "choice",
+      "category": "AI安全",
+      "is2026": true,
+      "question": "在人工智能大模型训练阶段，攻击者恶意向训练语料中混入错误标注或带后门的样本，导致上线后模型在特定触发词下输出错误结果，这种攻击称为？",
+      "options": [
+        "提示词注入",
+        "数据投毒",
+        "模型窃取",
+        "拒绝服务攻击"
+      ],
+      "answer": "数据投毒",
+      "explanation": "训练阶段污染训练数据属于“数据投毒（Data Poisoning）”；推理阶段通过恶意输入诱导越权输出属于提示词注入（Prompt Injection）。"
+    },
+    {
+      "id": "rk_01_04",
+      "moduleId": "m1_it_base",
+      "type": "choice",
+      "category": "IT治理",
+      "is2026": false,
+      "question": "关于 IT 治理与 IT 管理的区别，下列说法【不正确】的是？",
+      "options": [
+        "IT 治理的核心活动是评估、指导和监督（EDM）",
+        "IT 治理旨在确保 IT 战略与组织业务战略保持一致",
+        "IT 管理主要由董事会负责，侧重顶层方向与投资拍板",
+        "COBIT 是国际公认的 IT 治理与管理框架"
+      ],
+      "answer": "IT 管理主要由董事会负责，侧重顶层方向与投资拍板",
+      "explanation": "由董事会/最高管理层负责顶层方向的是“IT治理”；“IT管理”由执行管理层负责，核心活动是规划、构建、运行、监控（PBRM）。"
+    },
+    {
+      "id": "rk_01_05",
+      "moduleId": "m1_it_base",
+      "type": "choice",
+      "category": "新基建",
+      "is2026": false,
+      "question": "我国新型基础设施建设（新基建）包含三大类，其中“智能交通基础设施”和“智慧能源基础设施”属于？",
+      "options": [
+        "信息基础设施",
+        "融合基础设施",
+        "创新基础设施",
+        "算力基础设施"
+      ],
+      "answer": "融合基础设施",
+      "explanation": "新基建三类：信息基础设施（5G/AI/云/算力中心）、融合基础设施（传统基建+数字赋能，如智能交通/智慧能源）、创新基础设施（科研科教设施）。"
+    },
+    {
+      "id": "rk_01_06",
+      "moduleId": "m1_it_base",
+      "type": "choice",
+      "category": "云计算",
+      "is2026": false,
+      "question": "某企业直接按月租用云厂商提供的在线协同办公与CRM成品软件，员工打开浏览器即可使用，无需关心底层服务器和代码部署。这种云服务模式属于？",
+      "options": [
+        "IaaS",
+        "PaaS",
+        "SaaS",
+        "DaaS"
+      ],
+      "answer": "SaaS",
+      "explanation": "IaaS提供虚拟硬件基础设施，PaaS提供软件开发与运行平台，SaaS（软件即服务）直接提供成品应用软件。"
+    },
+    {
+      "id": "rk_01_07",
+      "moduleId": "m1_it_base",
+      "type": "choice",
+      "category": "信息系统监理",
+      "is2026": false,
+      "question": "信息系统工程监理的核心工作内容概括为“四控、三管、一协调”，其中“四控”是指？",
+      "options": [
+        "质量控制、进度控制、投资控制、变更控制",
+        "质量控制、进度控制、安全控制、风险控制",
+        "范围控制、进度控制、成本控制、质量控制",
+        "合同控制、质量控制、投资控制、信息控制"
+      ],
+      "answer": "质量控制、进度控制、投资控制、变更控制",
+      "explanation": "信息系统监理：四控（质量、进度、投资、变更），三管（合同、信息、安全），一协调（沟通协调）。"
+    },
+    {
+      "id": "rk_01_08",
+      "moduleId": "m1_it_base",
+      "type": "choice",
+      "category": "大数据特征",
+      "is2026": false,
+      "question": "关于大数据 5V 特征中的 Value（价值）特征，下列表述最准确的是？",
+      "options": [
+        "大数据的总体商业价值非常低",
+        "大数据的价值密度低，需通过深度挖掘提炼高价值信息",
+        "大数据的每条原始记录都具有极高的直接价值",
+        "大数据的价值只能通过结构化关系数据库体现"
+      ],
+      "answer": "大数据的价值密度低，需通过深度挖掘提炼高价值信息",
+      "explanation": "大数据 Value 特征强调“价值密度低”（如长达数小时的监控视频里真正有用的画面只有几秒），但总体潜在价值极高。"
+    },
+    {
+      "id": "rk_01_09",
+      "moduleId": "m1_it_base",
+      "type": "choice",
+      "category": "数据质量国标",
+      "is2026": true,
+      "question": "依据国家标准 GB/T 36344《信息技术 数据质量评价指标》，以下哪一项【不属于】数据质量的六大核心评价维度？",
+      "options": [
+        "规范性、完整性",
+        "准确性、一致性",
+        "时效性、可访问性",
+        "加密性、盈利性"
+      ],
+      "answer": "加密性、盈利性",
+      "explanation": "2026年5月第一批论文核心考点！数据质量6大维度口诀：规（规范）完（完整）准（准确）、一（一致）时（时效）访（可访问）。"
+    },
+    {
+      "id": "rk_01_10",
+      "moduleId": "m1_it_base",
+      "type": "judge",
+      "category": "数字化转型",
+      "is2026": false,
+      "question": "判断：企业只要上线了ERP和OA系统，实现业务表单电子化，就等于完成了数字化转型。",
+      "answer": "错误",
+      "explanation": "上线系统实现流程线上化属于“信息化”；“数字化转型”是以数据为核心驱动力，对商业模式、组织架构和业务价值链进行深层次重构。"
+    },
+    {
+      "id": "rk_02_01",
+      "moduleId": "m2_init_change",
+      "type": "choice",
+      "category": "变更请求类型",
+      "is2026": true,
+      "question": "系统集成测试时发现结算模块存在金额四舍五入错误，团队提出变更请求以修正该代码错误。该变更请求属于？",
+      "options": [
+        "纠正措施",
+        "预防措施",
+        "缺陷补救",
+        "基准重置"
+      ],
+      "answer": "缺陷补救",
+      "explanation": "2026年5月综合知识高频点：为了修正不一致的产品或产品组件（如Bug、次品）而进行的变更请求称为“缺陷补救”。"
+    },
+    {
+      "id": "rk_02_02",
+      "moduleId": "m2_init_change",
+      "type": "choice",
+      "category": "配置三库",
+      "is2026": false,
+      "question": "关于软件配置管理中的三类配置库，下列说法正确的是？",
+      "options": [
+        "开发人员可直接修改受控库中的基线文件以加快进度",
+        "产品库又称动态库，用于保存程序员日常调试代码",
+        "受控库存放阶段性基线，其修改必须走变更控制审批流程",
+        "开发库只能由配置管理员读写，开发人员无写入权限"
+      ],
+      "answer": "受控库存放阶段性基线，其修改必须走变更控制审批流程",
+      "explanation": "开发库（动态库）供个人自由修改；受控库（主库）放基线，修改须审批并检出/检入；产品库（静态库）放最终发行版，严禁直接修改。"
+    },
+    {
+      "id": "rk_02_03",
+      "moduleId": "m2_init_change",
+      "type": "choice",
+      "category": "项目立项",
+      "is2026": false,
+      "question": "在项目立项管理阶段，下列哪一项工作无论项目大小都【绝对不可省略】？",
+      "options": [
+        "机会研究",
+        "初步可行性研究",
+        "详细可行性研究",
+        "项目建议书单独报批"
+      ],
+      "answer": "详细可行性研究",
+      "explanation": "机会研究和初步可行性研究视项目情况可合并或省略，但“详细可行性研究”不可省略，其投资估算误差一般控制在±10%以内。"
+    },
+    {
+      "id": "rk_02_04",
+      "moduleId": "m2_init_change",
+      "type": "choice",
+      "category": "收尾与OPA",
+      "is2026": true,
+      "question": "在“结束项目或阶段”过程中，项目团队将项目总结报告、历史绩效数据和经验教训登记册归档保存，这一活动主要更新的是？",
+      "options": [
+        "事业环境因素（EEF）",
+        "组织过程资产（OPA）",
+        "项目章程",
+        "商业论证"
+      ],
+      "answer": "组织过程资产（OPA）",
+      "explanation": "2026年5月综合知识考点：经验教训、历史资料、流程模板等组织可复用财富均属于组织过程资产（OPA）。"
+    },
+    {
+      "id": "rk_02_05",
+      "moduleId": "m2_init_change",
+      "type": "choice",
+      "category": "配置审计",
+      "is2026": false,
+      "question": "在项目交付前，配置管理员逐一核查交付物清单、源程序文件数量、文档完整性及版本号是否与基线记录完全相符。这项工作属于？",
+      "options": [
+        "功能配置审计（FCA）",
+        "物理配置审计（PCA）",
+        "质量保证审计",
+        "合规性财务审计"
+      ],
+      "answer": "物理配置审计（PCA）",
+      "explanation": "功能配置审计（FCA）查实际功能和性能“好不好用”；物理配置审计（PCA）查交付件清单、版本号和文档“全不全、账实是否相符”。"
+    },
+    {
+      "id": "rk_02_06",
+      "moduleId": "m2_init_change",
+      "type": "choice",
+      "category": "组织结构",
+      "is2026": false,
+      "question": "在各类组织结构中，项目经理拥有“中到高”的权力、全职任职且通常向项目管理办公室（PMO）或项目经理主管汇报的是？",
+      "options": [
+        "职能型组织",
+        "弱矩阵型组织",
+        "平衡矩阵型组织",
+        "强矩阵型组织"
+      ],
+      "answer": "强矩阵型组织",
+      "explanation": "权力由小到大：职能型 → 弱矩阵 → 平衡矩阵 → 强矩阵（中到高、全职PM） → 项目型（高到几乎全权）。"
+    },
+    {
+      "id": "rk_02_07",
+      "moduleId": "m2_init_change",
+      "type": "choice",
+      "category": "生命周期选型",
+      "is2026": false,
+      "question": "某AI智能体产品需求极度模糊、业务规则频繁变化，客户希望每两周就能看到可运行的新版本并及时反馈调整方向。最适合采用哪种开发生命周期？",
+      "options": [
+        "预测型（瀑布）生命周期",
+        "适应型（敏捷）生命周期",
+        "纯一次性交付生命周期",
+        "严格冻结变更生命周期"
+      ],
+      "answer": "适应型（敏捷）生命周期",
+      "explanation": "需求高度不确定、变更频繁且强调快速迭代交付商业价值时，应选择适应型（敏捷）生命周期。"
+    },
+    {
+      "id": "rk_02_08",
+      "moduleId": "m2_init_change",
+      "type": "choice",
+      "category": "配置版本号",
+      "is2026": false,
+      "question": "按照规范的配置项版本号规则，某需求规格说明书处于“正式发布后的正在修改状态”，其版本号最可能表示为？",
+      "options": [
+        "0.12",
+        "1.0",
+        "1.02",
+        "2.0"
+      ],
+      "answer": "1.02",
+      "explanation": "配置版本号规则：草稿状态 0.YZ；正式发布状态 X.Y（如1.0）；正在修改状态 X.YZ（如1.02，修改完毕审批后变为1.1或2.0）。"
+    },
+    {
+      "id": "rk_02_09",
+      "moduleId": "m2_init_change",
+      "type": "judge",
+      "category": "项目章程",
+      "is2026": false,
+      "question": "判断：项目章程由项目经理亲自签发，用于宣告项目正式启动并向客户收取首付款。",
+      "answer": "错误",
+      "explanation": "项目章程必须由项目发起人或项目以外的高级管理层发布（项目经理可以参与起草，但无权自己给自己授权！）。"
+    },
+    {
+      "id": "rk_02_10",
+      "moduleId": "m2_init_change",
+      "type": "judge",
+      "category": "整体变更控制",
+      "is2026": true,
+      "question": "判断：对于未批准（被CCB驳回）的变更请求，无需记录在变更日志中，以免增加文档负担。",
+      "answer": "错误",
+      "explanation": "无论变更请求被批准还是被驳回，都必须完整记录在变更日志中并通知申请人，确保全程可追溯。"
+    },
+    {
+      "id": "rk_03_01",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "49过程归属",
+      "is2026": false,
+      "question": "在十大知识领域的49个管理过程中，以下哪三个知识领域完全【不包含】“执行过程组”的过程？",
+      "options": [
+        "范围管理、进度管理、成本管理",
+        "质量管理、沟通管理、采购管理",
+        "整合管理、资源管理、风险管理",
+        "范围管理、质量管理、干系人管理"
+      ],
+      "answer": "范围管理、进度管理、成本管理",
+      "explanation": "核心记忆规律：范围(规4监2)、进度(规5监1)、成本(规3监1)全部没有执行过程组，实际交付工作归“整合-指导与管理项目工作”。"
+    },
+    {
+      "id": "rk_03_02",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "范围基准",
+      "is2026": false,
+      "question": "经过批准的项目“范围基准”由哪三份文件共同组成？",
+      "options": [
+        "需求文件、需求跟踪矩阵、WBS",
+        "项目范围说明书、WBS、WBS词典",
+        "项目章程、范围管理计划、WBS",
+        "范围管理计划、项目范围说明书、需求跟踪矩阵"
+      ],
+      "answer": "项目范围说明书、WBS、WBS词典",
+      "explanation": "口诀“说W词”：范围基准 = 项目范围说明书 + WBS + WBS词典（注意不含需求文件和需求跟踪矩阵）。"
+    },
+    {
+      "id": "rk_03_03",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "合同类型",
+      "is2026": true,
+      "question": "某2亿元智算中心项目核心芯片采购周期长达6个月，且国际芯片价格剧烈波动。若既希望采用总价类合同又想缓解涨价引发的卖方违约风险，最适合选用？",
+      "options": [
+        "固定总价合同（FFP）",
+        "总价加经济价格调整合同（FP-EPA）",
+        "成本加奖励费用合同（CPAF）",
+        "工料合同（T&M）"
+      ],
+      "answer": "总价加经济价格调整合同（FP-EPA）",
+      "explanation": "2026年5月案例分析核心考点！FP-EPA专门用于跨长周期或原材料/芯片价格剧烈波动的总价采购，允许按约定指数合理调价。"
+    },
+    {
+      "id": "rk_03_04",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "干系人管理",
+      "is2026": true,
+      "question": "在大型复杂项目中，使用“凸显模型”对多方干系人（如政府、电力、环保、业务部门）进行分类排序时，依据的三个维度是？",
+      "options": [
+        "权力、利益、影响力",
+        "权力、紧迫性、合法性",
+        "权力、参与度、态度",
+        "利益、紧急度、专业度"
+      ],
+      "answer": "权力、紧迫性、合法性",
+      "explanation": "2026年5月案例真题考点！凸显模型三个维度：权力（Power）、紧迫性（Urgency）、合法性（Legitimacy）。"
+    },
+    {
+      "id": "rk_03_05",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "质量工具",
+      "is2026": true,
+      "question": "某订单履约平台频繁出现超时和客户投诉，项目经理组织团队从人、机、料、法、环、测六个角度层层剖析问题的根本原因，最适合使用的质量工具是？",
+      "options": [
+        "控制图",
+        "因果图（鱼骨图）",
+        "直方图",
+        "散点图"
+      ],
+      "answer": "因果图（鱼骨图）",
+      "explanation": "2026年5月案例真题考点！因果图（鱼骨图/石川图）专门用于追溯问题产生的根本原因。"
+    },
+    {
+      "id": "rk_03_06",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "控制图规则",
+      "is2026": false,
+      "question": "使用控制图监控系统每日错误率时，发现连续 7 个数据点都落在均值中心线的上方，但均未超出上控制界限（+3σ）。此时应判断该过程？",
+      "options": [
+        "处于受控状态，可继续观察",
+        "处于失控状态，需立即查明特殊原因",
+        "说明产品质量已达到六西格玛水平",
+        "属于正常随机波动，无需干预"
+      ],
+      "answer": "处于失控状态，需立即查明特殊原因",
+      "explanation": "控制图“七点规则”：连续7个点落在均值同侧（或连续7点单调上升/下降），即使未超出±3σ控制限，也属于失控状态！"
+    },
+    {
+      "id": "rk_03_07",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "沟通渠道计算",
+      "is2026": false,
+      "isCalc": true,
+      "question": "某项目团队原有 8 人（含项目经理），后因任务增加又新加入了 4 人。此时项目的沟通渠道数量【增加了】多少条？",
+      "options": [
+        "28条",
+        "38条",
+        "66条",
+        "10条"
+      ],
+      "answer": "38条",
+      "explanation": "原渠道数 = 8×7/2 = 28；新人数=12，新渠道数 = 12×11/2 = 66；增加数量 = 66 - 28 = 38条！审题一定看清“增加了”还是“总共有”。"
+    },
+    {
+      "id": "rk_03_08",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "冲突解决",
+      "is2026": false,
+      "question": "在项目团队冲突解决的五种方法中，哪一种方法能够达成各方的“双赢”并产生最持久的解决方案？",
+      "options": [
+        "妥协/调解",
+        "缓和/包容",
+        "强迫/命令",
+        "合作/解决问题"
+      ],
+      "answer": "合作/解决问题",
+      "explanation": "妥协是“双输”（各退一步），强迫是“赢-输”，缓和治标不治本，只有“合作/解决问题”能综合多方视角达成双赢。"
+    },
+    {
+      "id": "rk_03_09",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "风险应对策略",
+      "is2026": false,
+      "question": "某项目为了防范核心云主机意外宕机导致的巨额赔付，项目部向保险公司购买了高额网络安全责任险。这种风险应对策略属于？",
+      "options": [
+        "规避",
+        "转移",
+        "减轻",
+        "开拓"
+      ],
+      "answer": "转移",
+      "explanation": "买保险、外包给专业供应商、签固定总价合同都属于将威胁的财务后果转嫁给第三方，即“转移（Transfer）”。"
+    },
+    {
+      "id": "rk_03_10",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "风险储备",
+      "is2026": false,
+      "question": "项目执行中突发此前从未预料到的监管新规导致接口重构，属于“未知-未知”风险，应申请动用哪类资金？",
+      "options": [
+        "应急储备，由项目经理直接批准动用",
+        "管理储备，需通过整体变更控制流程审批动用",
+        "应急储备，需经 CCB 审批动用",
+        "沉没成本，直接计入预算"
+      ],
+      "answer": "管理储备，需通过整体变更控制流程审批动用",
+      "explanation": "应急储备应对已知-未知风险（在成本基准内，PM可动用）；管理储备应对未知-未知风险（在成本基准外，须审批动用）。"
+    },
+    {
+      "id": "rk_03_11",
+      "moduleId": "m3_ten_areas",
+      "type": "choice",
+      "category": "质量管理过程",
+      "is2026": false,
+      "question": "在项目质量管理中，“管理质量”和“控制质量”分别属于哪两个过程组？",
+      "options": [
+        "规划过程组、监控过程组",
+        "执行过程组、监控过程组",
+        "监控过程组、执行过程组",
+        "执行过程组、收尾过程组"
+      ],
+      "answer": "执行过程组、监控过程组",
+      "explanation": "管理质量（原QA，查过程）属于执行过程组；控制质量（QC，查产品）属于监控过程组。"
+    },
+    {
+      "id": "rk_03_12",
+      "moduleId": "m3_ten_areas",
+      "type": "judge",
+      "category": "资源控制",
+      "is2026": false,
+      "question": "判断：项目资源管理中的“控制资源”过程，既管理实物资源（设备、材料）也负责绩效考核与管理项目团队成员。",
+      "answer": "错误",
+      "explanation": "超级高频陷阱！“控制资源”仅针对实物资源（确保实物资源按计划分配和释放）；管理项目团队成员由执行过程组的“管理团队”负责。"
+    },
+    {
+      "id": "rk_04_01",
+      "moduleId": "m4_perf_high",
+      "type": "choice",
+      "category": "度量陷阱",
+      "is2026": true,
+      "question": "某研发团队为了提高考核中的“缺陷关闭数量”，开发人员故意把一个大缺陷拆分成十个微不足道的小缺陷分别建单关闭。这属于度量绩效域中的？",
+      "options": [
+        "霍桑效应",
+        "虚荣指标",
+        "误用度量指标",
+        "确认偏误"
+      ],
+      "answer": "误用度量指标",
+      "explanation": "为了迎合指标而故意钻空子操纵数据属于“误用度量指标”。霍桑效应指因被观察而自然改变行为；虚荣指标指好看但无决策价值的指标。"
+    },
+    {
+      "id": "rk_04_02",
+      "moduleId": "m4_perf_high",
+      "type": "choice",
+      "category": "项目组合",
+      "is2026": false,
+      "question": "关于项目、项目集与项目组合管理的区别，以下说法正确的是？",
+      "options": [
+        "项目组合中的各个项目之间必须具有高度的业务依赖关系",
+        "项目集管理必须包含组织的日常持续运营活动",
+        "项目组合管理可同时包含项目、项目集以及持续运营工作",
+        "项目集管理只关注成本最小化，不关注收益实现"
+      ],
+      "answer": "项目组合管理可同时包含项目、项目集以及持续运营工作",
+      "explanation": "项目组合服务于组织战略，其组件不一定相关，且可以包含持续运营；项目集要求组件高度相关以获取协同收益，不含运营。"
+    },
+    {
+      "id": "rk_04_03",
+      "moduleId": "m4_perf_high",
+      "type": "choice",
+      "category": "PMO类型",
+      "is2026": false,
+      "question": "某集团 PMO 不仅提供模板和培训，还强制要求各项目遵循统一治理框架、使用指定项目管理工具并接受定期合规审计，但不直接指派项目经理。该 PMO 属于？",
+      "options": [
+        "支持型 PMO",
+        "控制型 PMO",
+        "指令型 PMO",
+        "战略型 PMO"
+      ],
+      "answer": "控制型 PMO",
+      "explanation": "支持型（顾问，低控制）；控制型（要求合规与审计，中控制）；指令型（直接指派和管理项目经理，高控制）。"
+    },
+    {
+      "id": "rk_04_04",
+      "moduleId": "m4_perf_high",
+      "type": "choice",
+      "category": "团队绩效域",
+      "is2026": false,
+      "question": "在敏捷和混合型项目团队管理中，项目经理扮演“为团队扫清障碍、提供服务赋能、激发团队自组织潜能”的角色，这种领导风格称为？",
+      "options": [
+        "指令式领导",
+        "仆人式领导",
+        "放任式领导",
+        "交易型领导"
+      ],
+      "answer": "仆人式领导",
+      "explanation": "第4版教材团队绩效域重点强调“仆人式领导（Servant Leadership）”，核心是服务团队、消除障碍、赋能成长。"
+    },
+    {
+      "id": "rk_04_05",
+      "moduleId": "m4_perf_high",
+      "type": "choice",
+      "category": "组织绩效考核",
+      "is2026": false,
+      "question": "平衡计分卡（BSC）从四个维度全面评估组织战略绩效，除了财务、客户和内部业务流程外，第四个维度是？",
+      "options": [
+        "风险合规",
+        "学习与成长",
+        "市场占有率",
+        "供应链协同"
+      ],
+      "answer": "学习与成长",
+      "explanation": "平衡计分卡（BSC）经典四维度：财务、客户、内部业务流程、学习与成长。"
+    },
+    {
+      "id": "rk_04_06",
+      "moduleId": "m4_perf_high",
+      "type": "choice",
+      "category": "知识管理SECI",
+      "is2026": false,
+      "question": "在知识管理的 SECI 模型中，资深架构师将自己脑海中的实战调优心得编写成标准技术文档和操作手册，这一转化过程属于？",
+      "options": [
+        "社会化（隐→隐）",
+        "外化（隐→显）",
+        "组合化（显→显）",
+        "内化（显→隐）"
+      ],
+      "answer": "外化（隐→显）",
+      "explanation": "SECI四转化：社会化（师徒言传身教，隐→隐）、外化（写文档画图，隐→显）、组合化（整理知识库，显→显）、内化（做中学内化吸收，显→隐）。"
+    },
+    {
+      "id": "rk_04_07",
+      "moduleId": "m4_perf_high",
+      "type": "choice",
+      "category": "领先vs滞后指标",
+      "is2026": true,
+      "question": "在度量绩效域中，下列哪一项属于可以提前预警未来质量趋势的“领先指标（前导指标）”？",
+      "options": [
+        "项目上线后的最终客户投诉总数",
+        "项目结项后的最终成本超支金额",
+        "开发阶段的单元测试覆盖率与需求变更速率",
+        "年度生产环境严重宕机事故次数"
+      ],
+      "answer": "开发阶段的单元测试覆盖率与需求变更速率",
+      "explanation": "领先指标反映当下苗头、可提前干预风险；其他三项均为事后统计结果的“滞后指标”。"
+    },
+    {
+      "id": "rk_04_08",
+      "moduleId": "m4_perf_high",
+      "type": "judge",
+      "category": "业务流程管理",
+      "is2026": false,
+      "question": "判断：业务流程重组（BPR）强调渐进式微调、风险极低，而业务流程改进（BPI）强调推倒重来、彻底性再设计。",
+      "answer": "错误",
+      "explanation": "说反了！BPR（业务流程重组）才是根本性重新思考、彻底性再设计（风险大）；BPI（业务流程改进）才是渐进式持续优化（风险小）。"
+    },
+    {
+      "id": "rk_05_01",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "挣值EVM",
+      "is2026": true,
+      "isCalc": true,
+      "question": "某项目总预算 BAC=100万元。第5月末检查：PV=50万，EV=40万，AC=50万。若当前偏差属于【典型偏差】（保持当前效率趋势不变），则完工估算 EAC 为？",
+      "options": [
+        "110万元",
+        "120万元",
+        "125万元",
+        "150万元"
+      ],
+      "answer": "125万元",
+      "explanation": "CPI = EV / AC = 40 / 50 = 0.8；典型偏差公式：EAC = BAC / CPI = 100 / 0.8 = 125万元。"
+    },
+    {
+      "id": "rk_05_02",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "挣值EVM",
+      "is2026": false,
+      "isCalc": true,
+      "question": "接上题（BAC=100万，EV=40万，AC=50万），若项目部采取有效纠偏措施，后续按原计划效率执行（【非典型偏差】），则完工估算 EAC 为？",
+      "options": [
+        "100万元",
+        "110万元",
+        "120万元",
+        "125万元"
+      ],
+      "answer": "110万元",
+      "explanation": "非典型偏差公式：EAC = AC + (BAC - EV) = 50 + (100 - 40) = 110万元。"
+    },
+    {
+      "id": "rk_05_03",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "挣值绩效判读",
+      "is2026": false,
+      "isCalc": true,
+      "question": "某项目当前检查结果为：CPI = 1.15，SPI = 0.85。据此可判断该项目当前的绩效状态是？",
+      "options": [
+        "成本超支、进度超前",
+        "成本节约、进度落后",
+        "成本超支、进度落后",
+        "成本节约、进度超前"
+      ],
+      "answer": "成本节约、进度落后",
+      "explanation": "CPI > 1 表示成本节约（干活省钱）；SPI < 1 表示进度落后（干活慢了）。"
+    },
+    {
+      "id": "rk_05_04",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "2026案例EMV",
+      "is2026": true,
+      "isCalc": true,
+      "question": "某AI系统识别出两项风险：R1概率30%、损失100万；R2概率20%、损失150万。若不采取任何应对方案，项目的总期望风险成本（EMV）是多少？",
+      "options": [
+        "50万元",
+        "60万元",
+        "75万元",
+        "250万元"
+      ],
+      "answer": "60万元",
+      "explanation": "2026年5月案例计算真题原型！EMV = 30%×100 + 20%×150 = 30 + 30 = 60万元。"
+    },
+    {
+      "id": "rk_05_05",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "2026案例EMV",
+      "is2026": true,
+      "isCalc": true,
+      "question": "接上题（原风险R1:30%×100万, R2:20%×150万）。方案A投入25万使R1损失降为40万、R2损失降为50万（概率不变）；方案B投入18万（含应急费）使R1、R2概率均降为10%（损失不变）。最优方案及其总期望成本为？",
+      "options": [
+        "方案A更优，总期望成本47万元",
+        "方案B更优，总期望成本43万元",
+        "两方案相等，均为45万元",
+        "不采取方案更优，总期望成本60万元"
+      ],
+      "answer": "方案B更优，总期望成本43万元",
+      "explanation": "方案A = 25 + 30%×40 + 20%×50 = 25 + 12 + 10 = 47万；方案B = 18 + 10%×100 + 10%×150 = 18 + 10 + 15 = 43万。43 < 47 < 60，优选方案B！"
+    },
+    {
+      "id": "rk_05_06",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "三点估算PERT",
+      "is2026": false,
+      "isCalc": true,
+      "question": "某关键活动乐观工期 O=8天，最可能工期 M=11天，悲观工期 P=20天。按三点估算（PERT），该活动期望工期和标准差分别是？",
+      "options": [
+        "期望12天，标准差2天",
+        "期望13天，标准差2天",
+        "期望12天，标准差3天",
+        "期望11天，标准差2天"
+      ],
+      "answer": "期望12天，标准差2天",
+      "explanation": "tE = (8 + 4×11 + 20) / 6 = 72 / 6 = 12天；标准差 σ = (20 - 8) / 6 = 2天。"
+    },
+    {
+      "id": "rk_05_07",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "PERT概率",
+      "is2026": false,
+      "isCalc": true,
+      "question": "接上题（期望工期 tE=12天，标准差 σ=2天），该活动在 14天以内（含14天）完成的概率大约是多少？",
+      "options": [
+        "68.26%",
+        "84.13%",
+        "95.46%",
+        "97.73%"
+      ],
+      "answer": "84.13%",
+      "explanation": "14天 = tE + 1σ。正态分布对称：小于等于均值(12天)占50%，(12, 14]占68.26%/2 = 34.13%，合计 50% + 34.13% = 84.13%。"
+    },
+    {
+      "id": "rk_05_08",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "后悔值决策法",
+      "is2026": true,
+      "isCalc": true,
+      "question": "收益表（万元）：畅销/一般/滞销状态下，甲方案收益为(80, 40, -10)，乙方案为(60, 50, 20)。用“后悔值决策法”应选择哪个方案？",
+      "options": [
+        "选甲方案（最大后悔值20）",
+        "选乙方案（最大后悔值20）",
+        "选甲方案（最大后悔值30）",
+        "两方案最大后悔值相同"
+      ],
+      "answer": "选乙方案（最大后悔值20）",
+      "explanation": "2026年5月综合知识考点！各列最大值(80, 50, 20) → 甲后悔值(0, 10, 30)最大30；乙后悔值(20, 0, 0)最大20 → 在最大后悔值中选最小，故选乙方案！"
+    },
+    {
+      "id": "rk_05_09",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "网络图时差",
+      "is2026": false,
+      "isCalc": true,
+      "question": "某活动最早开始 ES=4，持续时间 D=5，最晚完成 LF=13，其唯一紧后活动的最早开始 ES=11。该活动的总时差（TF）和自由时差（FF）分别是？",
+      "options": [
+        "TF=4，FF=2",
+        "TF=2，FF=4",
+        "TF=4，FF=4",
+        "TF=3，FF=2"
+      ],
+      "answer": "TF=4，FF=2",
+      "explanation": "EF = ES + D = 4 + 5 = 9；总时差 TF = LF - EF = 13 - 9 = 4；自由时差 FF = 紧后ES - EF = 11 - 9 = 2。"
+    },
+    {
+      "id": "rk_05_10",
+      "moduleId": "m5_calc_or",
+      "type": "choice",
+      "category": "图论运筹学",
+      "is2026": false,
+      "question": "要铺设光缆把 7 个园区节点全部连通，要求铺设光缆的总长度最短且不能形成多余回路，应采用运筹学中的哪类模型求解？",
+      "options": [
+        "最短路径模型",
+        "最小生成树（MST）",
+        "最大流量模型",
+        "指派问题（匈牙利法）"
+      ],
+      "answer": "最小生成树（MST）",
+      "explanation": "连通所有 N 个节点且总权值最小（选 N-1 条边不成环）属于最小生成树问题（常用 Kruskal 或 Prim 算法）。"
+    },
+    {
+      "id": "rk_06_01",
+      "moduleId": "m6_law_std",
+      "type": "choice",
+      "category": "政府采购法",
+      "is2026": false,
+      "question": "依据《政府采购法》，因必须保证原有采购项目一致性或服务配套要求，需要继续从原供应商处添购的，采用单一来源采购时添购资金总额不得超过原合同金额的？",
+      "options": [
+        "5%",
+        "10%",
+        "15%",
+        "20%"
+      ],
+      "answer": "10%",
+      "explanation": "超高频数字记忆点：单一来源添购资金总额不超过原合同采购金额的 10%。"
+    },
+    {
+      "id": "rk_06_02",
+      "moduleId": "m6_law_std",
+      "type": "choice",
+      "category": "招标投标法",
+      "is2026": false,
+      "question": "依据《招标投标法实施条例》，招标人收取的投标保证金和履约保证金，最高分别不得超过项目估算价/中标合同金额的？",
+      "options": [
+        "2% 和 10%",
+        "5% 和 10%",
+        "2% 和 5%",
+        "10% 和 20%"
+      ],
+      "answer": "2% 和 10%",
+      "explanation": "投标保证金上限 2%，履约保证金上限 10%，绝对不要记反！"
+    },
+    {
+      "id": "rk_06_03",
+      "moduleId": "m6_law_std",
+      "type": "choice",
+      "category": "著作权归属",
+      "is2026": false,
+      "question": "甲单位委托乙科技公司开发一套数据治理软件，双方在合同中【未约定】软件著作权归属。交付后，该软件的著作权依法归谁所有？",
+      "options": [
+        "甲单位",
+        "乙科技公司",
+        "甲乙双方共同所有",
+        "国家版权部门"
+      ],
+      "answer": "乙科技公司",
+      "explanation": "委托开发软件：有约定按约定；无书面约定或约定不明的，著作权归受托人（实际开发方乙公司）享有！"
+    },
+    {
+      "id": "rk_06_04",
+      "moduleId": "m6_law_std",
+      "type": "choice",
+      "category": "专利保护期",
+      "is2026": false,
+      "question": "根据我国现行《专利法》，发明专利、实用新型专利、外观设计专利的保护期限（自申请日起）依次为？",
+      "options": [
+        "20年、10年、10年",
+        "20年、10年、15年",
+        "20年、15年、10年",
+        "50年、20年、15年"
+      ],
+      "answer": "20年、10年、15年",
+      "explanation": "新《专利法》已将外观设计专利保护期由10年延长至15年，发明20年、实用新型10年。"
+    },
+    {
+      "id": "rk_06_05",
+      "moduleId": "m6_law_std",
+      "type": "choice",
+      "category": "数据安全法",
+      "is2026": true,
+      "question": "《数据安全法》明确建立数据分类分级保护制度，对关系国家安全、国民经济命脉、重要民生、重大公共利益等实行更加严格管理制度的数据称为？",
+      "options": [
+        "敏感数据",
+        "重要数据",
+        "国家核心数据",
+        "商业秘密数据"
+      ],
+      "answer": "国家核心数据",
+      "explanation": "《数据安全法》分为一般数据、重要数据和“国家核心数据”，后者实行更加严格的管理制度。"
+    },
+    {
+      "id": "rk_06_06",
+      "moduleId": "m6_law_std",
+      "type": "choice",
+      "category": "招标期限",
+      "is2026": false,
+      "question": "依法必须进行招标的项目，自招标文件开始发出之日起至投标人提交投标文件截止之日止，最短不得少于（ ）日；中标通知书发出后应在（ ）日内订立书面合同。",
+      "options": [
+        "15日、20日",
+        "20日、30日",
+        "15日、30日",
+        "20日、15日"
+      ],
+      "answer": "20日、30日",
+      "explanation": "三个核心招投标天数：发标至截止 ≥20日；澄清修改 ≥15日前；中标后签合同 ≤30日内。"
+    },
+    {
+      "id": "rk_06_07",
+      "moduleId": "m6_law_std",
+      "type": "choice",
+      "category": "AI安全合规",
+      "is2026": true,
+      "question": "依据我国《生成式人工智能服务管理暂行办法》，向公众提供生成式AI服务时，以下哪项合规要求是正确的？",
+      "options": [
+        "可直接爬取全网未经授权的付费版权书籍用于商用微调",
+        "应对图片、视频等生成内容进行显著标识，并按规定履行算法备案与安全评估",
+        "模型产生错误幻觉属于技术免责范围，服务商无需任何治理措施",
+        "只要部署在本地即可跳过个人信息保护合规审查"
+      ],
+      "answer": "应对图片、视频等生成内容进行显著标识，并按规定履行算法备案与安全评估",
+      "explanation": "2026年5月第二批AI安全论文核心法规背景：必须使用合法数据来源、对生成内容显著标识、履行安全评估与算法备案。"
+    },
+    {
+      "id": "rk_06_08",
+      "moduleId": "m6_law_std",
+      "type": "judge",
+      "category": "个人信息保护法",
+      "is2026": true,
+      "question": "判断：依据《个人信息保护法》，处理生物识别、医疗健康、金融账户以及不满14周岁未成年人信息等敏感个人信息时，必须取得个人的“单独同意”。",
+      "answer": "正确",
+      "explanation": "《个人信息保护法》明确规定处理敏感个人信息应当取得个人的单独同意，并告知处理的必要性及对个人权益的影响。"
+    },
+    {
+      "id": "rk_07_01",
+      "moduleId": "m7_case_2026",
+      "type": "judge",
+      "category": "2026采购案例",
+      "is2026": true,
+      "question": "判断（2026案例真题改编）：项目中途原供应商违约需要更换新供应商时，项目经理应先提交变更申请并等CCB批准后，再去调研和评估替代供应商方案。",
+      "answer": "错误",
+      "explanation": "顺序颠倒！应先调研评估替代供应商方案及其对进度、成本、质量的影响，再将评估结论与替代方案一并附在变更请求中提交 CCB 审批。"
+    },
+    {
+      "id": "rk_07_02",
+      "moduleId": "m7_case_2026",
+      "type": "choice",
+      "category": "2026采购案例",
+      "is2026": true,
+      "question": "在2026年某大额采购案例中，原供应商因芯片涨价违约，王经理未经比价直接签了溢价合同，且在周报中隐瞒了真实成本超支。以下哪项【不属于】王经理的主要问题？",
+      "options": [
+        "更换供应商未执行规范的供方选择标准与多方比价",
+        "重大成本变更未走整体变更控制流程报 CCB 审批",
+        "沟通不透明，未如实汇报真实的工作绩效信息",
+        "未亲自编写底层芯片驱动程序代码"
+      ],
+      "answer": "未亲自编写底层芯片驱动程序代码",
+      "explanation": "项目经理的核心职责是统筹管理而非亲自编写底层代码；其余三项均为采购、变更、沟通管理的典型违规坑点。"
+    },
+    {
+      "id": "rk_07_03",
+      "moduleId": "m7_case_2026",
+      "type": "choice",
+      "category": "2026安全度量",
+      "is2026": true,
+      "question": "在为 AI 平台设计“敏感数据脱敏覆盖率”这一安全度量指标时，以下哪项计算公式最规范准确？",
+      "options": [
+        "已脱敏的敏感数据字段数 ÷ 识别出的敏感数据字段总数 × 100%",
+        "总数据字段数 ÷ 已脱敏字段数 × 100%",
+        "安全漏洞总数 ÷ 脱敏工具成本 × 100%",
+        "已删除的数据记录数 ÷ 数据库总表数 × 100%"
+      ],
+      "answer": "已脱敏的敏感数据字段数 ÷ 识别出的敏感数据字段总数 × 100%",
+      "explanation": "2026年5月案例新题型！度量指标公式必须分子分母口径一致、可量化、直接反映安全控制覆盖度。"
+    },
+    {
+      "id": "rk_07_04",
+      "moduleId": "m7_case_2026",
+      "type": "judge",
+      "category": "案例找错高频",
+      "is2026": false,
+      "question": "判断：为了节省人力成本，项目经理安排核心开发组长兼任本项目的质量保证（QA）负责人，负责审核团队代码并出具质量审计报告。",
+      "answer": "错误",
+      "explanation": "案例分析高频找错点！QA（管理质量）必须保持独立性，不能由项目核心开发人员兼任，否则既当运动员又当裁判员，导致质量审计流于形式。"
+    },
+    {
+      "id": "rk_07_05",
+      "moduleId": "m7_case_2026",
+      "type": "choice",
+      "category": "案例找错高频",
+      "is2026": false,
+      "question": "某项目执行到中期，客户代表在茶水间口头要求增加一个导出报表功能，开发人员觉得很简单便直接加班做完上线了。该事件违背了哪项核心管理原则？",
+      "options": [
+        "违背了整体变更控制流程，属于典型的范围蔓延/未受控变更",
+        "属于积极响应客户的优秀敏捷实践，值得表扬",
+        "属于正常的缺陷补救，无需登记",
+        "仅影响干系人满意度，不影响范围基准"
+      ],
+      "answer": "违背了整体变更控制流程，属于典型的范围蔓延/未受控变更",
+      "explanation": "口头提需求、未经书面申请、影响评估和CCB审批就私自改代码，属于严重的范围蔓延与变更失控。"
+    },
+    {
+      "id": "rk_07_06",
+      "moduleId": "m7_case_2026",
+      "type": "judge",
+      "category": "案例进度压缩",
+      "is2026": false,
+      "question": "判断：当项目进度滞后时，项目经理采取“快速跟进”将原本串行的设计与编码改为并行，这种做法不会增加任何返工风险，只会增加少量人工费用。",
+      "answer": "错误",
+      "explanation": "快速跟进（串改并）最大的代价就是大幅增加返工风险和质量隐患；直接增加人工/资源费用的是“赶工”。"
+    },
+    {
+      "id": "rk_08_01",
+      "moduleId": "m8_paper_2026",
+      "type": "choice",
+      "category": "2026论文拆解",
+      "is2026": true,
+      "question": "在 2026年5月第一批论文《论信息系统项目质量管理（数据资源开发利用）》中，以下哪项【最适合】作为评价数据准确性的量化指标？",
+      "options": [
+        "数据记录准确率 = 内容准确无误记录数 ÷ 抽样总记录数 × 100%",
+        "团队每日加班小时数 ÷ 团队总人数",
+        "服务器机房占地面积 ÷ 机柜总数",
+        "项目例会召开总次数 ÷ 项目总月数"
+      ],
+      "answer": "数据记录准确率 = 内容准确无误记录数 ÷ 抽样总记录数 × 100%",
+      "explanation": "2026第一批论文直接要求结合国标写出3个数据准确性指标及公式：数据记录准确率、值域合规率、权威源比对一致率。"
+    },
+    {
+      "id": "rk_08_02",
+      "moduleId": "m8_paper_2026",
+      "type": "choice",
+      "category": "2026论文拆解",
+      "is2026": true,
+      "question": "在 2026年5月第二批论文《论AI时代的安全管理和风险管理》中，针对“大模型幻觉导致错误业务决策”的风险，以下哪项应对措施最具专业度？",
+      "options": [
+        "完全放任模型自由生成，事后靠人工道歉",
+        "采用减轻策略：引入RAG检索增强绑定权威知识库溯源，并在高风险决策环节增加人工复核兜底",
+        "把模型全部关掉改回纸质手工办公",
+        "仅在用户协议里写免责声明而不做任何技术防护"
+      ],
+      "answer": "采用减轻策略：引入RAG检索增强绑定权威知识库溯源，并在高风险决策环节增加人工复核兜底",
+      "explanation": "写AI风险论文必须给出“风险应对策略（规避/减轻/转移）+ 具体技术与管理落地措施（RAG溯源、脱敏网关、安全护栏、红队评测）”。"
+    },
+    {
+      "id": "rk_08_03",
+      "moduleId": "m8_paper_2026",
+      "type": "choice",
+      "category": "论文高分策略",
+      "is2026": true,
+      "question": "关于第4版教材背景下的软考高项机考论文写作，下列哪项做法最容易导致【不及格】？",
+      "options": [
+        "交代清晰的项目投资额、工期、技术架构与个人真实职责",
+        "在正文论述中结合项目实例穿插“干系人/度量/交付绩效域”理念",
+        "通篇背诵默写教材ITTO名词定义，忽视题干指定的行业小问与计算指标",
+        "结尾用具体量化成效收尾，并客观反思项目中的1~2点不足"
+      ],
+      "answer": "通篇背诵默写教材ITTO名词定义，忽视题干指定的行业小问与计算指标",
+      "explanation": "近年阅卷严打“万能模板”和纯抄ITTO，漏答题干指定的子问题（如国标指标、AI风险条目）会直接扣分导致挂科。"
+    },
+    {
+      "id": "rk_08_04",
+      "moduleId": "m8_paper_2026",
+      "type": "judge",
+      "category": "论文结构规范",
+      "is2026": false,
+      "question": "判断：软考高项机考论文正文大约需要 2300~2600 字，为显完美，项目结尾应该只写“项目取得圆满成功、没有任何缺点和遗憾”。",
+      "answer": "错误",
+      "explanation": "真实的大型信息系统项目不可能零瑕疵。结尾客观总结1~2点真实不足及后续改进思路（如跨部门数据标准初期协调耗时较长），反而极大增强论文真实感、赢得阅卷老师好感！"
+    }
+  ],
+  "compareCards": {
+    "categories": [
+      {
+        "id": "all",
+        "name": "全部20组"
+      },
+      {
+        "id": "it",
+        "name": "IT与治理"
+      },
+      {
+        "id": "core",
+        "name": "范围/进度/成本"
+      },
+      {
+        "id": "qhr",
+        "name": "质量/资源/沟通"
+      },
+      {
+        "id": "high",
+        "name": "风险/采购/高阶"
+      }
+    ],
+    "cards": [
+      {
+        "id": "cmp_01",
+        "cat": "it",
+        "title": "IT治理 vs IT管理",
+        "leftTitle": "IT治理 (Governance)",
+        "leftPoints": [
+          "董事会/最高管理层负责",
+          "核心活动：评估、指导、监督 (EDM)",
+          "确保IT战略与业务战略对齐"
+        ],
+        "rightTitle": "IT管理 (Management)",
+        "rightPoints": [
+          "执行管理层/CIO负责",
+          "核心活动：规划、构建、运行、监控 (PBRM)",
+          "落实具体IT项目与日常运维交付"
+        ],
+        "mnemonic": "治理做正确的事（定方向）；管理正确地做事（抓执行）"
+      },
+      {
+        "id": "cmp_02",
+        "cat": "it",
+        "title": "信息化 vs 数字化转型",
+        "leftTitle": "信息化",
+        "leftPoints": [
+          "侧重业务线上化、流程自动化",
+          "核心目标：提效降本、替代手工",
+          "本质是工具和系统升级"
+        ],
+        "rightTitle": "数字化转型",
+        "rightPoints": [
+          "以数据为核心生产要素驱动",
+          "重塑商业模式、组织架构与生态",
+          "本质是业务与技术深度融合创新"
+        ],
+        "mnemonic": "信息化是上系统提效率；数字化是数据重构商业模式"
+      },
+      {
+        "id": "cmp_03",
+        "cat": "it",
+        "title": "DCMM vs CMMI（第3级名称）",
+        "leftTitle": "DCMM（数据管理成熟度）",
+        "leftPoints": [
+          "国标 GB/T 36073，共5级8大能力域",
+          "第2级：受管理级",
+          "第3级：稳健级（组织级统一标准）★"
+        ],
+        "rightTitle": "CMMI（软件过程成熟度）",
+        "rightPoints": [
+          "评估软件研发过程改进能力，共5级",
+          "第2级：已管理级",
+          "第3级：已定义级（组织级标准过程）★"
+        ],
+        "mnemonic": "数据管理要稳健（DCMM），软件过程已定义（CMMI）"
+      },
+      {
+        "id": "cmp_04",
+        "cat": "it",
+        "title": "IaaS / PaaS vs SaaS",
+        "leftTitle": "IaaS & PaaS",
+        "leftPoints": [
+          "IaaS：租云主机、存储、网络（基础设施）",
+          "PaaS：租开发运行平台、中间件、数据库",
+          "面向运维与软件开发者"
+        ],
+        "rightTitle": "SaaS（软件即服务）",
+        "rightPoints": [
+          "直接通过浏览器使用成品应用软件",
+          "无需关心底层服务器与代码部署",
+          "如在线OA、钉钉、云邮箱"
+        ],
+        "mnemonic": "I管机房硬件，P管开发平台，S打开直接用软件"
+      },
+      {
+        "id": "cmp_05",
+        "cat": "it",
+        "title": "事业环境因素(EEF) vs 组织过程资产(OPA)",
+        "leftTitle": "事业环境因素 (EEF)",
+        "leftPoints": [
+          "团队无法直接控制的客观内外部条件",
+          "市场环境、法律法规、企业文化、现有设施",
+          "项目团队只能遵守或适应"
+        ],
+        "rightTitle": "组织过程资产 (OPA)",
+        "rightPoints": [
+          "组织沉淀的可直接复用的经验财富",
+          "模板、流程指南、历史数据、经验教训登记册",
+          "项目收尾时需归档更新 OPA"
+        ],
+        "mnemonic": "EEF是外部约束只能适应；OPA是内部宝库直接复用"
+      },
+      {
+        "id": "cmp_06",
+        "cat": "core",
+        "title": "确认范围 vs 控制质量（先后顺序！）",
+        "leftTitle": "控制质量 (QC)",
+        "leftPoints": [
+          "项目团队内部执行的核实检查",
+          "关注可交付成果的“正确性”（有无Bug）",
+          "输出：核实的可交付成果（先做！）"
+        ],
+        "rightTitle": "确认范围",
+        "rightPoints": [
+          "客户或发起人参与的正式验收过程",
+          "关注可交付成果的“可接受性”（认不认可）",
+          "输出：验收的可交付成果（后做！）"
+        ],
+        "mnemonic": "先控制质量（内部查对不对），后确认范围（客户签字认不认）"
+      },
+      {
+        "id": "cmp_07",
+        "cat": "core",
+        "title": "镀金 vs 范围蔓延",
+        "leftTitle": "镀金 (Gold Plating)",
+        "leftPoints": [
+          "项目团队未经批准擅自给客户多加功能",
+          "自以为讨好客户，实则增加成本和质量风险",
+          "属于严禁行为"
+        ],
+        "rightTitle": "范围蔓延 (Scope Creep)",
+        "leftPointsFallback": "",
+        "rightPoints": [
+          "客户/干系人不断追加需求但未走变更控制",
+          "未同步调整时间、成本和资源",
+          "导致项目范围失控"
+        ],
+        "mnemonic": "镀金是自己主动乱加；蔓延是客户需求没控住（两者皆严禁）"
+      },
+      {
+        "id": "cmp_08",
+        "cat": "core",
+        "title": "总时差 (TF) vs 自由时差 (FF)",
+        "leftTitle": "总时差 (Total Float)",
+        "leftPoints": [
+          "不延误项目总工期前提下可推迟的时间",
+          "公式：TF = LS - ES = LF - EF",
+          "关键路径上所有活动 TF = 0"
+        ],
+        "rightTitle": "自由时差 (Free Float)",
+        "rightPoints": [
+          "不延误任何紧后活动最早开始(ES)的时间",
+          "公式：FF = min(紧后ES) - EF",
+          "恒满足 FF ≤ TF"
+        ],
+        "mnemonic": "总时差看总工期，自由时差看紧后活动，必有 FF ≤ TF"
+      },
+      {
+        "id": "cmp_09",
+        "cat": "core",
+        "title": "赶工 vs 快速跟进（进度压缩）",
+        "leftTitle": "赶工 (Crashing)",
+        "leftPoints": [
+          "增加资源、加班、付费加速关键路径活动",
+          "不改变活动之间的原有逻辑依赖",
+          "缺点：必然增加成本"
+        ],
+        "rightTitle": "快速跟进 (Fast Tracking)",
+        "rightPoints": [
+          "将原本按顺序进行的活动改为并行/重叠",
+          "仅适用于可通过重叠压缩的活动",
+          "缺点：大幅增加返工与质量风险"
+        ],
+        "mnemonic": "赶工费钱（选单位赶工费最低）；快速跟进费风险（易返工）"
+      },
+      {
+        "id": "cmp_10",
+        "cat": "core",
+        "title": "非典型偏差 vs 典型偏差 (EAC)",
+        "leftTitle": "非典型偏差",
+        "leftPoints": [
+          "已采取纠偏措施，今后按原计划效率执行",
+          "当前偏差不会在未来继续发生",
+          "公式：EAC = AC + (BAC - EV)"
+        ],
+        "rightTitle": "典型偏差",
+        "rightPoints": [
+          "未采取有效纠偏，按当前 CPI 趋势延续",
+          "以后每花1元仍保持当前效率",
+          "公式：EAC = BAC / CPI"
+        ],
+        "mnemonic": "纠偏不再发生用非典型；保持当前趋势用典型（除以CPI）"
+      },
+      {
+        "id": "cmp_11",
+        "cat": "qhr",
+        "title": "管理质量 (QA) vs 控制质量 (QC)",
+        "leftTitle": "管理质量（执行过程组）",
+        "leftPoints": [
+          "面向过程和体系（如质量审计、过程分析）",
+          "目的是预防缺陷、增强达标信心",
+          "由独立QA及全员参与"
+        ],
+        "rightTitle": "控制质量（监控过程组）",
+        "rightPoints": [
+          "面向具体可交付成果（如测试、检查）",
+          "目的是发现并剔除产品缺陷",
+          "输出核实的可交付成果"
+        ],
+        "mnemonic": "管理质量在执行（保过程防错）；控制质量在监控（查产品挑错）"
+      },
+      {
+        "id": "cmp_12",
+        "cat": "qhr",
+        "title": "一致性成本 vs 非一致性成本",
+        "leftTitle": "一致性成本（花钱防出错）",
+        "leftPoints": [
+          "预防成本：培训、流程文档、设备维护",
+          "评估成本：测试、检查、破坏性试验损失",
+          "项目期间主动投入，越早投越省钱"
+        ],
+        "rightTitle": "非一致性成本（出错后补救）",
+        "rightPoints": [
+          "内部失败成本：项目内发现的返工、废品",
+          "外部失败成本：客户发现的保修、索赔、商誉损失",
+          "质量差导致的惨重代价"
+        ],
+        "mnemonic": "一致性=预防+评估（防错）；非一致性=内外失败（赔钱）"
+      },
+      {
+        "id": "cmp_13",
+        "cat": "qhr",
+        "title": "资源平衡 vs 资源平滑",
+        "leftTitle": "资源平衡 (Leveling)",
+        "leftPoints": [
+          "解决资源过度分配、关键资源短缺冲突",
+          "根据资源制约调整开始与结束日期",
+          "往往会改变关键路径（导致工期延长）★"
+        ],
+        "rightTitle": "资源平滑 (Smoothing)",
+        "rightPoints": [
+          "仅在活动的自由/总浮动时间内微调",
+          "用于抚平资源需求高峰，使分配更均匀",
+          "绝不会改变关键路径和总工期★"
+        ],
+        "mnemonic": "平衡动关键路径常延期；平滑只在时差内微调不延期"
+      },
+      {
+        "id": "cmp_14",
+        "cat": "qhr",
+        "title": "纠正/预防措施 vs 缺陷补救",
+        "leftTitle": "纠正措施 & 预防措施",
+        "leftPoints": [
+          "均面向“未来的项目执行绩效”",
+          "纠正：已偏离计划，重新拉回正轨",
+          "预防：尚未偏离，提前防范潜在偏差"
+        ],
+        "rightTitle": "缺陷补救（2026真题考点）",
+        "rightPoints": [
+          "专门面向“不合格的产品或产品组件”",
+          "直接对发现的Bug、残次品进行修复返工",
+          "不直接等同于进度/成本绩效纠偏"
+        ],
+        "mnemonic": "纠偏预防管绩效；缺陷补救修Bug/次品"
+      },
+      {
+        "id": "cmp_15",
+        "cat": "qhr",
+        "title": "推式沟通 vs 拉式沟通 vs 交互式",
+        "leftTitle": "推式沟通 & 拉式沟通",
+        "leftPoints": [
+          "推式：发邮件/报告/备忘录（不保证读懂）",
+          "拉式：放内网/知识库（适合大量受众自取）",
+          "均为单向信息流转"
+        ],
+        "rightTitle": "交互式沟通",
+        "rightPoints": [
+          "多方实时双向交换信息（会议/电话/视频）",
+          "能即时确认共识、澄清误解",
+          "解决复杂冲突最高效的方法"
+        ],
+        "mnemonic": "交互双向最有效，推式单向发，拉式海量自己查"
+      },
+      {
+        "id": "cmp_16",
+        "cat": "high",
+        "title": "应急储备 vs 管理储备",
+        "leftTitle": "应急储备",
+        "leftPoints": [
+          "应对“已知-未知”风险（已识别但不知何时发生）",
+          "包含在成本基准之内",
+          "项目经理（PM）可直接按规则动用"
+        ],
+        "rightTitle": "管理储备",
+        "rightPoints": [
+          "应对“未知-未知”风险（完全未预料到的突发事件）",
+          "位于成本基准之外、项目总预算之内",
+          "必须走整体变更控制审批方可动用"
+        ],
+        "mnemonic": "应急基准内PM管；管理基准外要审批"
+      },
+      {
+        "id": "cmp_17",
+        "cat": "high",
+        "title": "总价合同 vs 成本补偿合同",
+        "leftTitle": "总价合同 (FFP/FPIF/FP-EPA)",
+        "leftPoints": [
+          "买方锁定预算，卖方承担主要成本风险",
+          "适用于需求清晰明确的项目",
+          "长周期价格波动大须用 FP-EPA（2026真题）"
+        ],
+        "rightTitle": "成本补偿合同 (CPFF/CPIF/CPAF)",
+        "rightPoints": [
+          "实报实销+费用，买方承担主要成本风险",
+          "适用于范围模糊、科研/AI探索性开发",
+          "卖方缺乏主动降本动力（需配激励条款）"
+        ],
+        "mnemonic": "总价卖方担风险，成本补偿买方担风险，涨价选FP-EPA"
+      },
+      {
+        "id": "cmp_18",
+        "cat": "high",
+        "title": "功能配置审计 (FCA) vs 物理配置审计 (PCA)",
+        "leftTitle": "功能配置审计 (FCA)",
+        "leftPoints": [
+          "验证配置项的实际功能与性能表现",
+          "核对是否满足需求与设计规格说明书",
+          "偏重内在功能达标"
+        ],
+        "rightTitle": "物理配置审计 (PCA)",
+        "rightPoints": [
+          "核对交付件实物、代码、文档清单与版本号",
+          "检查是否完整齐全、账实一致",
+          "偏重外在完整性核验"
+        ],
+        "mnemonic": "功能审计查“好不好用”；物理审计查“全不全、对不对账”"
+      },
+      {
+        "id": "cmp_19",
+        "cat": "high",
+        "title": "项目集 (Program) vs 项目组合 (Portfolio)",
+        "leftTitle": "项目集管理",
+        "leftPoints": [
+          "组件之间必须存在高度业务关联性",
+          "目标是获取单独管理无法获得的整体收益",
+          "不包含日常持续运营"
+        ],
+        "rightTitle": "项目组合管理",
+        "rightPoints": [
+          "组件不一定相关，但共享资金与资源",
+          "可包含项目、项目集和持续运营工作",
+          "核心目标是与组织战略对齐、做投资排序"
+        ],
+        "mnemonic": "项目集求关联协同收益；项目组合求战略对齐（含运营）"
+      },
+      {
+        "id": "cmp_20",
+        "cat": "high",
+        "title": "领先指标 vs 滞后指标（度量绩效域）",
+        "leftTitle": "领先指标（前导指标）",
+        "leftPoints": [
+          "预测未来绩效趋势，便于提前预警干预",
+          "例：需求变更速率、代码缺陷密度、测试覆盖率",
+          "能帮项目经理防患于未然"
+        ],
+        "rightTitle": "滞后指标",
+        "rightPoints": [
+          "反映已经发生的历史结果",
+          "例：最终成本超支额、线上生产事故数、最终满意度",
+          "便于事后复盘但难扭转已发损失"
+        ],
+        "mnemonic": "领先看苗头提前救火；滞后看结果事后复盘"
+      }
+    ]
+  },
+  "diagrams": {
+    "processGroups": [
+      {
+        "id": "init",
+        "name": "启动",
+        "count": 2,
+        "color": "#2563eb"
+      },
+      {
+        "id": "plan",
+        "name": "规划",
+        "count": 24,
+        "color": "#7c3aed"
+      },
+      {
+        "id": "exec",
+        "name": "执行",
+        "count": 10,
+        "color": "#059669"
+      },
+      {
+        "id": "mon",
+        "name": "监控",
+        "count": 12,
+        "color": "#d97706"
+      },
+      {
+        "id": "close",
+        "name": "收尾",
+        "count": 1,
+        "color": "#dc2626"
+      }
+    ],
+    "knowledgeAreas": [
+      {
+        "name": "1. 整合管理 (7)",
+        "processes": [
+          {
+            "name": "制定项目章程",
+            "group": "init",
+            "tip": "发起人签发，正式批准项目存在并授权项目经理动用资源。"
+          },
+          {
+            "name": "制订项目管理计划",
+            "group": "plan",
+            "tip": "整合所有子计划与三大基准（范围/进度/成本基准），形成执行指南。"
+          },
+          {
+            "name": "指导与管理项目工作",
+            "group": "exec",
+            "tip": "干活的核心过程！产出可交付成果、工作绩效数据（原始数据）、问题日志。"
+          },
+          {
+            "name": "管理项目知识",
+            "group": "exec",
+            "tip": "连接显性与隐性知识，核心输出：经验教训登记册（贯穿全程更新）。"
+          },
+          {
+            "name": "监控项目工作",
+            "group": "mon",
+            "tip": "汇总工作绩效信息 → 生成工作绩效报告（供决策和沟通使用）。"
+          },
+          {
+            "name": "实施整体变更控制",
+            "group": "mon",
+            "tip": "案例超高频！审批所有变更请求，维护基准完整性，输出批准的变更请求与变更日志。"
+          },
+          {
+            "name": "结束项目或阶段",
+            "group": "close",
+            "tip": "唯一收尾过程！最终产品移交、释放资源、经验教训归档更新组织过程资产（OPA）。"
+          }
+        ]
+      },
+      {
+        "name": "2. 范围管理 (6)",
+        "processes": [
+          {
+            "name": "规划范围管理",
+            "group": "plan",
+            "tip": "输出范围管理计划和需求管理计划。"
+          },
+          {
+            "name": "收集需求",
+            "group": "plan",
+            "tip": "输出需求文件与需求跟踪矩阵（防止漏需求与范围蔓延）。"
+          },
+          {
+            "name": "定义范围",
+            "group": "plan",
+            "tip": "输出项目范围说明书（含产品描述、验收标准、除外责任）。"
+          },
+          {
+            "name": "创建WBS",
+            "group": "plan",
+            "tip": "遵循100%规则与8/80原则，输出范围基准（范围说明书+WBS+WBS词典）。"
+          },
+          {
+            "name": "确认范围",
+            "group": "mon",
+            "tip": "客户/发起人正式验收核实的可交付成果，输出验收的可交付成果。"
+          },
+          {
+            "name": "控制范围",
+            "group": "mon",
+            "tip": "监控项目范围状态，严防范围蔓延和镀金，管理范围基准变更。"
+          }
+        ]
+      },
+      {
+        "name": "3. 进度管理 (6)",
+        "processes": [
+          {
+            "name": "规划进度管理",
+            "group": "plan",
+            "tip": "制定进度管理计划，明确进度模型、准确度与控制临界值。"
+          },
+          {
+            "name": "定义活动",
+            "group": "plan",
+            "tip": "把WBS工作包进一步分解为进度活动，输出活动清单、活动属性、里程碑清单。"
+          },
+          {
+            "name": "排列活动顺序",
+            "group": "plan",
+            "tip": "确定FS/FF/SS/SF逻辑关系与提前/滞后量，输出项目进度网络图。"
+          },
+          {
+            "name": "估算活动持续时间",
+            "group": "plan",
+            "tip": "常用类比、参数、三点估算(PERT)和自下而上估算。"
+          },
+          {
+            "name": "制订进度计划",
+            "group": "plan",
+            "tip": "用关键路径法(CPM)、资源优化(平衡/平滑)、进度压缩(赶工/快速跟进)产出进度基准。"
+          },
+          {
+            "name": "控制进度",
+            "group": "mon",
+            "tip": "对比实际进度与基准，运用挣值/燃尽图/趋势分析采取纠偏。"
+          }
+        ]
+      },
+      {
+        "name": "4. 成本管理 (4)",
+        "processes": [
+          {
+            "name": "规划成本管理",
+            "group": "plan",
+            "tip": "制定成本管理计划，确定计量单位、精确度与控制临界值。"
+          },
+          {
+            "name": "估算成本",
+            "group": "plan",
+            "tip": "估算完成活动所需资金，包含应急储备，输出成本估算与估算依据。"
+          },
+          {
+            "name": "制订预算",
+            "group": "plan",
+            "tip": "汇总估算形成成本基准（含应急储备）；成本基准+管理储备=项目总预算。"
+          },
+          {
+            "name": "控制成本",
+            "group": "mon",
+            "tip": "核心工具：挣值分析(EVM)、偏差分析、趋势预测(EAC/ETC)、完工尚需绩效(TCPI)。"
+          }
+        ]
+      },
+      {
+        "name": "5. 质量管理 (3)",
+        "processes": [
+          {
+            "name": "规划质量管理",
+            "group": "plan",
+            "tip": "制定质量管理计划与质量测量指标，权衡一致性与非一致性质量成本(COQ)。"
+          },
+          {
+            "name": "管理质量",
+            "group": "exec",
+            "tip": "原质量保证(QA)！面向过程与体系，使用质量审计、因果图(鱼骨图)等预防缺陷。"
+          },
+          {
+            "name": "控制质量",
+            "group": "mon",
+            "tip": "面向具体产品(QC)！使用控制图(七点规则)、帕累托图、测试检查，输出核实的可交付成果。"
+          }
+        ]
+      },
+      {
+        "name": "6. 资源管理 (6)",
+        "processes": [
+          {
+            "name": "规划资源管理",
+            "group": "plan",
+            "tip": "输出资源管理计划与团队章程，常用 RACI 责任分配矩阵明确职责。"
+          },
+          {
+            "name": "估算活动资源",
+            "group": "plan",
+            "tip": "估算人力与实物资源的类型与数量，输出资源需求与资源分解结构(RBS)。"
+          },
+          {
+            "name": "获取资源",
+            "group": "exec",
+            "tip": "通过预分派、谈判、招募、虚拟团队获取人力和实物资源。"
+          },
+          {
+            "name": "建设团队",
+            "group": "exec",
+            "tip": "按塔克曼五阶段提升团队凝聚力与技能（培训、集中办公、认可奖励），输出团队绩效评价。"
+          },
+          {
+            "name": "管理团队",
+            "group": "exec",
+            "tip": "跟踪成员表现、解决冲突（合作/解决问题为唯一双赢），处理绩效问题。"
+          },
+          {
+            "name": "控制资源",
+            "group": "mon",
+            "tip": "注意！控制资源仅针对实物资源（设备/材料/算力），不针对人力资源！"
+          }
+        ]
+      },
+      {
+        "name": "7. 沟通管理 (3)",
+        "processes": [
+          {
+            "name": "规划沟通管理",
+            "group": "plan",
+            "tip": "明确谁在何时用何方式（交互/推式/拉式）发什么信息，计算沟通渠道数 n(n-1)/2。"
+          },
+          {
+            "name": "管理沟通",
+            "group": "exec",
+            "tip": "按计划收集、生成、分发、存储项目信息，确保沟通畅通透明。"
+          },
+          {
+            "name": "监督沟通",
+            "group": "mon",
+            "tip": "评估沟通效果，确保存留干系人信息需求得到满足。"
+          }
+        ]
+      },
+      {
+        "name": "8. 风险管理 (7)",
+        "processes": [
+          {
+            "name": "规划风险管理",
+            "group": "plan",
+            "tip": "定义风险分解结构(RBS)、概率影响矩阵与干系人风险偏好。"
+          },
+          {
+            "name": "识别风险",
+            "group": "plan",
+            "tip": "头脑风暴、核对单、SWOT分析，首次输出风险登记册与风险报告。"
+          },
+          {
+            "name": "定性风险分析",
+            "group": "plan",
+            "tip": "评估概率与影响，排出单个项目风险优先级（快速、低成本）。"
+          },
+          {
+            "name": "定量风险分析",
+            "group": "plan",
+            "tip": "可选过程！量化整体风险影响：敏感性分析(龙卷风图)、决策树 EMV、蒙特卡洛模拟。"
+          },
+          {
+            "name": "规划风险应对",
+            "group": "plan",
+            "tip": "威胁5策（上报/规避/转移/减轻/接受）与机会5策（上报/开拓/分享/提高/接受）。"
+          },
+          {
+            "name": "实施风险应对",
+            "group": "exec",
+            "tip": "确保商定的风险应对计划真正得到执行（第4版/PMBOK6新增执行过程）。"
+          },
+          {
+            "name": "监督风险",
+            "group": "mon",
+            "tip": "跟踪已识别风险、识别新风险、评估应对有效性（风险审计、储备分析）。"
+          }
+        ]
+      },
+      {
+        "name": "9. 采购管理 (3)",
+        "processes": [
+          {
+            "name": "规划采购管理",
+            "group": "plan",
+            "tip": "自制或外购分析、选定合同类型（FFP/FPIF/FP-EPA/CPFF/T&M）、编制SOW与供方选择标准。"
+          },
+          {
+            "name": "实施采购",
+            "group": "exec",
+            "tip": "投标人会议、建议书评估、采购谈判，输出选定的卖方与协议（合同）。"
+          },
+          {
+            "name": "控制采购",
+            "group": "mon",
+            "tip": "管理合同关系、监督绩效、处理索赔与变更、完成采购关闭。"
+          }
+        ]
+      },
+      {
+        "name": "10. 干系人管理 (4)",
+        "processes": [
+          {
+            "name": "识别干系人",
+            "group": "init",
+            "tip": "尽早识别并持续更新！用权力/利益方格、凸显模型（权力/紧迫性/合法性）分类，输出干系人登记册。"
+          },
+          {
+            "name": "规划干系人参与",
+            "group": "plan",
+            "tip": "使用干系人参与度评估矩阵（U/R/N/S/L）制定引导计划。"
+          },
+          {
+            "name": "管理干系人参与",
+            "group": "exec",
+            "tip": "积极沟通协作，引导期望，化解抵制情绪。"
+          },
+          {
+            "name": "监督干系人参与",
+            "group": "mon",
+            "tip": "监测干系人关系变化，适时调整参与策略。"
+          }
+        ]
+      }
+    ],
+    "performanceDomains": [
+      {
+        "id": "pd1",
+        "name": "1. 干系人绩效域",
+        "mapsTo": "干系人管理 + 沟通管理",
+        "goal": "与干系人建立高效关系，确保干系人认同项目目标，提升支持者满意度、降低反对者负面影响。",
+        "hot2026": "2026案例考凸显模型（权力/紧迫性/合法性）梳理政府、电力、环保、业务部门诉求。"
+      },
+      {
+        "id": "pd2",
+        "name": "2. 团队绩效域",
+        "mapsTo": "资源管理（建设与管理团队）",
+        "goal": "共享责任、建设高绩效团队，展现仆人式领导力、情绪智力与协作文化。",
+        "hot2026": "重点区分集中管理 vs 分布式/敏捷自组织团队、仆人式领导的核心职责。"
+      },
+      {
+        "id": "pd3",
+        "name": "3. 开发方法和生命周期绩效域",
+        "mapsTo": "预测型 / 敏捷型 / 混合型裁剪",
+        "goal": "使开发方法与交付节奏（一次性/多次/定期/持续）高度匹配交付物特征。",
+        "hot2026": "AI/数据项目论文常写混合生命周期：底座合规用预测型，算法应用用敏捷迭代。"
+      },
+      {
+        "id": "pd4",
+        "name": "4. 规划绩效域",
+        "mapsTo": "范围 + 进度 + 成本规划",
+        "goal": "有条理、协调一致推进规划，随信息明朗进行适度规划与滚动式调整。",
+        "hot2026": "关注规划变量（开发方法、交付物、组织要求、市场、法律合规）。"
+      },
+      {
+        "id": "pd5",
+        "name": "5. 项目工作绩效域",
+        "mapsTo": "整合执行 + 资源控制 + 采购管理",
+        "goal": "保持高效项目工作环境，精益减少浪费，顺畅推进采购、沟通与持续学习。",
+        "hot2026": "2026案例关联供应商履约与变更流程规范性。"
+      },
+      {
+        "id": "pd6",
+        "name": "6. 交付绩效域",
+        "mapsTo": "范围确认 + 质量管理 + 价值交付",
+        "goal": "按约定范围与质量交付成果，真正实现预期商业目标与战略价值。",
+        "hot2026": "2026数据要素×质量论文强关联交付价值与数据质量国标。"
+      },
+      {
+        "id": "pd7",
+        "name": "7. 度量绩效域",
+        "mapsTo": "监控过程组 + 挣值EVM + SMART指标",
+        "goal": "用可靠、可操作的度量数据支持决策并及时纠偏。",
+        "hot2026": "2026超级热点！考安全类度量指标设计 + 5大度量陷阱（霍桑/虚荣/士气/误用/确认偏误）。"
+      },
+      {
+        "id": "pd8",
+        "name": "8. 不确定性绩效域",
+        "mapsTo": "风险管理 + 变更韧性",
+        "goal": "有效应对模糊性、复杂性、波动性与风险（VUCA），建立项目适应力。",
+        "hot2026": "2026第二批AI安全与风险管理论文核心底层思维。"
+      }
+    ],
+    "changeSteps": [
+      {
+        "step": "1. 提出书面申请",
+        "desc": "任何干系人均可提出，必须书面记录并登记变更日志（严禁口头直接改！）"
+      },
+      {
+        "step": "2. 全面影响评估",
+        "desc": "项目经理组织团队评估对范围、进度、成本、质量、风险、资源的综合影响"
+      },
+      {
+        "step": "3. 提交 CCB 审批",
+        "desc": "涉及项目基准的变更必须报变更控制委员会(CCB)评审批准（PM无权擅批基准）"
+      },
+      {
+        "step": "4. 更新基准与通知",
+        "desc": "更新项目管理计划、范围/进度/成本基准及相关文档，及时通知受影响干系人"
+      },
+      {
+        "step": "5. 组织实施变更",
+        "desc": "按批准的变更请求执行修改（配置项需按受控库检出/检入流程操作）"
+      },
+      {
+        "step": "6. 验证效果与归档",
+        "desc": "验证变更是否达到预期且未引入新缺陷，更新变更日志形成闭环归档"
+      }
+    ],
+    "formulaGroups": [
+      {
+        "title": "挣值管理 EVM（EV永远在前！）",
+        "items": [
+          {
+            "k": "CV / SV",
+            "v": "CV = EV - AC（>0节约） | SV = EV - PV（>0超前）"
+          },
+          {
+            "k": "CPI / SPI",
+            "v": "CPI = EV / AC（>1高效） | SPI = EV / PV（>1超前）"
+          },
+          {
+            "k": "非典型 EAC",
+            "v": "EAC = AC + (BAC - EV)（纠偏后按原效率）"
+          },
+          {
+            "k": "典型 EAC",
+            "v": "EAC = BAC / CPI（保持当前趋势不变）"
+          },
+          {
+            "k": "TCPI",
+            "v": "TCPI = (BAC - EV) / (BAC - AC)（剩余工作÷剩余钱）"
+          }
+        ]
+      },
+      {
+        "title": "进度网络图 CPM & 三点估算 PERT",
+        "items": [
+          {
+            "k": "总时差 TF",
+            "v": "TF = LS - ES = LF - EF（关键路径 TF = 0）"
+          },
+          {
+            "k": "自由时差 FF",
+            "v": "FF = min(紧后活动 ES) - EF（必有 FF ≤ TF）"
+          },
+          {
+            "k": "PERT 期望",
+            "v": "tE = (O + 4M + P) / 6 | 标准差 σ = (P - O) / 6"
+          },
+          {
+            "k": "正态概率",
+            "v": "±1σ = 68.26% | ±2σ = 95.46% | ±3σ = 99.73%"
+          }
+        ]
+      },
+      {
+        "title": "风险决策 EMV & 沟通 & 运筹",
+        "items": [
+          {
+            "k": "EMV 期望值",
+            "v": "EMV = Σ(概率 × 影响值)；方案总成本 = 投入 + 残余EMV"
+          },
+          {
+            "k": "沟通渠道数",
+            "v": "N = n(n - 1) / 2（看清问“总数”还是“增加数”！）"
+          },
+          {
+            "k": "后悔值法",
+            "v": "先按列求最大值减各值 → 再按行取最大后悔值 → 最后选最小！"
+          },
+          {
+            "k": "最小生成树",
+            "v": "Kruskal：边权从小到大选，不构成闭环，选满 N-1 条边"
+          }
+        ]
+      }
+    ]
+  }
+};
+
+</script>
+  <script>
+/**
+ * 软考高项角色模块（集成在主应用 index.html 内，作为第 3 个角色「高项」运行）
+ * 复用主应用的 #viewUnit、#viewQuiz、#viewResult、#viewWrongBook、断点续答与独立存储体系
+ */
+(function () {
+  const GX_CMP_MASTER_KEY = 'study_gaoxiang_cmp_master_v1';
+
+  const gxState = {
+    subTab: 'modules', // 'modules' | 'diagrams' | 'compare'
+    diagramTab: 'matrix49',
+    pgFilter: 'all',
+    compareCat: 'all',
+    compareMode: 'view',
+    revealedCards: new Set()
+  };
+
+  function getData() {
+    return window.RUANKAO_DATA || null;
+  }
+
+  function loadMasteredSet() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(GX_CMP_MASTER_KEY) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function saveMasteredSet(set) {
+    try {
+      localStorage.setItem(GX_CMP_MASTER_KEY, JSON.stringify([...set]));
+    } catch { /* ignore */ }
+  }
+
+  function formatGaoxiangQuestion(q, modMap) {
+    const mod = modMap[q.moduleId];
+    return {
+      ...q,
+      subjectType: 'gaoxiang',
+      unitTitle: mod ? `${mod.code} · ${mod.title}` : '软考高项'
+    };
+  }
+
+  function getAllFormattedQuestions() {
+    const data = getData();
+    if (!data) return [];
+    const modMap = Object.fromEntries(data.modules.modules.map(m => [m.id, m]));
+    return data.questions.map(q => formatGaoxiangQuestion(q, modMap));
+  }
+
+  function getExamDaysLeft() {
+    const examDateStr = getData()?.modules?.examDate || '2027-05-29';
+    const diff = new Date(examDateStr + 'T09:00:00') - new Date();
+    return Math.max(0, Math.ceil(diff / 86400000));
+  }
+
+  function getStreakDays() {
+    try {
+      const info = JSON.parse(localStorage.getItem(userKey(STORAGE_KEYS.STREAK)) || '{"count":0}');
+      return info.count || 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  function renderHome() {
+    const host = document.getElementById('gaoxiangHomeArea');
+    if (!host) return;
+    const data = getData();
+    if (!data) {
+      host.innerHTML = '<div class="empty-search-box">正在加载软考高项知识库...</div>';
+      return;
+    }
+
+    const daysLeft = getExamDaysLeft();
+    const streak = getStreakDays();
+    const masteredCount = loadMasteredSet().size;
+    const totalCmp = data.compareCards.cards.length;
+    const totalQs = data.questions.length;
+
+    host.innerHTML = `
+      <div class="gx-hero-card">
+        <div class="gx-hero-top">
+          <div>
+            <div class="gx-hero-badges">
+              <span class="gx-hero-pill">2027年5月软考高项</span>
+              <span class="gx-hero-pill soft">🔥 连续打卡 ${streak} 天</span>
+            </div>
+            <h2 class="gx-hero-title">信息系统项目管理师</h2>
+            <p class="gx-hero-sub">第4版24章结构图谱 · 融合2026年5月最新机考真题（共${totalQs}题）</p>
+          </div>
+          <div class="gx-countdown-box">
+            <strong>${daysLeft}</strong>
+            <span>距考试约(天)</span>
+          </div>
+        </div>
+
+        <div class="gx-quick-grid">
+          <button class="gx-quick-btn" data-gx-drill="daily" type="button">
+            <span class="gx-q-ico">⚡</span>
+            <strong>每日15题</strong>
+            <small>全书随机抽测</small>
+          </button>
+          <button class="gx-quick-btn" data-gx-drill="hot2026" type="button">
+            <span class="gx-q-ico">🎯</span>
+            <strong>2026新考点</strong>
+            <small>AI/数据/EMV</small>
+          </button>
+          <button class="gx-quick-btn" data-gx-drill="calc" type="button">
+            <span class="gx-q-ico">🧮</span>
+            <strong>计算专项</strong>
+            <small>EVM/CPM/EMV</small>
+          </button>
+          <button class="gx-quick-btn" data-gx-tab="compare" type="button">
+            <span class="gx-q-ico">🃏</span>
+            <strong>对比速记</strong>
+            <small>已掌握 ${masteredCount}/${totalCmp}</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="gx-subtabs" role="tablist">
+        <button class="gx-subtab ${gxState.subTab === 'modules' ? 'active' : ''}" data-gx-tab="modules" type="button">📚 八大模块</button>
+        <button class="gx-subtab ${gxState.subTab === 'diagrams' ? 'active' : ''}" data-gx-tab="diagrams" type="button">🧭 结构图谱</button>
+        <button class="gx-subtab ${gxState.subTab === 'compare' ? 'active' : ''}" data-gx-tab="compare" type="button">⚡ 20组对比卡</button>
+      </div>
+
+      <div id="gxTabStage"></div>
+    `;
+
+    host.querySelectorAll('[data-gx-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gxState.subTab = btn.dataset.gxTab;
+        renderHome();
+      });
+    });
+
+    host.querySelectorAll('[data-gx-drill]').forEach(btn => {
+      btn.addEventListener('click', () => startGaoxiangDrill(btn.dataset.gxDrill));
+    });
+
+    const stage = document.getElementById('gxTabStage');
+    if (gxState.subTab === 'modules') renderModulesList(stage);
+    else if (gxState.subTab === 'diagrams') renderDiagrams(stage);
+    else renderCompareCards(stage);
+  }
+
+  function renderModulesList(stage) {
+    const data = getData();
+    const modules = data.modules.modules;
+    const allQ = data.questions;
+    const progressMap = getProgressMap();
+    const sessions = getQuizSessions();
+    const query = (state.searchQuery || '').trim().toLowerCase();
+
+    const filtered = modules.filter(m => {
+      if (!query) return true;
+      const hay = [
+        m.title, m.chapters, m.summary, m.tag,
+        ...(m.tips || []),
+        ...(m.tree?.branches || []).flatMap(b => [b.name, ...(b.items || [])])
+      ].join(' ').toLowerCase();
+      return hay.includes(query);
+    });
+
+    if (filtered.length === 0) {
+      stage.innerHTML = `<div class="empty-search-box">未找到包含“${escapeHtml(state.searchQuery)}”的高项考点，试试搜 DCMM / EMV / 变更 / 合同</div>`;
+      return;
+    }
+
+    stage.innerHTML = `
+      <div class="gx-module-list">
+        ${filtered.map(m => {
+          const qCount = allQ.filter(q => q.moduleId === m.id).length;
+          const doneInfo = progressMap[m.id];
+          const inProgress = Object.values(sessions).some(s => s && s.unitId === m.id && s.questions?.length > 0);
+          const accText = doneInfo ? `最高正确率 ${doneInfo.bestAccuracy}%` : '待开始练习';
+          const isHot = m.tag.includes('2026') || m.tag.includes('满分');
+          return `
+            <div class="gx-mod-card" data-gx-open="${m.id}">
+              <div class="gx-mod-row">
+                <div class="gx-mod-icon">${m.icon}</div>
+                <div class="gx-mod-body">
+                  <div class="gx-mod-title-line">
+                    <h3>${m.code} · ${escapeHtml(m.title)}</h3>
+                    <span class="gx-chip ${isHot ? 'hot' : ''}">${escapeHtml(m.tag)}</span>
+                    ${inProgress ? '<span class="unit-row-badge">⏳ 续答中</span>' : ''}
+                  </div>
+                  <p class="gx-mod-summary">${escapeHtml(m.summary)}</p>
+                  <div class="gx-mod-foot">
+                    <span>${escapeHtml(m.chapters)} · ${qCount}题 · ${accText}</span>
+                    <div class="gx-mod-btns">
+                      <button class="gx-mini-btn" data-gx-study="${m.id}" type="button">看图谱</button>
+                      <button class="gx-mini-btn primary" data-gx-quiz="${m.id}" type="button">去刷题</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    stage.querySelectorAll('[data-gx-open]').forEach(el => {
+      el.addEventListener('click', e => {
+        if (e.target.closest('button')) return;
+        openModule(el.dataset.gxOpen);
+      });
+    });
+    stage.querySelectorAll('[data-gx-study]').forEach(btn => {
+      btn.addEventListener('click', () => openModule(btn.dataset.gxStudy));
+    });
+    stage.querySelectorAll('[data-gx-quiz]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mod = getData().modules.modules.find(x => x.id === btn.dataset.gxQuiz);
+        if (!mod) return;
+        openModule(mod.id, true);
+      });
+    });
+  }
+
+  function renderModuleKnowledgeHtml(mod) {
+    const treeHtml = `
+      <div class="gx-tree-root">${escapeHtml(mod.tree.root)}</div>
+      <div class="gx-tree-branches">
+        ${mod.tree.branches.map(b => `
+          <div class="gx-tree-branch">
+            <div class="gx-branch-name">${escapeHtml(b.name)}</div>
+            <div class="gx-branch-items">
+              ${b.items.map(it => `<span class="gx-leaf-chip">${escapeHtml(it)}</span>`).join('')}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    const tablesHtml = (mod.compareTables || []).map(tbl => `
+      <div class="gx-detail-block">
+        <div class="gx-block-title">⚖️ 对比记忆：${escapeHtml(tbl.title)}</div>
+        <div class="gx-table-wrap">
+          <table class="gx-table">
+            <thead>
+              <tr>${tbl.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr>
+            </thead>
+            <tbody>
+              ${tbl.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `).join('');
+
+    const tipsHtml = `
+      <div class="gx-detail-block gx-tips-box">
+        <div class="gx-block-title">💡 考场高频陷阱与必背口诀</div>
+        <ul class="gx-tips-list">
+          ${(mod.tips || []).map(t => `<li>${escapeHtml(t)}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+
+    return `
+      <div class="gx-detail-block">
+        <div class="gx-block-title">🌳 核心知识结构图</div>
+        ${treeHtml}
+      </div>
+      ${tablesHtml}
+      ${tipsHtml}
+    `;
+  }
+
+  function getGaoxiangModes(mod) {
+    const allFormatted = getAllFormattedQuestions().filter(q => q.moduleId === mod.id);
+    const hot2026 = allFormatted.filter(q => q.is2026);
+    const calcQs = allFormatted.filter(q => q.isCalc);
+    const judgeQs = allFormatted.filter(q => q.type === 'judge');
+
+    const modes = [
+      {
+        key: 'all',
+        icon: '🌟',
+        title: '本模块全量精练',
+        desc: `涵盖本模块所有高频单选与判断（${allFormatted.length} 题）`,
+        qs: allFormatted
+      }
+    ];
+    if (hot2026.length > 0 && hot2026.length < allFormatted.length) {
+      modes.push({
+        key: 'hot2026',
+        icon: '🎯',
+        title: '2026真题新考点',
+        desc: `聚焦2026年5月机考热点（${hot2026.length} 题）`,
+        qs: hot2026
+      });
+    }
+    if (calcQs.length > 0) {
+      modes.push({
+        key: 'calc',
+        icon: '🧮',
+        title: '计算专项训练',
+        desc: `公式推导与实战计算（${calcQs.length} 题）`,
+        qs: calcQs
+      });
+    }
+    if (judgeQs.length > 0) {
+      modes.push({
+        key: 'judge',
+        icon: '⚖️',
+        title: '易错判断排雷',
+        desc: `专治案例与概念二选一陷阱（${judgeQs.length} 题）`,
+        qs: judgeQs
+      });
+    }
+    return modes;
+  }
+
+  function openModule(moduleId, autoStartAll = false) {
+    const data = getData();
+    const mod = data?.modules?.modules?.find(m => m.id === moduleId);
+    if (!mod) return;
+
+    state.currentSubject = { id: 'gaoxiang', name: '软考高项', type: 'gaoxiang' };
+    state.currentUnitMeta = {
+      id: mod.id,
+      title: `${mod.code} · ${mod.title}`,
+      subtitle: `${mod.chapters} · 考试权重：${mod.weight}`
+    };
+    state.currentUnitData = mod;
+
+    els.unitBadge.textContent = `🎓 软考高项 · ${mod.chapters}`;
+    els.unitTitle.textContent = `${mod.code} · ${mod.title}`;
+    if (els.unitSubtitleText) els.unitSubtitleText.textContent = `考试权重：${mod.weight} · ${mod.summary}`;
+
+    els.knowledgeContent.classList.remove('collapsed');
+    els.btnToggleKnowledge.textContent = '收起';
+    els.unitAccentControl.style.display = 'none';
+
+    const heading = document.querySelector('#knowledgePanel .knowledge-header h3');
+    if (heading) heading.textContent = '🌳 结构图谱 · 对比记忆与陷阱';
+
+    els.knowledgeContent.innerHTML = renderModuleKnowledgeHtml(mod);
+    const modes = getGaoxiangModes(mod);
+    renderModeCards(modes);
+
+    if (autoStartAll && modes[0]) {
+      const sessionKey = `${mod.id}__all`;
+      const saved = getQuizSession(sessionKey);
+      if (saved && saved.questions?.length > 0) {
+        resumeQuizSession(saved);
+        return;
+      }
+      startQuiz(shuffleArray([...modes[0].qs]), {
+        sessionKey,
+        modeKey: 'all',
+        modeTitle: modes[0].title,
+        gradeId: 'gaoxiang',
+        subjectId: 'gaoxiang',
+        unitId: mod.id,
+        unitTitle: `${mod.code} · ${mod.title}`
+      });
+      return;
+    }
+
+    switchView('unit');
+  }
+
+  function startGaoxiangDrill(kind) {
+    const allQs = getAllFormattedQuestions();
+    let pool = [];
+    let title = '软考高项综合练习';
+    if (kind === 'daily') {
+      pool = shuffleArray(allQs).slice(0, 15);
+      title = '⚡ 每日15题综合抽测';
+    } else if (kind === 'hot2026') {
+      pool = shuffleArray(allQs.filter(q => q.is2026));
+      title = '🎯 2026年5月高频新考点专项';
+    } else if (kind === 'calc') {
+      pool = allQs.filter(q => q.isCalc);
+      title = '🧮 计算题与运筹决策专项';
+    }
+    if (pool.length === 0) {
+      alert('当前专项暂无题目');
+      return;
+    }
+    const sessionKey = `gaoxiang_drill_${kind}`;
+    deleteQuizSession(sessionKey);
+    state.currentSubject = null;
+    state.currentUnitMeta = null;
+    state.currentUnitData = null;
+
+    startQuiz(pool, {
+      sessionKey,
+      modeKey: `gx_${kind}`,
+      modeTitle: title,
+      gradeId: 'gaoxiang',
+      subjectId: 'gaoxiang',
+      unitId: null,
+      unitTitle: '软考高项 · 2027备考'
+    });
+  }
+
+  /* ==================== 结构图谱（4大交互视图） ==================== */
+  function renderDiagrams(stage) {
+    const d = getData().diagrams;
+    let bodyHtml = '';
+
+    if (gxState.diagramTab === 'matrix49') {
+      const pgPills = [
+        `<button class="gx-pill ${gxState.pgFilter === 'all' ? 'active' : ''}" data-gx-pg="all" type="button">全部49个</button>`,
+        ...d.processGroups.map(pg => `
+          <button class="gx-pill ${gxState.pgFilter === pg.id ? 'active' : ''}" data-gx-pg="${pg.id}" type="button">${pg.name}(${pg.count})</button>
+        `)
+      ].join('');
+
+      bodyHtml = `
+        <div class="gx-tip-banner">口诀：<strong>启2 · 规24 · 执10 · 监12 · 收1 = 49过程</strong>。点击任意过程芯片查看核心考点！</div>
+        <div class="gx-pill-row">${pgPills}</div>
+        ${d.knowledgeAreas.map((ka, kaIdx) => `
+          <div class="gx-ka-box">
+            <div class="gx-ka-title">${escapeHtml(ka.name)}</div>
+            <div class="gx-proc-grid">
+              ${ka.processes.map((p, pIdx) => {
+                const dim = gxState.pgFilter !== 'all' && gxState.pgFilter !== p.group;
+                return `<button class="gx-proc-chip pg-${p.group} ${dim ? 'dim' : ''}" data-ka="${kaIdx}" data-p="${pIdx}" type="button">${escapeHtml(p.name)}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `).join('')}
+      `;
+    } else if (gxState.diagramTab === 'perf8') {
+      bodyHtml = `
+        <div class="gx-tip-banner">速记口诀：<strong>干团开规，工交度不</strong>（第4版8大项目绩效域 ↔ 传统十大管理映射）</div>
+        ${d.performanceDomains.map(pd => `
+          <div class="gx-pd-card">
+            <div class="gx-pd-top">
+              <strong>${escapeHtml(pd.name)}</strong>
+              <span class="gx-pd-map">↔ ${escapeHtml(pd.mapsTo)}</span>
+            </div>
+            <p class="gx-pd-goal">${escapeHtml(pd.goal)}</p>
+            <p class="gx-pd-hot">🔥 2026考点：${escapeHtml(pd.hot2026)}</p>
+          </div>
+        `).join('')}
+      `;
+    } else if (gxState.diagramTab === 'change6') {
+      bodyHtml = `
+        <div class="gx-tip-banner">案例分析年年必考的<strong>整体变更控制6步闭环</strong>，背熟直接抓出题干所有违规坑点！</div>
+        <div class="gx-flow-list">
+          ${d.changeSteps.map((s, idx) => `
+            <div class="gx-flow-step">
+              <strong>${escapeHtml(s.step)}</strong>
+              <p>${escapeHtml(s.desc)}</p>
+            </div>
+            ${idx < d.changeSteps.length - 1 ? '<div class="gx-flow-arrow">↓</div>' : ''}
+          `).join('')}
+        </div>
+      `;
+    } else {
+      bodyHtml = d.formulaGroups.map(fg => `
+        <div class="gx-ka-box">
+          <div class="gx-ka-title">🧮 ${escapeHtml(fg.title)}</div>
+          ${fg.items.map(it => `
+            <div class="gx-formula-row">
+              <span class="gx-formula-k">${escapeHtml(it.k)}</span>
+              <span class="gx-formula-v">${escapeHtml(it.v)}</span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    stage.innerHTML = `
+      <div class="gx-seg-bar">
+        <button class="gx-seg-btn ${gxState.diagramTab === 'matrix49' ? 'active' : ''}" data-gx-diag="matrix49" type="button">49过程矩阵</button>
+        <button class="gx-seg-btn ${gxState.diagramTab === 'perf8' ? 'active' : ''}" data-gx-diag="perf8" type="button">八大绩效域</button>
+        <button class="gx-seg-btn ${gxState.diagramTab === 'change6' ? 'active' : ''}" data-gx-diag="change6" type="button">变更6步闭环</button>
+        <button class="gx-seg-btn ${gxState.diagramTab === 'formulas' ? 'active' : ''}" data-gx-diag="formulas" type="button">计算公式树</button>
+      </div>
+      ${bodyHtml}
+    `;
+
+    stage.querySelectorAll('[data-gx-diag]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gxState.diagramTab = btn.dataset.gxDiag;
+        renderDiagrams(stage);
+      });
+    });
+
+    stage.querySelectorAll('[data-gx-pg]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gxState.pgFilter = btn.dataset.gxPg;
+        renderDiagrams(stage);
+      });
+    });
+
+    stage.querySelectorAll('.gx-proc-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ka = d.knowledgeAreas[Number(btn.dataset.ka)];
+        const p = ka.processes[Number(btn.dataset.p)];
+        const pgName = d.processGroups.find(g => g.id === p.group)?.name || '';
+        const modal = document.getElementById('gxProcModal');
+        if (!modal) return;
+        document.getElementById('gxProcTitle').textContent = p.name;
+        document.getElementById('gxProcTags').innerHTML = `
+          <span class="gx-chip">${escapeHtml(ka.name)}</span>
+          <span class="gx-chip hot">${pgName}过程组</span>
+        `;
+        document.getElementById('gxProcTip').textContent = p.tip;
+        modal.style.display = 'flex';
+      });
+    });
+  }
+
+  /* ==================== 20组易混对比速记卡 ==================== */
+  function renderCompareCards(stage) {
+    const cfg = getData().compareCards;
+    const mastered = loadMasteredSet();
+    const list = cfg.cards.filter(c => gxState.compareCat === 'all' || c.cat === gxState.compareCat);
+
+    stage.innerHTML = `
+      <div class="gx-cmp-toolbar">
+        <span class="gx-cmp-stat">已掌握 <strong>${mastered.size}</strong> / ${cfg.cards.length} 组</span>
+        <div class="gx-mode-switch">
+          <button class="${gxState.compareMode === 'view' ? 'active' : ''}" data-gx-cmode="view" type="button">对比一览</button>
+          <button class="${gxState.compareMode === 'quiz' ? 'active' : ''}" data-gx-cmode="quiz" type="button">遮罩自测</button>
+        </div>
+      </div>
+
+      <div class="gx-pill-row">
+        ${cfg.categories.map(c => `
+          <button class="gx-pill ${gxState.compareCat === c.id ? 'active' : ''}" data-gx-ccat="${c.id}" type="button">${escapeHtml(c.name)}</button>
+        `).join('')}
+      </div>
+
+      <div class="gx-cmp-list">
+        ${list.map((c, idx) => {
+          const isMastered = mastered.has(c.id);
+          const isMasked = gxState.compareMode === 'quiz' && !gxState.revealedCards.has(c.id);
+          return `
+            <div class="gx-cmp-card ${isMastered ? 'mastered' : ''}">
+              <div class="gx-cmp-head">
+                <h4>${String(idx + 1).padStart(2, '0')} · ${escapeHtml(c.title)}</h4>
+                <span class="gx-chip ${isMastered ? 'ok' : ''}">${isMastered ? '✓ 已掌握' : '待巩固'}</span>
+              </div>
+              ${isMasked ? `<button class="gx-mask-btn" data-gx-reveal="${c.id}" type="button">👀 先自己回忆区别，点击揭晓对比与口诀</button>` : ''}
+              <div class="gx-cmp-body ${isMasked ? 'masked' : ''}">
+                <div class="gx-cmp-grid">
+                  <div class="gx-cmp-col left">
+                    <strong>🔵 ${escapeHtml(c.leftTitle)}</strong>
+                    <ul>${c.leftPoints.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+                  </div>
+                  <div class="gx-cmp-col right">
+                    <strong>🟣 ${escapeHtml(c.rightTitle)}</strong>
+                    <ul>${c.rightPoints.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
+                  </div>
+                </div>
+                <div class="gx-cmp-mnemonic">💡 一秒口诀：${escapeHtml(c.mnemonic)}</div>
+              </div>
+              <div class="gx-cmp-foot">
+                <button class="gx-mini-btn ${isMastered ? '' : 'primary'}" data-gx-master="${c.id}" type="button">
+                  ${isMastered ? '↻ 标为待复习' : '✓ 我已掌握'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    stage.querySelectorAll('[data-gx-cmode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gxState.compareMode = btn.dataset.gxCmode;
+        gxState.revealedCards.clear();
+        renderCompareCards(stage);
+      });
+    });
+
+    stage.querySelectorAll('[data-gx-ccat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gxState.compareCat = btn.dataset.gxCcat;
+        renderCompareCards(stage);
+      });
+    });
+
+    stage.querySelectorAll('[data-gx-reveal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gxState.revealedCards.add(btn.dataset.gxReveal);
+        renderCompareCards(stage);
+      });
+    });
+
+    stage.querySelectorAll('[data-gx-master]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const set = loadMasteredSet();
+        const id = btn.dataset.gxMaster;
+        if (set.has(id)) set.delete(id);
+        else set.add(id);
+        saveMasteredSet(set);
+        recordDailyStreak();
+        updateHeaderStats();
+        renderHome();
+      });
+    });
+  }
+
+  function restoreSessionContext(session) {
+    const data = getData();
+    if (!data || !session?.unitId) {
+      state.currentSubject = null;
+      state.currentUnitMeta = null;
+      state.currentUnitData = null;
+      return;
+    }
+    const mod = data.modules.modules.find(m => m.id === session.unitId);
+    if (!mod) return;
+    state.currentSubject = { id: 'gaoxiang', name: '软考高项', type: 'gaoxiang' };
+    state.currentUnitMeta = {
+      id: mod.id,
+      title: `${mod.code} · ${mod.title}`,
+      subtitle: `${mod.chapters} · 考试权重：${mod.weight}`
+    };
+    state.currentUnitData = mod;
+    els.unitBadge.textContent = `🎓 软考高项 · ${mod.chapters}`;
+    els.unitTitle.textContent = `${mod.code} · ${mod.title}`;
+    if (els.unitSubtitleText) els.unitSubtitleText.textContent = `考试权重：${mod.weight} · ${mod.summary}`;
+    els.unitAccentControl.style.display = 'none';
+    const heading = document.querySelector('#knowledgePanel .knowledge-header h3');
+    if (heading) heading.textContent = '🌳 结构图谱 · 对比记忆与陷阱';
+    els.knowledgeContent.innerHTML = renderModuleKnowledgeHtml(mod);
+    renderModeCards(getGaoxiangModes(mod));
+  }
+
+  // 弹窗关闭绑定
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById('gxProcModal');
+    const btnClose = document.getElementById('btnCloseGxProcModal');
+    if (btnClose && modal) {
+      btnClose.addEventListener('click', () => { modal.style.display = 'none'; });
+      modal.addEventListener('click', e => {
+        if (e.target === modal) modal.style.display = 'none';
+      });
+    }
+  });
+
+  window.GaoxiangModule = {
+    renderHome,
+    openModule,
+    getGaoxiangModes,
+    restoreSessionContext,
+    startGaoxiangDrill
+  };
+})();
+
+</script>
+  <script>
 /**
  * 每日同步小练习 - 纯前端题库引擎
  * 支持：外研版新课标英语（单词/词组/句子 + 语音朗读）与青岛版小学科学
@@ -10625,8 +14521,13 @@ window.STUDY_DATA = {
 
 const USERS = {
   gege: { id: 'gege', name: '哥哥', icon: '👦', defaultGrade: 'grade6' },
-  didi: { id: 'didi', name: '弟弟', icon: '🧒', defaultGrade: 'grade4' }
+  didi: { id: 'didi', name: '弟弟', icon: '🧒', defaultGrade: 'grade4' },
+  gaoxiang: { id: 'gaoxiang', name: '高项', icon: '🎓', defaultGrade: 'gaoxiang', isGaoxiang: true }
 };
+
+function isGaoxiangUser() {
+  return state.currentUser === 'gaoxiang';
+}
 
 const STORAGE_KEYS = {
   CURRENT_USER: 'study_current_user_v1',
@@ -10881,6 +14782,11 @@ function syncUserSwitcherUI() {
   document.querySelectorAll('.user-pill').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.user === state.currentUser);
   });
+  const isGx = isGaoxiangUser();
+  document.body.classList.toggle('role-gaoxiang', isGx);
+  if (els.homeSearchInput) {
+    els.homeSearchInput.placeholder = isGx ? '搜索高项考点、术语或公式...' : '搜索单元、单词或考点...';
+  }
   if (els.navUserLabel) {
     els.navUserLabel.textContent = `${getCurrentUserInfo().name} · 设置`;
   }
@@ -11250,9 +15156,15 @@ function unitMatchesSearch(u, unitData, query) {
 
 // 渲染首页（对照极简清爽刷题 App 卡片布局）
 function renderHome() {
-  if (!state.catalog) return;
   renderResumeBanner();
   updateHeaderStats();
+
+  if (isGaoxiangUser()) {
+    if (window.GaoxiangModule) window.GaoxiangModule.renderHome();
+    return;
+  }
+
+  if (!state.catalog) return;
 
   const subject = getActiveSubjectObj();
   if (!subject) return;
@@ -11486,7 +15398,12 @@ function renderResumeBanner() {
 }
 
 async function restoreUnitContextForSession(session) {
-  if (!state.catalog || !session) return;
+  if (!session) return;
+  if (session.gradeId === 'gaoxiang' || session.subjectId === 'gaoxiang' || isGaoxiangUser()) {
+    if (window.GaoxiangModule) window.GaoxiangModule.restoreSessionContext(session);
+    return;
+  }
+  if (!state.catalog) return;
   if (session.gradeId) {
     state.currentGrade = session.gradeId;
     syncGradeTabsUI();
@@ -11530,6 +15447,10 @@ async function restoreUnitContextForSession(session) {
 
 function refreshCurrentUnitModes() {
   if (!state.currentSubject || !state.currentUnitData) return;
+  if (state.currentSubject.type === 'gaoxiang' && window.GaoxiangModule) {
+    renderModeCards(window.GaoxiangModule.getGaoxiangModes(state.currentUnitData));
+    return;
+  }
   if (state.currentSubject.type === 'english') {
     if (isPhonicsUnit(state.currentUnitData)) {
       renderPhonicsModes(state.currentUnitData);
@@ -12102,6 +16023,14 @@ function rebuildQuestionsForMode(modeKey, fallbackQuestions) {
     return shuffleArray(list.length > 0 ? [...list] : [...(fallbackQuestions || [])]);
   }
   if (state.currentUnitData && state.currentSubject) {
+    if (state.currentSubject.type === 'gaoxiang' && window.GaoxiangModule) {
+      const modes = window.GaoxiangModule.getGaoxiangModes(state.currentUnitData);
+      const matched = modes.find(m => m.key === modeKey);
+      if (matched && matched.qs.length > 0) {
+        return shuffleArray([...matched.qs]);
+      }
+      return shuffleArray([...(fallbackQuestions || [])]);
+    }
     if (state.currentSubject.type === 'english' && isPhonicsUnit(state.currentUnitData)) {
       if (modeKey && modeKey.startsWith('group_')) {
         const gId = modeKey.slice('group_'.length);
@@ -13104,6 +17033,7 @@ function removeFromWrongBook(id) {
 }
 
 function getWrongItemSubject(q) {
+  if (q.subjectType === 'gaoxiang' || String(q.id || '').startsWith('rk_')) return 'gaoxiang';
   if (q.subjectType === 'science' || q.subjectType === 'english') return q.subjectType;
   return String(q.id || '').includes('_sci_') ? 'science' : 'english';
 }
@@ -13125,6 +17055,7 @@ function getWrongFilterLabel() {
   const parts = [];
   if (state.wrongFilter.subject === 'english') parts.push('英语错题');
   else if (state.wrongFilter.subject === 'science') parts.push('科学错题');
+  else if (state.wrongFilter.subject === 'gaoxiang') parts.push('高项错题');
   else parts.push('全部错题');
   if (state.wrongFilter.unit !== 'all') parts.push(state.wrongFilter.unit);
   return parts.join(' · ') + '重练';
@@ -13155,8 +17086,10 @@ function openWrongBook() {
   // 统计学科数量并校验当前筛选仍有效
   const enCount = allList.filter(q => getWrongItemSubject(q) === 'english').length;
   const sciCount = allList.filter(q => getWrongItemSubject(q) === 'science').length;
+  const gxCount = allList.filter(q => getWrongItemSubject(q) === 'gaoxiang').length;
   if (state.wrongFilter.subject === 'english' && enCount === 0) state.wrongFilter.subject = 'all';
   if (state.wrongFilter.subject === 'science' && sciCount === 0) state.wrongFilter.subject = 'all';
+  if (state.wrongFilter.subject === 'gaoxiang' && gxCount === 0) state.wrongFilter.subject = 'all';
 
   const subjectFiltered = allList.filter(q =>
     state.wrongFilter.subject === 'all' || getWrongItemSubject(q) === state.wrongFilter.subject
@@ -13174,7 +17107,8 @@ function openWrongBook() {
   const subjectTabs = [
     { key: 'all', label: `全部 (${allList.length})` },
     ...(enCount > 0 ? [{ key: 'english', label: `🔤 英语 (${enCount})` }] : []),
-    ...(sciCount > 0 ? [{ key: 'science', label: `🔬 科学 (${sciCount})` }] : [])
+    ...(sciCount > 0 ? [{ key: 'science', label: `🔬 科学 (${sciCount})` }] : []),
+    ...(gxCount > 0 ? [{ key: 'gaoxiang', label: `🎓 高项 (${gxCount})` }] : [])
   ];
   const unitEntries = Object.entries(unitCounts);
 
@@ -13214,7 +17148,8 @@ function openWrongBook() {
     : `🚀 重练当前筛选 (${filtered.length} 题)`;
 
   els.wrongListContainer.innerHTML = filtered.map(q => {
-    const subjBadge = getWrongItemSubject(q) === 'science' ? '🔬 科学' : '🔤 英语';
+    const subjType = getWrongItemSubject(q);
+    const subjBadge = subjType === 'gaoxiang' ? '🎓 高项' : (subjType === 'science' ? '🔬 科学' : '🔤 英语');
     return `
       <div class="wrong-item">
         <div>
