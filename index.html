@@ -2064,9 +2064,9 @@ body.role-gaoxiang .gaoxiang-only-setting {
   background: linear-gradient(140deg, #1e3a8a 0%, #1d4ed8 55%, #3b82f6 100%);
   color: #ffffff;
   border-radius: 20px;
-  padding: 16px;
-  box-shadow: 0 10px 26px rgba(29, 78, 216, 0.22);
-  margin-bottom: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 10px 26px rgba(29, 78, 216, 0.2);
+  margin-bottom: 12px;
 }
 
 .gx-hero-top {
@@ -2074,7 +2074,7 @@ body.role-gaoxiang .gaoxiang-only-setting {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 0;
 }
 
 .gx-hero-badges {
@@ -2134,26 +2134,35 @@ body.role-gaoxiang .gaoxiang-only-setting {
 .gx-quick-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 10px;
+  margin-bottom: 14px;
 }
 
 .gx-quick-btn {
-  border: none;
-  border-radius: 14px;
-  padding: 10px 6px;
-  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e6edf7;
+  border-radius: 16px;
+  padding: 12px 8px;
+  background: #ffffff;
   color: #0f172a;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 2px;
+  gap: 3px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
-.gx-quick-btn .gx-q-ico { font-size: 20px; line-height: 1.2; }
-.gx-quick-btn strong { font-size: 12.5px; }
-.gx-quick-btn small { font-size: 10.5px; color: #64748b; }
+.gx-quick-btn:hover {
+  border-color: #93c5fd;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1);
+}
+
+.gx-quick-btn .gx-q-ico { font-size: 22px; line-height: 1.2; }
+.gx-quick-btn strong { font-size: 13.5px; font-weight: 800; color: #0f172a; }
+.gx-quick-btn small { font-size: 11px; color: #64748b; }
 
 .gx-subtabs {
   display: grid;
@@ -13955,29 +13964,29 @@ window.RUANKAO_DATA = {
             <span>距考试约(天)</span>
           </div>
         </div>
+      </div>
 
-        <div class="gx-quick-grid">
-          <button class="gx-quick-btn" data-gx-drill="daily" type="button">
-            <span class="gx-q-ico">⚡</span>
-            <strong>每日15题</strong>
-            <small>全书随机抽测</small>
-          </button>
-          <button class="gx-quick-btn" data-gx-drill="hot2026" type="button">
-            <span class="gx-q-ico">🎯</span>
-            <strong>2026新考点</strong>
-            <small>AI/数据/EMV</small>
-          </button>
-          <button class="gx-quick-btn" data-gx-drill="calc" type="button">
-            <span class="gx-q-ico">🧮</span>
-            <strong>计算专项</strong>
-            <small>EVM/CPM/EMV</small>
-          </button>
-          <button class="gx-quick-btn" data-gx-tab="compare" type="button">
-            <span class="gx-q-ico">🃏</span>
-            <strong>对比速记</strong>
-            <small>已掌握 ${masteredCount}/${totalCmp}</small>
-          </button>
-        </div>
+      <div class="gx-quick-grid">
+        <button class="gx-quick-btn" data-gx-drill="daily" type="button">
+          <span class="gx-q-ico">⚡</span>
+          <strong>每日15题</strong>
+          <small>全书随机抽测</small>
+        </button>
+        <button class="gx-quick-btn" data-gx-drill="hot2026" type="button">
+          <span class="gx-q-ico">🎯</span>
+          <strong>2026新考点</strong>
+          <small>AI/数据/EMV</small>
+        </button>
+        <button class="gx-quick-btn" data-gx-drill="calc" type="button">
+          <span class="gx-q-ico">🧮</span>
+          <strong>计算专项</strong>
+          <small>EVM/CPM/EMV</small>
+        </button>
+        <button class="gx-quick-btn" data-gx-tab="compare" type="button">
+          <span class="gx-q-ico">🃏</span>
+          <strong>对比速记</strong>
+          <small>已掌握 ${masteredCount}/${totalCmp}</small>
+        </button>
       </div>
 
       <div class="gx-subtabs" role="tablist">
